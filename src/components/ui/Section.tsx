@@ -1,4 +1,4 @@
-import type { SectionId } from "@/content/site";
+import type { SectionId } from "@/content/routes";
 import type { SectionHeadingContent } from "@/content/types";
 import { cn } from "@/lib/cn";
 import Container from "./Container";

@@ -2,7 +2,8 @@ import AutoplayVideo from "@/components/ui/AutoplayVideo";
 import Carousel from "@/components/ui/Carousel";
 import Section from "@/components/ui/Section";
 import Tag from "@/components/ui/Tag";
-import { sectionIds, solutions, uiText } from "@/content/site";
+import { sectionIds } from "@/content/routes";
+import { solutions, uiText } from "@/content/site";
 
 export default function Solutions() {
   return (

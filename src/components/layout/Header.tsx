@@ -3,7 +3,8 @@ import AppLink from "@/components/ui/AppLink";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
 import { company } from "@/content/company";
-import { contactLink, navItems, sectionIds, uiText } from "@/content/site";
+import { contactLink, navItems, sectionIds } from "@/content/routes";
+import { uiText } from "@/content/site";
 import MobileMenu from "./MobileMenu";
 
 export default function Header() {

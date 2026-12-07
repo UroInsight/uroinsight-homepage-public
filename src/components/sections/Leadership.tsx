@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Section from "@/components/ui/Section";
-import { leadership, sectionIds, uiText } from "@/content/site";
+import { sectionIds } from "@/content/routes";
+import { leadership, uiText } from "@/content/site";
 import LeaderCv from "./LeaderCv";
 
 export default function Leadership() {
