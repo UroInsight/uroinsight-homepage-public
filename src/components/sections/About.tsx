@@ -1,6 +1,6 @@
 import Section from "@/components/ui/Section";
 import { sectionIds } from "@/content/routes";
-import { about } from "@/content/site";
+import { about } from "@/content/about";
 
 export default function About() {
   return (
