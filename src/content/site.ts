@@ -1,22 +1,12 @@
 import type {
   ContactContent,
   FeatureItem,
-  HeroContent,
   LeaderItem,
   SectionContent,
   SolutionsContent,
 } from "./types";
 import { company } from "./company";
 import { leaders } from "./leaders";
-import { contactLink } from "./routes";
-
-export const hero: HeroContent = {
-  eyebrow: "UroInsight",
-  title: "From Image\nto Insight.",
-  description: "의료 영상의 잠재력을 가치로 전환하여\n더 정확하고 효율적인 진료 환경을 만듭니다.",
-  cta: contactLink,
-  backgroundImage: "/images/web-bg.jpg",
-};
 
 export const about: SectionContent<FeatureItem> = {
   heading: {
