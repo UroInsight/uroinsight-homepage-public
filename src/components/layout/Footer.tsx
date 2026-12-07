@@ -1,5 +1,5 @@
 import Container from "@/components/ui/Container";
-import { company, footer } from "@/content/site";
+import { company, footer } from "@/content/company";
 
 export default function Footer() {
   return (

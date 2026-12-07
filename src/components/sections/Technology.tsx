@@ -1,5 +1,6 @@
 import Section from "@/components/ui/Section";
-import { sectionIds, technology } from "@/content/site";
+import { sectionIds } from "@/content/routes";
+import { technology } from "@/content/solutions";
 
 export default function Technology() {
   return (

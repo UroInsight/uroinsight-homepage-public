@@ -1,7 +1,8 @@
 import Image from "next/image";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
-import { hero, sectionIds } from "@/content/site";
+import { sectionIds } from "@/content/routes";
+import { hero } from "@/content/home";
 
 export default function Hero() {
   return (

@@ -2,7 +2,9 @@ import Image from "next/image";
 import AppLink from "@/components/ui/AppLink";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
-import { company, contactLink, navItems, sectionIds, uiText } from "@/content/site";
+import { company } from "@/content/company";
+import { contactLink, navItems, sectionIds } from "@/content/routes";
+import { uiText } from "@/content/ui";
 import MobileMenu from "./MobileMenu";
 
 export default function Header() {
@@ -14,7 +16,14 @@ export default function Header() {
           className="flex items-center gap-2 text-lg font-bold tracking-tight"
         >
           {/* 바로 옆에 회사명이 있으므로 alt는 비워 스크린리더가 중복으로 읽지 않게 한다. */}
-          <Image src={company.logo} alt="" width={18} height={19} loading="eager" className="translate-y-0.1" />
+          <Image
+            src={company.logo}
+            alt=""
+            width={18}
+            height={19}
+            loading="eager"
+            className="translate-y-0.1"
+          />
           {company.nameEn}
         </AppLink>
 
