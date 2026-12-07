@@ -3,7 +3,8 @@ import Carousel from "@/components/ui/Carousel";
 import Section from "@/components/ui/Section";
 import Tag from "@/components/ui/Tag";
 import { sectionIds } from "@/content/routes";
-import { solutions, uiText } from "@/content/site";
+import { solutions } from "@/content/site";
+import { uiText } from "@/content/ui";
 
 export default function Solutions() {
   return (
