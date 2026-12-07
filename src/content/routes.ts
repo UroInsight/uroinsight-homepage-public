@@ -16,7 +16,7 @@ export const routes = {
 
 const toLink = (route: PageRoute): LinkItem => ({ label: route.label, href: route.path });
 
-export const navItems: LinkItem[] = [routes.about, routes.solutions].map(toLink);
+export const navItems: LinkItem[] = [routes.about, routes.solutions, routes.news].map(toLink);
 
 export const contactLink: LinkItem = toLink(routes.contact);
 
