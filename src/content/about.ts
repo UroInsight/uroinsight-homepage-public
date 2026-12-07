@@ -16,8 +16,7 @@ export const about: SectionContent<FeatureItem> = {
     },
     {
       title: "전립선 MRI 판독",
-      description:
-        "병원과 판독자에 따라 결과가 다르고, 영상의학 전문의는 부족합니다.",
+      description: "병원과 판독자에 따라 결과가 다르고, 영상의학 전문의는 부족합니다.",
     },
     {
       title: "유전자 검사",

@@ -5,7 +5,7 @@ export const solutions: SolutionsContent = {
     label: "Solutions",
     title: "검진-진단-유전자예측까지 하나의 흐름으로",
     description:
-      "추가 촬영과 침습적 검사를 줄이는 것이 목표입니다.\nCT와 MRI를 더 깊이 읽어내는 네 가지 모듈을 개발하고 있습니다."
+      "추가 촬영과 침습적 검사를 줄이는 것이 목표입니다.\nCT와 MRI를 더 깊이 읽어내는 네 가지 모듈을 개발하고 있습니다.",
   },
   video: {
     src: "/videos/provision.mp4",
@@ -33,8 +33,7 @@ export const solutions: SolutionsContent = {
       id: "m3",
       code: "M3",
       name: "BRCA 유전자 변이 예측",
-      description:
-        "전립선 MRI의 영상 특징으로 BRCA 유전자 변이 가능성을 비침습적으로 예측합니다.",
+      description: "전립선 MRI의 영상 특징으로 BRCA 유전자 변이 가능성을 비침습적으로 예측합니다.",
       tags: ["전립선 MRI", "BRCA", "비침습"],
     },
     {
