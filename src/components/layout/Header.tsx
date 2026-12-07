@@ -2,7 +2,8 @@ import Image from "next/image";
 import AppLink from "@/components/ui/AppLink";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
-import { company, contactLink, navItems, sectionIds, uiText } from "@/content/site";
+import { company } from "@/content/company";
+import { contactLink, navItems, sectionIds, uiText } from "@/content/site";
 import MobileMenu from "./MobileMenu";
 
 export default function Header() {
