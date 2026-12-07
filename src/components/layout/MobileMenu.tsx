@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import AppLink from "@/components/ui/AppLink";
 import { useState } from "react";
 import type { LinkItem } from "@/content/types";
@@ -11,8 +12,11 @@ type Props = {
 };
 
 export default function MobileMenu({ items, openLabel, closeLabel }: Props) {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const pathname = usePathname();
+  // 메뉴를 연 페이지의 주소를 기억한다. 뒤로 가기 등으로 주소가 바뀌면 자동으로 닫힌 상태가 된다.
+  const [openedAt, setOpenedAt] = useState<string | null>(null);
+  const open = openedAt === pathname;
+  const close = () => setOpenedAt(null);
 
   return (
     <div className="md:hidden">
@@ -22,7 +26,7 @@ export default function MobileMenu({ items, openLabel, closeLabel }: Props) {
         aria-label={open ? closeLabel : openLabel}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpenedAt(open ? null : pathname)}
       >
         <span className="block h-0.5 w-5 bg-ink" />
         <span className="mt-1.5 block h-0.5 w-5 bg-ink" />
