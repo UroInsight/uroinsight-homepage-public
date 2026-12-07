@@ -1,7 +1,7 @@
 ---
 name: 버그 신고
 about: 버그를 발견하셨나요?
-labels: bug
+labels: fix
 ---
 
 ## 버그 설명
