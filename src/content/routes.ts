@@ -10,6 +10,7 @@ export const routes = {
   home: { path: "/", label: "홈" },
   about: { path: "/about", label: "회사소개" },
   solutions: { path: "/solutions", label: "솔루션" },
+  news: { path: "/news", label: "소식" },
   contact: { path: "/contact", label: "문의하기" },
 } satisfies Record<string, PageRoute>;
 

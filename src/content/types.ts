@@ -78,6 +78,29 @@ export type ContactGroup = {
   }[];
 };
 
+export type PageHeaderContent = {
+  title: string;
+  description?: string;
+};
+
+export type NewsCategory = "paper" | "article";
+
+export type NewsItem = {
+  category: NewsCategory;
+  title: string;
+  /** 목록에 보이는 요약. 원문을 길게 옮기지 말고 2~3문장으로 쓴다. */
+  summary: string;
+  /** YYYY-MM-DD. 정렬 기준이다. */
+  date: string;
+  url: string;
+  /** public 아래 이미지 경로. 없으면 기본 이미지를 보여 준다. */
+  thumbnail?: string;
+};
+
+export type NewsTab = "all" | NewsCategory;
+
+export type NewsSort = "latest" | "oldest";
+
 export type ContactContent = {
   heading: SectionHeadingContent;
   groups: ContactGroup[];
