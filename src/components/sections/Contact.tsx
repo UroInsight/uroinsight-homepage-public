@@ -1,7 +1,7 @@
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { sectionIds } from "@/content/routes";
-import { contact } from "@/content/site";
+import { contact } from "@/content/contact";
 
 export default function Contact() {
   return (

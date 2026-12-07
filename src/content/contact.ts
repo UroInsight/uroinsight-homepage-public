@@ -1,5 +1,5 @@
-import type { ContactContent } from "./types";
 import { company } from "./company";
+import type { ContactContent } from "./types";
 
 export const contact: ContactContent = {
   heading: {
