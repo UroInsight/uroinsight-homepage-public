@@ -1,9 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import AppLink from "@/components/ui/AppLink";
 import { useState } from "react";
 import type { LinkItem } from "@/content/types";
+import NavLink from "./NavLink";
 
 type Props = {
   items: LinkItem[];
@@ -40,14 +40,14 @@ export default function MobileMenu({ items, openLabel, closeLabel }: Props) {
           onKeyDown={(e) => e.key === "Escape" && close()}
         >
           {items.map((item) => (
-            <AppLink
+            <NavLink
               key={item.href}
               href={item.href}
-              className="block py-3 font-medium"
+              className="block py-3 font-medium text-muted decoration-2 underline-offset-8 aria-[current=page]:text-ink aria-[current=page]:underline"
               onClick={close}
             >
               {item.label}
-            </AppLink>
+            </NavLink>
           ))}
         </nav>
       )}

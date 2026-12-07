@@ -6,6 +6,7 @@ import { company } from "@/content/company";
 import { contactLink, navItems, routes } from "@/content/routes";
 import { uiText } from "@/content/ui";
 import MobileMenu from "./MobileMenu";
+import NavLink from "./NavLink";
 
 export default function Header() {
   return (
@@ -29,13 +30,14 @@ export default function Header() {
 
         <nav className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <AppLink
+            <NavLink
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-ink"
+              // 현재 페이지 메뉴 아래에 밑줄이 왼쪽에서 오른쪽으로 그어진다. 동작 줄이기 설정이면 바로 나타난다.
+              className="relative py-1 text-sm font-medium text-muted transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 after:ease-out hover:text-ink aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none"
             >
               {item.label}
-            </AppLink>
+            </NavLink>
           ))}
           <ButtonLink {...contactLink} size="sm" />
         </nav>
