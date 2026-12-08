@@ -10,9 +10,10 @@ import NavLink from "./NavLink";
 
 export default function Header() {
   return (
-    // 화면 폭을 꽉 채우고, 배경은 뒤가 흐리게 비치는 흰색이다.
-    // 흐림을 헤더 자체가 아닌 뒤 층(before)에 두어야 휴대폰 메뉴의 어두운 막(fixed)이 헤더 안에 갇히지 않고 화면 전체를 덮는다.
-    <header className="sticky top-0 isolate z-50 border-b border-line/80 before:absolute before:inset-0 before:-z-10 before:bg-white/75 before:backdrop-blur-md">
+    // 화면 폭을 꽉 채우는 흰 막대다.
+    // 흰 바탕을 헤더 자체가 아닌 뒤 층(before)에 두어야 휴대폰 메뉴의 어두운 막이 바탕 위가 아닌 아래에 깔린다.
+    // 페이지 전환 때 헤더는 제자리에 있도록 따로 이름을 붙인다(globals.css의 site-header).
+    <header className="sticky top-0 isolate z-50 border-b border-line [view-transition-name:site-header] before:absolute before:inset-0 before:-z-10 before:bg-white">
       <Container className="flex h-header items-center justify-between">
         <AppLink href={routes.home.path} className="flex items-center">
           {/* 로고 이미지에 회사 이름 글씨가 들어 있으므로 alt에 회사 이름을 넣는다.
@@ -32,7 +33,8 @@ export default function Header() {
               key={item.href}
               href={item.href}
               // 현재 페이지 메뉴는 남색으로 굵게 하고, 글자 오른쪽 위에 로고와 같은 파란 사각형을 붙인다.
-              className="relative py-2 text-small font-medium text-caption transition-colors duration-200 after:absolute after:top-1.5 after:-right-[9px] after:size-[5px] after:origin-bottom-left after:scale-0 after:bg-marker after:transition-transform after:duration-200 after:ease-out hover:text-body aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:after:scale-100 motion-reduce:after:transition-none"
+              marker
+              className="relative py-2 text-small font-medium text-caption transition-colors duration-200 hover:text-body aria-[current=page]:font-semibold aria-[current=page]:text-accent"
             >
               {item.label}
             </NavLink>
