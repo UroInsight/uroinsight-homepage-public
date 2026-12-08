@@ -8,10 +8,10 @@ export default function Technology() {
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {technology.items.map((item, i) => (
           <li key={item.title} className="border-t-2 border-line-strong pt-6">
-            <span className="text-sm text-accent tabular-nums">
+            <span className="text-label text-accent tabular-nums">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-3 text-xl font-bold">{item.title}</h3>
+            <h3 className="mt-3 text-title-3">{item.title}</h3>
             <p className="mt-2 whitespace-pre-line text-caption">{item.description}</p>
           </li>
         ))}

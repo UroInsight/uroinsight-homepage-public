@@ -8,7 +8,7 @@ export default function About() {
       <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
         {about.items.map((item) => (
           <li key={item.title} className="bg-white p-8">
-            <h3 className="text-2xl font-bold">{item.title}</h3>
+            <h3 className="text-title-2">{item.title}</h3>
             <p className="mt-3 whitespace-pre-line text-caption">{item.description}</p>
           </li>
         ))}

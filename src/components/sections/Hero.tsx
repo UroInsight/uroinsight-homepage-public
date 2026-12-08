@@ -24,10 +24,8 @@ export default function Hero() {
       <Container className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-24">
         <div className="rounded-2xl bg-black/50 p-6 backdrop-blur-sm md:bg-transparent md:p-0 md:backdrop-blur-none">
           <p className="font-semibold text-hero-accent">{hero.eyebrow}</p>
-          <h1 className="mt-4 text-4xl leading-tight font-bold tracking-tight whitespace-pre-line md:text-6xl">
-            {hero.title}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg whitespace-pre-line text-white/80">
+          <h1 className="mt-4 text-display whitespace-pre-line">{hero.title}</h1>
+          <p className="mt-6 max-w-xl text-lead whitespace-pre-line text-white/80">
             {hero.description}
           </p>
           <ButtonLink {...hero.cta} variant="inverse" className="mt-10" />

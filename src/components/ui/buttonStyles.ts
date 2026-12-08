@@ -6,8 +6,8 @@ const variants = {
 };
 
 const sizes = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-7 py-3.5",
+  sm: "px-4 py-2 text-small",
+  md: "px-7 py-3 text-base",
 };
 
 export type ButtonStyleProps = {

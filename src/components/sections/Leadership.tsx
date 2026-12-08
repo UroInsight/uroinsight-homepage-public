@@ -29,11 +29,11 @@ export default function Leadership() {
               />
             </div>
             <div className="flex flex-1 flex-col p-6">
-              <h3 className="text-2xl font-bold">
+              <h3 className="text-title-2">
                 {leader.name} <span className="text-accent">{leader.role}</span>
               </h3>
               <p className="mt-2 font-medium">{leader.affiliation}</p>
-              <ul className="mt-4 space-y-1.5 text-sm text-caption">
+              <ul className="mt-4 space-y-1.5 text-small text-caption">
                 {leader.career.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span aria-hidden className="text-accent">

@@ -15,8 +15,8 @@ export default function Contact() {
               key={group.title}
               className="border-t border-line-strong pt-6 first:border-t-0 first:pt-0"
             >
-              <h3 className="text-sm font-semibold">{group.title}</h3>
-              <dl className="mt-4 space-y-2 text-lg">
+              <h3 className="text-small font-semibold">{group.title}</h3>
+              <dl className="mt-4 space-y-2 text-lead">
                 {group.items.map((item) => (
                   <div key={item.value} className="flex gap-3">
                     {item.label && (

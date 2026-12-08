@@ -47,7 +47,7 @@ export default function Modal({ open, onClose, title, closeLabel, className, chi
       )}
     >
       <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
-        <h2 id={titleId} className="text-xl font-bold">
+        <h2 id={titleId} className="text-title-3">
           {title}
         </h2>
         <button
