@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import RevealText from "@/components/layout/RevealText";
 import { siteMetadata } from "@/lib/metadata";
 import "./globals.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <RevealText />
       </body>
     </html>
   );

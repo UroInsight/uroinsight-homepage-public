@@ -9,8 +9,10 @@ export default function Contact() {
       <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2">
         {contact.groups.map((group) => (
           <li key={group.title} className="bg-white p-card">
-            <h2 className="text-small font-semibold text-caption">{group.title}</h2>
-            <dl className="mt-4 space-y-2 text-lead">
+            <h2 data-reveal className="text-small font-semibold text-caption">
+              {group.title}
+            </h2>
+            <dl data-reveal className="mt-4 space-y-2 text-lead">
               {group.items.map((item) => (
                 <div key={item.value} className="flex gap-3">
                   {item.label && (

@@ -38,9 +38,11 @@ function ModuleCards() {
           key={item.id}
           className="flex flex-col rounded-card border border-line bg-white p-card"
         >
-          <p className="text-label font-semibold text-accent tabular-nums">{item.code}</p>
-          <h3 className="mt-1 text-title-2">{item.name}</h3>
-          <p className="mt-3 whitespace-pre-line text-caption">{item.description}</p>
+          <div data-reveal>
+            <p className="text-label font-semibold text-accent tabular-nums">{item.code}</p>
+            <h3 className="mt-1 text-title-2">{item.name}</h3>
+            <p className="mt-3 whitespace-pre-line text-caption">{item.description}</p>
+          </div>
           <ul className="mt-auto flex flex-wrap gap-2 pt-5">
             {item.tags.map((tag) => (
               <li key={tag}>

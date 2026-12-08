@@ -165,6 +165,38 @@ html:has(dialog[open]) {
   }
 }
 
+/* ===== 글자 나타나기 =====
+   data-reveal을 붙인 글자는 화면에 들어올 때 위에서부터 차례로 떠오르며 나타난다(RevealText.tsx).
+   다른 페이지에서 넘어왔을 때는 맨 위 제목이 나온 다음에 시작한다. 이미지와 배경에는 붙이지 않는다.
+   움직임 줄이기를 켰거나 스크립트가 꺼진 브라우저에서는 처음부터 다 보인다. */
+:root {
+  --reveal-duration: 520ms;
+  /* 함께 화면에 들어온 글자 사이의 간격 */
+  --reveal-step: 90ms;
+  /* 페이지를 옮겼을 때 제목이 나타나는 동안 기다리는 시간 */
+  --reveal-after-title: calc(var(--title-in-delay) + var(--title-in) * 0.75);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    /* 스크립트가 불러와지지 않아도 3초 뒤에는 보이게 한다. */
+    animation: reveal-failsafe 0s linear 3s forwards;
+  }
+  /* 함께 들어온 글자 중 몇 번째인지(--reveal-index)에 따라 조금씩 늦게 시작한다. */
+  [data-revealed] {
+    animation: rise-in var(--reveal-duration) var(--ease-enter)
+      calc(var(--reveal-wait, 0ms) + var(--reveal-index, 0) * var(--reveal-step)) both;
+  }
+  [data-revealed="after-title"] {
+    --reveal-wait: var(--reveal-after-title);
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
 /* ===== 페이지 전환 =====
    사이트 안에서 다른 페이지로 갈 때 이미지, 배경, 본문은 바로 바뀌고 맨 위 제목 글자만 움직인다
    (PageTitle.tsx의 page-title). 이전 제목은 빠르게 흐려지고, 그다음 새 제목이 조금 떠오르며 나타난다.
