@@ -156,9 +156,25 @@ body {
   --intro-ring-soft: #6fb0f0;
 }
 
-/* 재생 중에는 페이지가 스크롤되지 않는다. */
-html[data-hero-intro] {
-  overflow: hidden;
+/* 인트로가 떠 있는 동안에는 처음 그려질 때부터 스크롤을 막는다. 스크롤바 자리는 비워 두므로(scrollbar-gutter)
+   그 자리를 인트로 배경색으로 칠해(scrollbar-color) 화면 전체가 인트로로 보이게 한다.
+   자리를 아예 없애면 인트로가 끝나고 스크롤바가 다시 생길 때 히어로가 옆으로 밀린다. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hero-intro:not([hidden])) {
+    overflow: hidden;
+    background: var(--intro-bg-2);
+    scrollbar-color: var(--intro-bg-2) var(--intro-bg-2);
+  }
+  /* 안전장치(아래)와 같이, 스크립트가 실행되지 않으면 6초 뒤 스크롤을 다시 풀어 준다. */
+  html:has(.hero-intro:not([hidden], [data-running])) {
+    animation: hero-intro-unlock 0s linear 6s forwards;
+  }
+}
+@keyframes hero-intro-unlock {
+  to {
+    overflow: visible;
+    background: transparent;
+  }
 }
 
 .hero-intro {
@@ -169,6 +185,23 @@ html[data-hero-intro] {
 }
 .hero-intro[hidden] {
   display: none;
+}
+/* 움직임 줄이기를 켠 방문자에게는 인트로 없이 바로 히어로를 보여 준다. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro {
+    display: none;
+  }
+}
+/* 안전장치: 스크립트가 실행되지 않으면 6초 뒤 인트로를 걷어 내, 남색 화면에 갇히지 않게 한다.
+   스크립트가 재생을 시작하면(data-running) 이 장치는 꺼진다. */
+.hero-intro:not([data-running]) {
+  animation: hero-intro-failsafe 0s linear 6s forwards;
+}
+@keyframes hero-intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .hero-intro-cover {
