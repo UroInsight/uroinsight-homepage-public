@@ -140,3 +140,162 @@ body {
   line-height: var(--text-base--line-height);
   word-break: keep-all;
 }
+
+/* ===== 홈 첫 화면 인트로 =====
+   판독실 모니터 같은 깊은 남색 화면. CT 영상은 둥근 촬영 범위 안에 상이 맺히므로,
+   가운데에 브랜드 남색이 은은하게 고인 둥근 영역과 아주 옅은 테두리 원을 둔다.
+   움직임은 heroIntroMotion.ts가 맡고, 여기서는 처음 모습만 정한다. */
+:root {
+  --intro-bg-1: #0b1829;
+  --intro-bg-2: #070e19;
+  --intro-bg-3: #04070c;
+  --intro-text: rgb(234 244 255 / 0.88);
+  --intro-glow-core: rgb(160 210 255);
+  --intro-ring-light: #eaf4ff;
+  --intro-ring-mid: #8fc6ff;
+  --intro-ring-soft: #6fb0f0;
+}
+
+/* 재생 중에는 페이지가 스크롤되지 않는다. */
+html[data-hero-intro] {
+  overflow: hidden;
+}
+
+.hero-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* 헤더(z-50)까지 덮는다. */
+  cursor: pointer;
+}
+.hero-intro[hidden] {
+  display: none;
+}
+
+.hero-intro-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: radial-gradient(
+    130% 95% at 50% 46%,
+    var(--intro-bg-1) 0%,
+    var(--intro-bg-2) 52%,
+    var(--intro-bg-3) 100%
+  );
+}
+/* 둥근 촬영 범위 */
+.hero-intro-cover::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: min(86vmin, 820px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--brand-navy) 55%, transparent),
+    color-mix(in srgb, var(--brand-navy) 22%, transparent) 62%,
+    color-mix(in srgb, var(--brand-navy) 6%, transparent) 92%,
+    transparent 100%
+  );
+  box-shadow: inset 0 0 0 1px rgb(160 205 245 / 0.07);
+}
+/* 화면 위쪽에서 은은하게 내려오는 빛 */
+.hero-intro-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--brand-blue) 6%, transparent),
+    transparent 35%
+  );
+}
+
+.hero-intro-mark {
+  position: relative;
+  width: clamp(160px, 14vw, 240px);
+}
+/* 공식 로고를 흰색으로 바꿔 쓴다. 흐린 사본은 미리 흐리게 그려 두고 투명도만 바꾼다. */
+.hero-intro-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  filter: brightness(0) invert(1);
+  will-change: opacity, transform;
+}
+.hero-intro-logo-blur {
+  position: absolute;
+  inset: 0;
+  filter: brightness(0) invert(1) blur(10px);
+}
+
+/* 슬로건. 글자 크기는 작게 두고, 자간을 계산해서 로고와 같은 길이로 맞춘다.
+   경계가 움직이는 가림막(mask)과, 그 반대로 움직여 제자리에 머무는 글자 묶음(text). 둘 다 위치만 움직인다. */
+.hero-intro-slogan {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + clamp(14px, 1.6vw, 22px));
+  margin: 0;
+  white-space: nowrap;
+  color: var(--intro-text);
+  font-size: clamp(0.75rem, 0.62rem + 0.32vw, 0.9375rem);
+  font-weight: 500;
+  line-height: 1.2;
+  word-break: normal;
+}
+.hero-intro-slogan-mask {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  will-change: transform;
+  mask-image: linear-gradient(90deg, #000 55%, transparent 66.667%);
+}
+.hero-intro-slogan-text {
+  position: absolute;
+  top: 0;
+  white-space: pre;
+  will-change: transform;
+}
+.hero-intro-slogan-text > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* 원 창. 크기와 무늬는 화면 크기에 맞춰 스크립트가 정한다. */
+.hero-intro-port {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-intro-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.hero-intro-ring-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  will-change: transform, opacity;
+}
+.hero-intro-ring {
+  position: absolute;
+  overflow: visible;
+  opacity: 0;
+  will-change: transform, opacity;
+}

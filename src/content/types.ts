@@ -29,6 +29,8 @@ export type HeroContent = {
   description: string;
   cta: LinkItem;
   backgroundImage: string;
+  /** 홈 첫 화면 인트로에서 로고 아래에 나오는 슬로건 */
+  introSlogan: string;
 };
 
 export type FeatureItem = {
