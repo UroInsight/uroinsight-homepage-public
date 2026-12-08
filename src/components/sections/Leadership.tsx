@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ListMarker from "@/components/ui/ListMarker";
 import Section from "@/components/ui/Section";
 import { sectionIds } from "@/content/routes";
 import { leadership } from "@/content/about";
@@ -16,7 +17,7 @@ export default function Leadership() {
         {leadership.items.map((leader) => (
           <li
             key={leader.name}
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
+            className="flex flex-col overflow-hidden rounded-card border border-line bg-white"
           >
             <div className="relative aspect-4/3 md:aspect-square">
               <Image
@@ -28,17 +29,15 @@ export default function Leadership() {
                 className="object-cover object-top"
               />
             </div>
-            <div className="flex flex-1 flex-col p-6">
-              <h3 className="text-2xl font-bold">
-                {leader.name} <span className="text-brand">{leader.role}</span>
+            <div className="flex flex-1 flex-col p-card">
+              <h3 className="text-title-2">
+                {leader.name} <span className="text-accent">{leader.role}</span>
               </h3>
               <p className="mt-2 font-medium">{leader.affiliation}</p>
-              <ul className="mt-4 space-y-1.5 text-sm text-muted">
+              <ul className="mt-4 space-y-1.5 text-small text-caption">
                 {leader.career.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span aria-hidden className="text-brand">
-                      ·
-                    </span>
+                    <ListMarker />
                     {item}
                   </li>
                 ))}

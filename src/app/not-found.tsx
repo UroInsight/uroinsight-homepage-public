@@ -7,8 +7,8 @@ export default function NotFound() {
   return (
     <main className="flex-1">
       <Section>
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{notFound.title}</h1>
-        <p className="mt-4 text-muted">{notFound.description}</p>
+        <h1 className="text-title-1">{notFound.title}</h1>
+        <p className="mt-4 text-lead text-caption">{notFound.description}</p>
         <ButtonLink {...notFound.homeLink} className="mt-10" />
       </Section>
     </main>

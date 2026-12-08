@@ -1,17 +1,108 @@
 @import "tailwindcss";
 
+/* 브랜드 색. 로고에 쓰인 두 색이며, 색값은 여기에만 적는다.
+   컴포넌트에서 바로 쓰지 않고 아래 용도별 색을 거쳐서 쓴다. */
+:root {
+  --brand-navy: #17365d;
+  --brand-blue: #3279bf;
+}
+
+/* 색은 쓰이는 곳(용도)으로 이름을 붙인다. 컴포넌트는 여기 있는 이름만 쓴다.
+   파랑(brand-blue)은 버튼, 링크처럼 누르거나 고르는 것과, 로고에서 가져온 목록 사각형에만 쓴다. */
 @theme inline {
-  --color-brand: #1d4ed8;
-  --color-brand-dark: #1e3a8a;
-  --color-brand-soft: #eff6ff;
-  --color-brand-light: #93c5fd;
-  --color-night: #0b1033;
-  --color-ink: #111827;
-  --color-muted: #6b7280;
+  /* Tailwind 기본 색(gray-500 등)은 끄고, 아래 색만 쓸 수 있게 한다. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* 글자 */
+  --color-body: #111827;
+  --color-caption: #6b7280;
+  --color-accent: var(--brand-navy);
+  --color-link: var(--brand-blue);
+  --color-link-hover: var(--brand-navy);
+
+  /* 버튼. 진한 띠 섹션 위에는 흰 버튼(inverse)만 쓴다. 파란 버튼은 배경과 잘 구분되지 않는다. */
+  --color-button: var(--brand-blue);
+  --color-button-hover: var(--brand-navy);
+  --color-button-text: #ffffff;
+  --color-button-inverse: #ffffff;
+  --color-button-inverse-hover: color-mix(in srgb, var(--brand-blue) 10%, white);
+  --color-button-inverse-text: var(--brand-navy);
+
+  /* 상호작용 */
+  --color-indicator: var(--brand-blue);
+  /* 목록 앞 작은 사각형. 로고의 파란 사각형과 같은 색이다. */
+  --color-marker: var(--brand-blue);
+  --color-focus: var(--brand-blue);
+  /* 입력 칸 테두리는 흰 배경과 3:1 이상으로 대비해야 칸이 보인다. 장식용 구분선(line)보다 진하다. */
+  --color-control-border: #878e9b;
+
+  /* 태그 */
+  --color-tag: color-mix(in srgb, var(--brand-blue) 10%, white);
+  --color-tag-text: var(--brand-navy);
+
+  /* 선 */
   --color-line: #e5e7eb;
+  --color-line-strong: #111827;
+
+  /* 배경 */
   --color-surface: #f8fafc;
-  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --color-section-dark: var(--brand-navy);
+  --color-hero: #0b1033;
+  --color-hero-accent: color-mix(in srgb, var(--brand-blue) 50%, white);
+  --color-footer: #111827;
+  --color-overlay: #0b1033;
+
+  /* 글꼴은 Pretendard 하나만 쓴다. 불러오기 전이나 실패했을 때는 기기의 한글 글꼴로 보인다. */
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+
+  /* 글자 크기. 쓰이는 곳(역할)으로 이름을 붙이고, Tailwind 기본 크기(text-xl 등)는 끈다.
+     큰 제목은 화면 폭에 따라 커진다. 한글은 글자가 빽빽해 본문 줄 간격을 넉넉히(1.7) 둔다. */
+  --text-*: initial;
+  --text-display: clamp(2.5rem, 1.6rem + 3.2vw, 4rem); /* 40 → 64px, 홈 히어로 큰 제목 */
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+  --text-title-1: clamp(1.875rem, 1.5rem + 1.3vw, 2.5rem); /* 30 → 40px, 페이지와 섹션 제목 */
+  --text-title-1--line-height: 1.25;
+  --text-title-1--letter-spacing: -0.025em;
+  --text-title-1--font-weight: 700;
+  --text-title-2: 1.5rem; /* 24px, 큰 카드 제목 */
+  --text-title-2--line-height: 1.35;
+  --text-title-2--letter-spacing: -0.015em;
+  --text-title-2--font-weight: 700;
+  --text-title-3: 1.25rem; /* 20px, 작은 제목, 소식 제목, 모달 제목 */
+  --text-title-3--line-height: 1.4;
+  --text-title-3--letter-spacing: -0.01em;
+  --text-title-3--font-weight: 700;
+  --text-lead: 1.125rem; /* 18px, 제목 밑 소개 문장, 연락처 */
+  --text-lead--line-height: 1.7;
+  --text-base: 1rem; /* 16px, 본문 */
+  --text-base--line-height: 1.7;
+  --text-small: 0.875rem; /* 14px, 메뉴, 날짜, 목록, 작은 버튼 */
+  --text-small--line-height: 1.6;
+  --text-label: 0.8125rem; /* 13px, 태그, M1 같은 코드 */
+  --text-label--line-height: 1.4;
+  --text-fine: 0.75rem; /* 12px, 저작권 문구 */
+  --text-fine--line-height: 1.5;
+
+  /* 큰 여백. 작은 여백은 Tailwind 기본 4px 눈금을 쓴다.
+     (제목→본문 12px, 본문→날짜 같은 부가 정보 16px, 묶음 사이 32px) */
+  /* 64 → 112px, 섹션 위아래 */
+  --spacing-section: clamp(4rem, 2.4rem + 5vw, 7rem);
+  /* 40 → 56px, 섹션 제목과 내용 사이 */
+  --spacing-section-head: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
+  /* 24 → 32px, 카드 안쪽 */
+  --spacing-card: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+
+  /* 모서리 둥글기. 모든 것을 같은 둥글기로 하지 않고 역할별로 나눈다. Tailwind 기본값은 끈다.
+     완전히 둥근 모양(rounded-full)은 태그, 점, 동그란 버튼에만 쓴다. */
+  --radius-*: initial;
+  --radius-control: 0.5rem; /* 8px, 버튼, 정렬 상자 */
+  --radius-card: 0.75rem; /* 12px, 카드, 사진, 영상, 모달 */
 }
 
 html {
@@ -27,6 +118,12 @@ html {
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /* 키보드로 이동했을 때 보이는 테두리를 사이트 전체에서 같은 모양으로 맞춘다. 마우스로 누를 때는 나타나지 않는다. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 }
 
 /* 모달이 열려 있는 동안 뒤 페이지가 스크롤되지 않게 한다. */
@@ -36,7 +133,10 @@ html:has(dialog[open]) {
 
 body {
   background: #ffffff;
-  color: var(--color-ink);
+  color: var(--color-body);
   font-family: var(--font-sans);
+  /* 크기를 따로 정하지 않은 글자는 본문(base) 크기와 줄 간격을 따른다. */
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
   word-break: keep-all;
 }

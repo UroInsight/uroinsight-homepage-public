@@ -3,7 +3,6 @@ import type { FeatureItem, LeaderItem, SectionContent } from "./types";
 
 export const about: SectionContent<FeatureItem> = {
   heading: {
-    label: "About",
     title: "한 번의 촬영으로\n더 많은 것을 봅니다",
     description:
       "(주)유로인사이트는 CT와 MRI를 인공지능으로 재분석하는 기술을 만듭니다.\n전립선 질환 진료의 문제를 해결하고자 합니다.",
@@ -28,7 +27,6 @@ export const about: SectionContent<FeatureItem> = {
 
 export const leadership: SectionContent<LeaderItem> = {
   heading: {
-    label: "Leadership",
     title: "임원진",
   },
   items: Object.values(leaders),

@@ -4,7 +4,6 @@ export type LinkItem = {
 };
 
 export type SectionHeadingContent = {
-  label: string;
   title: string;
   description?: string;
 };
@@ -12,7 +11,10 @@ export type SectionHeadingContent = {
 export type Company = {
   name: string;
   nameEn: string;
+  /** 기호만 있는 로고 */
   logo: string;
+  /** 기호와 회사 이름 글씨가 함께 있는 로고 */
+  logoFull: string;
   ceo: string;
   businessNumber: string;
   address: string;

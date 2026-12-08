@@ -3,7 +3,6 @@ import type { ContactContent } from "./types";
 
 export const contact: ContactContent = {
   heading: {
-    label: "Contact",
     title: "문의하기",
   },
   groups: [

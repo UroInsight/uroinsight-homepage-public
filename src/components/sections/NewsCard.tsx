@@ -15,7 +15,7 @@ export default function NewsCard({ item }: { item: NewsItem }) {
       rel="noopener noreferrer"
       className="group flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-8"
     >
-      <div className="relative aspect-16/10 w-full shrink-0 overflow-hidden rounded-xl bg-surface md:w-72">
+      <div className="relative aspect-16/10 w-full shrink-0 overflow-hidden rounded-card bg-surface md:w-72">
         {item.thumbnail ? (
           <Image
             src={item.thumbnail}
@@ -36,12 +36,12 @@ export default function NewsCard({ item }: { item: NewsItem }) {
       </div>
 
       <div className="min-w-0">
-        <h2 className="line-clamp-2 text-xl font-bold tracking-tight transition-colors group-hover:text-brand">
+        <h2 className="line-clamp-2 text-title-3 transition-colors group-hover:text-link">
           {item.title}
           <span className="sr-only"> {newsPage.newTabLabel}</span>
         </h2>
-        <p className="mt-3 line-clamp-3 text-muted">{item.summary}</p>
-        <time dateTime={item.date} className="mt-4 block text-sm text-muted">
+        <p className="mt-3 line-clamp-3 text-caption">{item.summary}</p>
+        <time dateTime={item.date} className="mt-4 block text-small text-caption">
           {formatDate(item.date)}
         </time>
       </div>

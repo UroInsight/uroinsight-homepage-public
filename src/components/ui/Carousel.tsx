@@ -17,7 +17,7 @@ type Props = {
 const SWIPE_THRESHOLD = 50;
 
 const arrowButton =
-  "flex size-11 items-center justify-center rounded-full border border-line bg-white transition-colors enabled:hover:border-ink disabled:opacity-40";
+  "flex size-11 items-center justify-center rounded-full border border-line bg-white transition-colors enabled:hover:border-line-strong disabled:opacity-40";
 
 export default function Carousel({ slides, prevLabel, nextLabel }: Props) {
   const [index, setIndex] = useState(0);
@@ -45,7 +45,7 @@ export default function Carousel({ slides, prevLabel, nextLabel }: Props) {
               onClick={() => goTo(i)}
               className={cn(
                 "h-2 rounded-full transition-all",
-                i === index ? "w-6 bg-brand" : "w-2 bg-line hover:bg-muted",
+                i === index ? "w-6 bg-indicator" : "w-2 bg-line hover:bg-caption",
               )}
             />
           ))}

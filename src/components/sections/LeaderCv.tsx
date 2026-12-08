@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ListMarker from "@/components/ui/ListMarker";
 import Modal from "@/components/ui/Modal";
 import type { LeaderItem } from "@/content/types";
 
@@ -20,9 +21,9 @@ export default function LeaderCv({ leader, openLabel, closeLabel }: Props) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+        className="text-small font-semibold text-link transition-colors hover:text-link-hover"
       >
-        {openLabel} <span aria-hidden>→</span>
+        {openLabel}
       </button>
 
       <Modal
@@ -31,20 +32,18 @@ export default function LeaderCv({ leader, openLabel, closeLabel }: Props) {
         closeLabel={closeLabel}
         title={
           <>
-            {leader.name} <span className="text-brand">{leader.role}</span>
+            {leader.name} <span className="text-accent">{leader.role}</span>
           </>
         }
       >
         <div className="space-y-8">
           {leader.cv.map((section) => (
             <section key={section.title}>
-              <h3 className="text-sm font-bold tracking-wide text-brand">{section.title}</h3>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed">
+              <h3 className="text-small font-bold text-accent">{section.title}</h3>
+              <ul className="mt-3 space-y-2 text-small">
                 {section.items.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span aria-hidden className="text-brand">
-                      ·
-                    </span>
+                    <ListMarker />
                     {item}
                   </li>
                 ))}

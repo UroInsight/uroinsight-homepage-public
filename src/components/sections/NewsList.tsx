@@ -28,7 +28,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
               type="button"
               aria-pressed={tab === t.value}
               onClick={() => setTab(t.value)}
-              className="relative py-3 font-medium text-muted transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-ink after:transition-transform hover:text-ink aria-pressed:text-ink aria-pressed:after:scale-x-100"
+              className="relative py-3 font-medium text-caption transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-current after:transition-transform hover:text-body aria-pressed:text-body aria-pressed:after:scale-x-100"
             >
               {t.label}
             </button>
@@ -42,7 +42,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
           id="news-sort"
           value={sort}
           onChange={(e) => setSort(e.target.value as NewsSort)}
-          className="rounded-md border border-line px-3 py-1.5 text-sm"
+          className="rounded-control border border-control-border px-3 py-1.5 text-small"
         >
           {newsPage.sortOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -61,7 +61,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-8 rounded-xl border border-line py-20 text-center text-muted">
+        <p className="mt-8 rounded-card border border-line py-20 text-center text-caption">
           {newsPage.emptyMessage}
         </p>
       )}
