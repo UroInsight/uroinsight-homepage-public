@@ -52,8 +52,10 @@
   --color-footer: #111827;
   --color-overlay: #0b1033;
 
-  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-mono: var(--font-geist-mono);
+  /* 글꼴은 Pretendard 하나만 쓴다. 불러오기 전이나 실패했을 때는 기기의 한글 글꼴로 보인다. */
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
 }
 
 html {
