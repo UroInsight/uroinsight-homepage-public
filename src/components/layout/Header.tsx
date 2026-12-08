@@ -12,20 +12,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
-        <AppLink
-          href={routes.home.path}
-          className="flex items-center gap-2 text-lg font-bold tracking-tight"
-        >
-          {/* 바로 옆에 회사명이 있으므로 alt는 비워 스크린리더가 중복으로 읽지 않게 한다. */}
+        <AppLink href={routes.home.path} className="flex items-center">
+          {/* 로고 이미지에 회사 이름 글씨가 들어 있으므로 alt에 회사 이름을 넣는다.
+              크기는 예전 로고(기호 + 글자)의 전체 폭에 맞췄다. */}
           <Image
-            src={company.logo}
-            alt=""
-            width={18}
-            height={19}
+            src={company.logoFull}
+            alt={company.nameEn}
+            width={112}
+            height={22}
             loading="eager"
-            className="translate-y-0.1"
           />
-          {company.nameEn}
         </AppLink>
 
         <nav className="hidden items-center gap-8 md:flex">
