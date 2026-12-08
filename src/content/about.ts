@@ -1,5 +1,14 @@
 import { leaders } from "./leaders";
-import type { FeatureItem, LeaderItem, SectionContent } from "./types";
+import { routes } from "./routes";
+import type { FeatureItem, LeaderItem, PageHeaderContent, SectionContent } from "./types";
+
+// 페이지 맨 위 제목 영역
+export const aboutPage: { header: PageHeaderContent } = {
+  header: {
+    title: routes.about.label,
+    description: "유로인사이트는 의료영상의 잠재력을 진료의 가치로 바꾸고 있습니다.",
+  },
+};
 
 export const about: SectionContent<FeatureItem> = {
   heading: {

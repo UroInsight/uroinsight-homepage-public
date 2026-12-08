@@ -1,4 +1,13 @@
-import type { FeatureItem, SectionContent, SolutionsContent } from "./types";
+import { routes } from "./routes";
+import type { FeatureItem, PageHeaderContent, SectionContent, SolutionsContent } from "./types";
+
+// 페이지 맨 위 제목 영역
+export const solutionsPage: { header: PageHeaderContent } = {
+  header: {
+    title: routes.solutions.label,
+    description: "검진부터 진단, 유전자 예측까지 하나의 흐름으로 이어지는 진료에 기여합니다.",
+  },
+};
 
 export const solutions: SolutionsContent = {
   heading: {

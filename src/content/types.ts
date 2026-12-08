@@ -106,6 +106,6 @@ export type NewsTab = "all" | NewsCategory;
 export type NewsSort = "latest" | "oldest";
 
 export type ContactContent = {
-  heading: SectionHeadingContent;
+  header: PageHeaderContent;
   groups: ContactGroup[];
 };

@@ -1,9 +1,12 @@
 import { company } from "./company";
+import { routes } from "./routes";
 import type { ContactContent } from "./types";
 
 export const contact: ContactContent = {
-  heading: {
-    title: "문의하기",
+  // 페이지 맨 위 제목 영역
+  header: {
+    title: routes.contact.label,
+    description: "제품과 협업에 관한 문의를 기다립니다.",
   },
   groups: [
     {
