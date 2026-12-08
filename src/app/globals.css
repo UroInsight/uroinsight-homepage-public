@@ -168,7 +168,19 @@ html:has(dialog[open]) {
 /* ===== 글자 나타나기 =====
    data-reveal을 붙인 글자는 화면에 들어올 때 위에서부터 차례로 떠오르며 나타난다(RevealText.tsx).
    다른 페이지에서 넘어왔을 때는 맨 위 제목이 나온 다음에 시작한다. 이미지와 배경에는 붙이지 않는다.
+   글자에는 처음부터 멈춰 둔 애니메이션만 걸어 두고, 스크립트는 태그를 바꾸지 않고 재생만 한다.
    움직임 줄이기를 켰거나 스크립트가 꺼진 브라우저에서는 처음부터 다 보인다. */
+/* 스크립트가 계산된 시간을 읽을 수 있도록 시간 값으로 등록한다. */
+@property --reveal-step {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+@property --reveal-after-title {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
 :root {
   --reveal-duration: 520ms;
   /* 함께 화면에 들어온 글자 사이의 간격 */
@@ -177,23 +189,18 @@ html:has(dialog[open]) {
   --reveal-after-title: calc(var(--title-in-delay) + var(--title-in) * 0.75);
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal]:not([data-revealed]) {
-    opacity: 0;
-    /* 스크립트가 불러와지지 않아도 3초 뒤에는 보이게 한다. */
-    animation: reveal-failsafe 0s linear 3s forwards;
-  }
-  /* 함께 들어온 글자 중 몇 번째인지(--reveal-index)에 따라 조금씩 늦게 시작한다. */
-  [data-revealed] {
-    animation: rise-in var(--reveal-duration) var(--ease-enter)
-      calc(var(--reveal-wait, 0ms) + var(--reveal-index, 0) * var(--reveal-step)) both;
-  }
-  [data-revealed="after-title"] {
-    --reveal-wait: var(--reveal-after-title);
+  [data-reveal] {
+    /* 첫 장면(투명)에 멈춰 있다가, 화면에 들어오면 RevealText가 재생한다.
+       스크립트가 불러와지지 않아도 3초 뒤에는 보이게 한다(RevealText가 시작하면 이 안전장치는 끈다). */
+    animation:
+      rise-in var(--reveal-duration) var(--ease-enter) both paused,
+      reveal-failsafe 0s linear 3s forwards;
   }
 }
 @keyframes reveal-failsafe {
   to {
     opacity: 1;
+    transform: none;
   }
 }
 
