@@ -3,8 +3,6 @@ import type { LinkItem } from "./types";
 export type PageRoute = {
   path: string;
   label: string;
-  // 브라우저 탭과 검색 결과에 보이는 제목. 없으면 label을 쓰고, 뒤에 회사 이름이 붙는다.
-  title?: string;
   // 검색 결과와 링크 미리보기에서 제목 아래에 보이는 설명
   description: string;
 };
@@ -14,7 +12,6 @@ export const routes = {
   home: {
     path: "/",
     label: "홈",
-    title: "CT와 MRI 의료영상 AI",
     description:
       "유로인사이트는 CT와 MRI 영상에서 진단의 단서를 찾는 의료영상 AI 기업입니다. 한 번의 촬영에서 더 많은 정보를 읽어 내 더 정확하고 효율적인 진료를 지원합니다.",
   },
@@ -27,7 +24,6 @@ export const routes = {
   solutions: {
     path: "/solutions",
     label: "솔루션",
-    title: "의료영상 AI 솔루션",
     description:
       "유로인사이트의 의료영상 AI 솔루션은 전립선 MRI 영역 분할과 병변 검출, BRCA 유전자 변이 예측을 지원합니다. 검진부터 진단, 유전자 예측까지 하나의 흐름으로 이어지는 진료에 기여합니다.",
   },
