@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ListMarker from "@/components/ui/ListMarker";
 import Section from "@/components/ui/Section";
 import { sectionIds } from "@/content/routes";
 import { leadership } from "@/content/about";
@@ -36,9 +37,7 @@ export default function Leadership() {
               <ul className="mt-4 space-y-1.5 text-small text-caption">
                 {leader.career.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span aria-hidden className="text-accent">
-                      ·
-                    </span>
+                    <ListMarker />
                     {item}
                   </li>
                 ))}

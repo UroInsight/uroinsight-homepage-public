@@ -2,7 +2,6 @@ import type { FeatureItem, SectionContent, SolutionsContent } from "./types";
 
 export const solutions: SolutionsContent = {
   heading: {
-    label: "Solutions",
     title: "검진-진단-유전자예측까지 하나의 흐름으로",
     description:
       "추가 촬영과 침습적 검사를 줄이는 것이 목표입니다.\nCT와 MRI를 더 깊이 읽어내는 네 가지 모듈을 개발하고 있습니다.",
@@ -49,7 +48,6 @@ export const solutions: SolutionsContent = {
 
 export const technology: SectionContent<FeatureItem> = {
   heading: {
-    label: "Technology",
     title: "핵심 기술",
     description: "의료 영상을 정량화하고 해석하는 기술을 연구하고 있습니다.",
   },

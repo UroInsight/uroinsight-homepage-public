@@ -4,7 +4,6 @@ export type LinkItem = {
 };
 
 export type SectionHeadingContent = {
-  label: string;
   title: string;
   description?: string;
 };

@@ -8,7 +8,7 @@
 }
 
 /* 색은 쓰이는 곳(용도)으로 이름을 붙인다. 컴포넌트는 여기 있는 이름만 쓴다.
-   파랑(brand-blue)은 버튼, 링크처럼 누르거나 고르는 것에만 쓴다. */
+   파랑(brand-blue)은 버튼, 링크처럼 누르거나 고르는 것과, 로고에서 가져온 목록 사각형에만 쓴다. */
 @theme inline {
   /* Tailwind 기본 색(gray-500 등)은 끄고, 아래 색만 쓸 수 있게 한다. */
   --color-*: initial;
@@ -32,6 +32,8 @@
 
   /* 상호작용 */
   --color-indicator: var(--brand-blue);
+  /* 목록 앞 작은 사각형. 로고의 파란 사각형과 같은 색이다. */
+  --color-marker: var(--brand-blue);
   --color-focus: var(--brand-blue);
   /* 입력 칸 테두리는 흰 배경과 3:1 이상으로 대비해야 칸이 보인다. 장식용 구분선(line)보다 진하다. */
   --color-control-border: #878e9b;
