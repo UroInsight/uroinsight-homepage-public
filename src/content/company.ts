@@ -10,7 +10,7 @@ export const company: Company = {
   businessNumber: "764-81-04002",
   address: "서울 서대문구 신촌역로 29, 405호",
   addressEn: "405, 29 Sinchonyeok-ro, Seodaemun-gu, Seoul, Republic of Korea",
-  email: "uroinsight@gmail.com",
+  email: "contact@uroinsight.ai",
   copyrightYear: 2026,
 };
 
