@@ -1,6 +1,9 @@
 import Solutions from "@/components/sections/Solutions";
 import Technology from "@/components/sections/Technology";
 import { routes } from "@/content/routes";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(routes.solutions);
 
 export default function SolutionsPage() {
   return (

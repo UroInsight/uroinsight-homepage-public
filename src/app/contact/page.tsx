@@ -1,5 +1,8 @@
 import Contact from "@/components/sections/Contact";
 import { routes } from "@/content/routes";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(routes.contact);
 
 export default function ContactPage() {
   return (
