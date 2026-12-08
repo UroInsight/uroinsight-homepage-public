@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
-/* 색은 쓰이는 곳(용도)으로 이름을 붙인다. 컴포넌트는 여기 있는 이름만 쓴다. */
+/* 브랜드 색. 로고에 쓰인 두 색이며, 색값은 여기에만 적는다.
+   컴포넌트에서 바로 쓰지 않고 아래 용도별 색을 거쳐서 쓴다. */
+:root {
+  --brand-navy: #17365d;
+  --brand-blue: #3279bf;
+}
+
+/* 색은 쓰이는 곳(용도)으로 이름을 붙인다. 컴포넌트는 여기 있는 이름만 쓴다.
+   파랑(brand-blue)은 버튼, 링크처럼 누르거나 고르는 것에만 쓴다. */
 @theme inline {
   /* Tailwind 기본 색(gray-500 등)은 끄고, 아래 색만 쓸 수 있게 한다. */
   --color-*: initial;
@@ -10,24 +18,24 @@
   /* 글자 */
   --color-body: #111827;
   --color-caption: #6b7280;
-  --color-accent: #1d4ed8;
-  --color-link: #1d4ed8;
-  --color-link-hover: #1e3a8a;
+  --color-accent: var(--brand-navy);
+  --color-link: var(--brand-blue);
+  --color-link-hover: var(--brand-navy);
 
-  /* 버튼 */
-  --color-button: #1d4ed8;
-  --color-button-hover: #1e3a8a;
+  /* 버튼. 진한 띠 섹션 위에는 흰 버튼(inverse)만 쓴다. 파란 버튼은 배경과 잘 구분되지 않는다. */
+  --color-button: var(--brand-blue);
+  --color-button-hover: var(--brand-navy);
   --color-button-text: #ffffff;
   --color-button-inverse: #ffffff;
-  --color-button-inverse-hover: #eff6ff;
-  --color-button-inverse-text: #1e3a8a;
+  --color-button-inverse-hover: color-mix(in srgb, var(--brand-blue) 10%, white);
+  --color-button-inverse-text: var(--brand-navy);
 
   /* 상호작용 */
-  --color-indicator: #1d4ed8;
+  --color-indicator: var(--brand-blue);
 
   /* 태그 */
-  --color-tag: #eff6ff;
-  --color-tag-text: #1d4ed8;
+  --color-tag: color-mix(in srgb, var(--brand-blue) 10%, white);
+  --color-tag-text: var(--brand-navy);
 
   /* 선 */
   --color-line: #e5e7eb;
@@ -35,9 +43,9 @@
 
   /* 배경 */
   --color-surface: #f8fafc;
-  --color-section-dark: #1e3a8a;
+  --color-section-dark: var(--brand-navy);
   --color-hero: #0b1033;
-  --color-hero-accent: #93c5fd;
+  --color-hero-accent: color-mix(in srgb, var(--brand-blue) 50%, white);
   --color-footer: #111827;
   --color-overlay: #0b1033;
 
