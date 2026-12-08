@@ -11,13 +11,13 @@ export default function Contact() {
 
         <div className="space-y-10">
           {contact.groups.map((group) => (
-            <div key={group.title} className="border-t border-ink pt-6 first:border-t-0 first:pt-0">
+            <div key={group.title} className="border-t border-line-strong pt-6 first:border-t-0 first:pt-0">
               <h3 className="text-sm font-semibold">{group.title}</h3>
               <dl className="mt-4 space-y-2 text-lg">
                 {group.items.map((item) => (
                   <div key={item.value} className="flex gap-3">
                     {item.label && (
-                      <dt className="w-16 shrink-0 font-semibold text-muted">{item.label}</dt>
+                      <dt className="w-16 shrink-0 font-semibold text-caption">{item.label}</dt>
                     )}
                     <dd className="break-all select-all">{item.value}</dd>
                   </div>

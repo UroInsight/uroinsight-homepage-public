@@ -3,7 +3,7 @@ import { company, footer } from "@/content/company";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white/60">
+    <footer className="bg-footer text-white/60">
       <Container className="py-14">
         <p className="text-lg font-bold text-white">{company.nameEn}</p>
         <ul className="mt-5 space-y-1 text-sm">

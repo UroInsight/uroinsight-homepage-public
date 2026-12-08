@@ -7,7 +7,7 @@ export default function PageHeader({ title, description }: PageHeaderContent) {
     <div className="bg-surface">
       <Container className="py-16 md:py-20">
         <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{title}</h1>
-        {description && <p className="mt-4 text-muted">{description}</p>}
+        {description && <p className="mt-4 text-caption">{description}</p>}
       </Container>
     </div>
   );

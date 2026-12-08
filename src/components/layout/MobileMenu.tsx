@@ -28,9 +28,9 @@ export default function MobileMenu({ items, openLabel, closeLabel }: Props) {
         aria-controls="mobile-menu"
         onClick={() => setOpenedAt(open ? null : pathname)}
       >
-        <span className="block h-0.5 w-5 bg-ink" />
-        <span className="mt-1.5 block h-0.5 w-5 bg-ink" />
-        <span className="mt-1.5 block h-0.5 w-5 bg-ink" />
+        <span className="block h-0.5 w-5 bg-current" />
+        <span className="mt-1.5 block h-0.5 w-5 bg-current" />
+        <span className="mt-1.5 block h-0.5 w-5 bg-current" />
       </button>
 
       {open && (
@@ -43,7 +43,7 @@ export default function MobileMenu({ items, openLabel, closeLabel }: Props) {
             <NavLink
               key={item.href}
               href={item.href}
-              className="block py-3 font-medium text-muted decoration-2 underline-offset-8 aria-[current=page]:text-ink aria-[current=page]:underline"
+              className="block py-3 font-medium text-caption decoration-2 underline-offset-8 aria-[current=page]:text-body aria-[current=page]:underline"
               onClick={close}
             >
               {item.label}

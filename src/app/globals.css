@@ -1,15 +1,46 @@
 @import "tailwindcss";
 
+/* 색은 쓰이는 곳(용도)으로 이름을 붙인다. 컴포넌트는 여기 있는 이름만 쓴다. */
 @theme inline {
-  --color-brand: #1d4ed8;
-  --color-brand-dark: #1e3a8a;
-  --color-brand-soft: #eff6ff;
-  --color-brand-light: #93c5fd;
-  --color-night: #0b1033;
-  --color-ink: #111827;
-  --color-muted: #6b7280;
+  /* Tailwind 기본 색(gray-500 등)은 끄고, 아래 색만 쓸 수 있게 한다. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* 글자 */
+  --color-body: #111827;
+  --color-caption: #6b7280;
+  --color-accent: #1d4ed8;
+  --color-link: #1d4ed8;
+  --color-link-hover: #1e3a8a;
+
+  /* 버튼 */
+  --color-button: #1d4ed8;
+  --color-button-hover: #1e3a8a;
+  --color-button-text: #ffffff;
+  --color-button-inverse: #ffffff;
+  --color-button-inverse-hover: #eff6ff;
+  --color-button-inverse-text: #1e3a8a;
+
+  /* 상호작용 */
+  --color-indicator: #1d4ed8;
+
+  /* 태그 */
+  --color-tag: #eff6ff;
+  --color-tag-text: #1d4ed8;
+
+  /* 선 */
   --color-line: #e5e7eb;
+  --color-line-strong: #111827;
+
+  /* 배경 */
   --color-surface: #f8fafc;
+  --color-section-dark: #1e3a8a;
+  --color-hero: #0b1033;
+  --color-hero-accent: #93c5fd;
+  --color-footer: #111827;
+  --color-overlay: #0b1033;
+
   --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: var(--font-geist-mono);
 }
@@ -36,7 +67,7 @@ html:has(dialog[open]) {
 
 body {
   background: #ffffff;
-  color: var(--color-ink);
+  color: var(--color-body);
   font-family: var(--font-sans);
   word-break: keep-all;
 }

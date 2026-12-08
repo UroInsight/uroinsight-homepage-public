@@ -9,7 +9,7 @@ export default function About() {
         {about.items.map((item) => (
           <li key={item.title} className="bg-white p-8">
             <h3 className="text-2xl font-bold">{item.title}</h3>
-            <p className="mt-3 whitespace-pre-line text-muted">{item.description}</p>
+            <p className="mt-3 whitespace-pre-line text-caption">{item.description}</p>
           </li>
         ))}
       </ul>

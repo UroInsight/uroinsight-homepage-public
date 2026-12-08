@@ -1,8 +1,8 @@
 import { cn } from "@/lib/cn";
 
 const variants = {
-  primary: "bg-brand text-white hover:bg-brand-dark",
-  inverse: "bg-white text-brand-dark hover:bg-brand-soft",
+  primary: "bg-button text-button-text hover:bg-button-hover",
+  inverse: "bg-button-inverse text-button-inverse-text hover:bg-button-inverse-hover",
 };
 
 const sizes = {

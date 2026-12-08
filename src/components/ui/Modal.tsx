@@ -42,7 +42,7 @@ export default function Modal({ open, onClose, title, closeLabel, className, chi
       // 패널 바깥(::backdrop 영역)을 클릭하면 이벤트 대상이 dialog 자신이 된다.
       onClick={(e) => e.target === e.currentTarget && close()}
       className={cn(
-        "m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-xl backdrop:bg-night/60 open:flex",
+        "m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl bg-white text-body shadow-xl backdrop:bg-overlay/60 open:flex",
         className,
       )}
     >
@@ -54,7 +54,7 @@ export default function Modal({ open, onClose, title, closeLabel, className, chi
           type="button"
           onClick={close}
           aria-label={closeLabel}
-          className="-m-2 rounded-full p-2 text-muted transition-colors hover:bg-surface hover:text-ink"
+          className="-m-2 rounded-full p-2 text-caption transition-colors hover:bg-surface hover:text-body"
         >
           <svg
             aria-hidden
