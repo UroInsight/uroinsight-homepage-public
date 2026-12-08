@@ -42,7 +42,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
           id="news-sort"
           value={sort}
           onChange={(e) => setSort(e.target.value as NewsSort)}
-          className="rounded-md border border-control-border px-3 py-1.5 text-small"
+          className="rounded-control border border-control-border px-3 py-1.5 text-small"
         >
           {newsPage.sortOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -61,7 +61,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-8 rounded-xl border border-line py-20 text-center text-caption">
+        <p className="mt-8 rounded-card border border-line py-20 text-center text-caption">
           {newsPage.emptyMessage}
         </p>
       )}

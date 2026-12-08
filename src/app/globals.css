@@ -86,6 +86,21 @@
   --text-label--line-height: 1.4;
   --text-fine: 0.75rem; /* 12px, 저작권 문구 */
   --text-fine--line-height: 1.5;
+
+  /* 큰 여백. 작은 여백은 Tailwind 기본 4px 눈금을 쓴다.
+     (제목→본문 12px, 본문→날짜 같은 부가 정보 16px, 묶음 사이 32px) */
+  /* 64 → 112px, 섹션 위아래 */
+  --spacing-section: clamp(4rem, 2.4rem + 5vw, 7rem);
+  /* 40 → 56px, 섹션 제목과 내용 사이 */
+  --spacing-section-head: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
+  /* 24 → 32px, 카드 안쪽 */
+  --spacing-card: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+
+  /* 모서리 둥글기. 모든 것을 같은 둥글기로 하지 않고 역할별로 나눈다. Tailwind 기본값은 끈다.
+     완전히 둥근 모양(rounded-full)은 태그, 점, 동그란 버튼에만 쓴다. */
+  --radius-*: initial;
+  --radius-control: 0.5rem; /* 8px, 버튼, 정렬 상자 */
+  --radius-card: 0.75rem; /* 12px, 카드, 사진, 영상, 모달 */
 }
 
 html {

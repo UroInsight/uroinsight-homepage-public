@@ -5,7 +5,7 @@ import Container from "./Container";
 export default function PageHeader({ title, description }: PageHeaderContent) {
   return (
     <div className="bg-surface">
-      <Container className="py-16 md:py-20">
+      <Container className="py-section">
         <h1 className="text-title-1">{title}</h1>
         {description && <p className="mt-4 text-lead text-caption">{description}</p>}
       </Container>

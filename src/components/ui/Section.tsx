@@ -30,10 +30,10 @@ export default function Section({
   children,
 }: Props) {
   return (
-    <section id={id} className={cn("py-24", tones[tone], sectionClassName)}>
+    <section id={id} className={cn("py-section", tones[tone], sectionClassName)}>
       <Container className={className}>
         {heading && <SectionHeading {...heading} />}
-        <div className={cn(heading && "mt-12")}>{children}</div>
+        <div className={cn(heading && "mt-section-head")}>{children}</div>
       </Container>
     </section>
   );

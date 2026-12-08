@@ -22,7 +22,7 @@ export function buttonStyles({
   className,
 }: ButtonStyleProps = {}) {
   return cn(
-    "inline-block rounded-full font-semibold transition-colors",
+    "inline-block rounded-control font-semibold transition-colors",
     variants[variant],
     sizes[size],
     className,

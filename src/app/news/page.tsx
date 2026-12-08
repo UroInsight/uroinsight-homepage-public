@@ -11,7 +11,7 @@ export default function NewsPage() {
   return (
     <main className="flex-1">
       <PageHeader {...newsPage.header} />
-      <Container className="py-12 md:py-16">
+      <Container className="pt-section-head pb-section">
         <NewsList items={newsItems} />
       </Container>
     </main>

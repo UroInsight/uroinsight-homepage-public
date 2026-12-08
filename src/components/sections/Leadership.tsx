@@ -16,7 +16,7 @@ export default function Leadership() {
         {leadership.items.map((leader) => (
           <li
             key={leader.name}
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
+            className="flex flex-col overflow-hidden rounded-card border border-line bg-white"
           >
             <div className="relative aspect-4/3 md:aspect-square">
               <Image
@@ -28,7 +28,7 @@ export default function Leadership() {
                 className="object-cover object-top"
               />
             </div>
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-card">
               <h3 className="text-title-2">
                 {leader.name} <span className="text-accent">{leader.role}</span>
               </h3>
