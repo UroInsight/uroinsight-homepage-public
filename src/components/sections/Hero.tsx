@@ -21,7 +21,7 @@ export default function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-hero/30 md:bg-transparent md:bg-linear-to-r md:from-hero md:via-hero/60 md:to-transparent" />
 
-      <Container className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-section">
+      <Container className="flex min-h-[calc(100svh-var(--header-height))] flex-col justify-center py-section">
         <div className="rounded-card bg-black/50 p-6 backdrop-blur-sm md:bg-transparent md:p-0 md:backdrop-blur-none">
           <p className="font-semibold text-hero-accent">{hero.eyebrow}</p>
           <h1 className="mt-4 text-display whitespace-pre-line">{hero.title}</h1>

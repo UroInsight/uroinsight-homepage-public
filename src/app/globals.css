@@ -5,6 +5,9 @@
 :root {
   --brand-navy: #17365d;
   --brand-blue: #3279bf;
+
+  /* 헤더 높이. 히어로 높이 계산과 페이지 안 이동 위치가 이 값을 따른다. */
+  --header-height: 4rem;
 }
 
 /* 색은 쓰이는 곳(용도)으로 이름을 붙인다. 컴포넌트는 여기 있는 이름만 쓴다.
@@ -54,6 +57,11 @@
   --color-footer: #111827;
   --color-overlay: #0b1033;
 
+  /* 어두운 배경(푸터, 진한 띠 섹션) 위의 글자와 선. 흰색의 진하기만 다르게 한다. */
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: color-mix(in srgb, #ffffff 72%, transparent);
+  --color-on-dark-line: color-mix(in srgb, #ffffff 14%, transparent);
+
   /* 글꼴은 Pretendard 하나만 쓴다. 불러오기 전이나 실패했을 때는 기기의 한글 글꼴로 보인다. */
   --font-sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
@@ -97,6 +105,8 @@
   --spacing-section-head: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
   /* 24 → 32px, 카드 안쪽 */
   --spacing-card: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+  /* 헤더 높이(h-header, top-header) */
+  --spacing-header: var(--header-height);
 
   /* 모서리 둥글기. 모든 것을 같은 둥글기로 하지 않고 역할별로 나눈다. Tailwind 기본값은 끈다.
      완전히 둥근 모양(rounded-full)은 태그, 점, 동그란 버튼에만 쓴다. */
@@ -107,7 +117,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: var(--header-height);
   /* 모달이 열려 스크롤바가 사라져도 그 폭을 비워 두어 화면이 옆으로 밀리지 않게 한다. */
   scrollbar-gutter: stable;
 }
