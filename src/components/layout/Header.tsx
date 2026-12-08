@@ -10,8 +10,10 @@ import NavLink from "./NavLink";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between">
+    // 화면 폭을 꽉 채우고, 배경은 뒤가 흐리게 비치는 흰색이다.
+    // 흐림을 헤더 자체가 아닌 뒤 층(before)에 두어야 휴대폰 메뉴의 어두운 막(fixed)이 헤더 안에 갇히지 않고 화면 전체를 덮는다.
+    <header className="sticky top-0 isolate z-50 border-b border-line/80 before:absolute before:inset-0 before:-z-10 before:bg-white/75 before:backdrop-blur-md">
+      <Container className="flex h-header items-center justify-between">
         <AppLink href={routes.home.path} className="flex items-center">
           {/* 로고 이미지에 회사 이름 글씨가 들어 있으므로 alt에 회사 이름을 넣는다.
               크기는 예전 로고(기호 + 글자)의 전체 폭에 맞췄다. */}
@@ -24,22 +26,23 @@ export default function Header() {
           />
         </AppLink>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-9 md:flex">
           {navItems.map((item) => (
             <NavLink
               key={item.href}
               href={item.href}
-              // 현재 페이지 메뉴 아래에 밑줄이 왼쪽에서 오른쪽으로 그어진다. 동작 줄이기 설정이면 바로 나타난다.
-              className="relative py-1 text-small font-medium text-caption transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:text-body aria-[current=page]:text-body aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none"
+              // 현재 페이지 메뉴는 남색으로 굵게 하고, 글자 오른쪽 위에 로고와 같은 파란 사각형을 붙인다.
+              className="relative py-2 text-small font-medium text-caption transition-colors duration-200 after:absolute after:top-1.5 after:-right-[9px] after:size-[5px] after:origin-bottom-left after:scale-0 after:bg-marker after:transition-transform after:duration-200 after:ease-out hover:text-body aria-[current=page]:font-semibold aria-[current=page]:text-accent aria-[current=page]:after:scale-100 motion-reduce:after:transition-none"
             >
               {item.label}
             </NavLink>
           ))}
-          <ButtonLink {...contactLink} size="sm" />
+          <ButtonLink {...contactLink} size="sm" className="ml-1" />
         </nav>
 
         <MobileMenu
-          items={[...navItems, contactLink]}
+          items={navItems}
+          action={contactLink}
           openLabel={uiText.openMenu}
           closeLabel={uiText.closeMenu}
         />
