@@ -54,7 +54,8 @@
   --color-section-dark: var(--brand-navy);
   --color-hero: #0b1033;
   --color-hero-accent: color-mix(in srgb, var(--brand-blue) 50%, white);
-  --color-footer: #111827;
+  /* 히어로와 같은 짙은 남색 */
+  --color-footer: #0b1033;
   --color-overlay: #0b1033;
 
   /* 어두운 배경(푸터, 진한 띠 섹션) 위의 글자와 선. 흰색의 진하기만 다르게 한다. */
