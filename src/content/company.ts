@@ -16,11 +16,6 @@ export const company: Company = {
 // 검색엔진이 대표 주소로 선택한 www 주소를 기준으로 사용
 export const siteUrl = "https://www.uroinsight.ai";
 
-export const siteMetadata = {
-  title: company.nameEn,
-  description: "CT와 MRI에서 진단의 단서를 찾는 의료 AI 기업",
-};
-
 export const footer = {
   // 바깥 배열 하나가 한 줄이다. 한 줄에 여러 항목을 넣으면 나란히 보임
   companyInfo: [

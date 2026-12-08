@@ -1,6 +1,9 @@
 import About from "@/components/sections/About";
 import Leadership from "@/components/sections/Leadership";
 import { routes } from "@/content/routes";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(routes.about);
 
 export default function AboutPage() {
   return (
