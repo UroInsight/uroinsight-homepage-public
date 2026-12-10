@@ -1,9 +1,9 @@
 import { routes } from "./routes";
 import type {
-  FeatureItem,
   PageHeaderContent,
   SectionContent,
   SolutionItem,
+  TechnologyContent,
   VideoContent,
 } from "./types";
 
@@ -59,8 +59,8 @@ export const demoVideo: VideoContent = {
   label: "UroInsight 구동 영상",
 };
 
-// 솔루션: 핵심 기술
-export const technology: SectionContent<FeatureItem> = {
+// 솔루션: 핵심 기술. 왼쪽에 CT 분할 결과 화면을 띄우고 오른쪽에 기술을 적는다.
+export const technology: TechnologyContent = {
   heading: {
     title: "핵심 기술",
     description: "영상에서 장기를 찾아 크기를 재고, 눈에 보이지 않는 특징까지 숫자로 바꿉니다.",
@@ -84,4 +84,10 @@ export const technology: SectionContent<FeatureItem> = {
         "여러 모듈의 결과를 리포트 한 장에 모읍니다. 여러 명을 한 번에 만들 수 있습니다.",
     },
   ],
+  image: {
+    src: "/images/prostate-ct.jpg",
+    width: 1029,
+    height: 787,
+    alt: "복부 CT의 가로, 앞뒤, 옆 방향 단면과 골반 3D 영상. 전립선이 빨간색으로 표시되어 있습니다.",
+  },
 };

@@ -77,6 +77,11 @@ export type ImagingReadoutContent = {
   image: ImageContent;
 };
 
+/** 솔루션의 핵심 기술 */
+export type TechnologyContent = SectionContent<FeatureItem> & {
+  image: ImageContent;
+};
+
 /** 홈의 진료 흐름 섹션 */
 export type CareFlowContent = {
   heading: SectionHeadingContent;
