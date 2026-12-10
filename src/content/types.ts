@@ -52,6 +52,56 @@ export type VideoContent = {
   label: string;
 };
 
+/** 회사소개의 문제: 지금 진료에서 겪는 불편과 유로인사이트의 방법 */
+export type ProblemItem = {
+  title: string;
+  problem: string;
+  approach: string;
+};
+
+/** 홈의 CT 단면 섹션 */
+export type CtReadoutContent = {
+  heading: SectionHeadingContent;
+  /** AI가 재는 것 목록 */
+  items: string[];
+  /** 도식 위 이름표. 도식의 그림 위치는 CtReadout.tsx에 있다. */
+  labels: {
+    visceralFat: string;
+    aorticCalcification: string;
+    muscle: string;
+    boneDensity: string;
+    prostate: string;
+    pelvisSlice: string;
+  };
+  /** 도식 아래 작은 안내 */
+  caption: string;
+  /** 화면 읽기 프로그램이 읽는 도식 설명 */
+  figureLabel: string;
+};
+
+/** 홈의 진료 흐름 섹션 */
+export type CareFlowContent = {
+  heading: SectionHeadingContent;
+  steps: {
+    stage: string;
+    title: string;
+    description: string;
+  }[];
+  link: LinkItem;
+};
+
+/** 홈의 종합 리포트 섹션 */
+export type ReportContent = {
+  heading: SectionHeadingContent;
+  sheet: {
+    title: string;
+    badge: string;
+    /** position은 눈금 위 표시 위치(0~100). 구성을 보여 주는 그림이라 실제 수치가 아니다. */
+    items: { label: string; position: number }[];
+    note: string;
+  };
+};
+
 export type CvSection = {
   title: string;
   items: string[];

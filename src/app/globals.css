@@ -11,7 +11,8 @@
 }
 
 /* 색은 쓰이는 곳(용도)으로 이름을 붙인다. 컴포넌트는 여기 있는 이름만 쓴다.
-   파랑(brand-blue)은 버튼, 링크처럼 누르거나 고르는 것과, 로고에서 가져온 목록 사각형에만 쓴다. */
+   파랑(brand-blue)은 버튼, 링크처럼 누르거나 고르는 것과, 로고에서 가져온 목록 사각형,
+   그리고 도식에서 "AI가 재는 곳"을 짚을 때만 쓴다. */
 @theme inline {
   /* Tailwind 기본 색(gray-500 등)은 끄고, 아래 색만 쓸 수 있게 한다. */
   --color-*: initial;
@@ -54,6 +55,12 @@
   --color-footer: #0b1033;
   --color-overlay: #0b1033;
 
+  /* 도식(홈의 CT 단면, 진료 흐름). 남색 선과 옅은 남색 면으로 그리고, AI가 재는 곳만 파랑으로 짚는다. */
+  --color-figure: var(--brand-navy);
+  --color-figure-fill: color-mix(in srgb, var(--brand-navy) 22%, white);
+  --color-figure-faint: color-mix(in srgb, var(--brand-navy) 35%, transparent);
+  --color-figure-accent: var(--brand-blue);
+
   /* 어두운 배경(푸터, 진한 띠 섹션) 위의 글자와 선. 흰색의 진하기만 다르게 한다. */
   --color-on-dark: #ffffff;
   --color-on-dark-muted: color-mix(in srgb, #ffffff 72%, transparent);
@@ -93,9 +100,9 @@
   --text-title-3--font-weight: 700;
   --text-lead: 1.125rem; /* 18px, 제목 밑 소개 문장, 연락처 */
   --text-lead--line-height: 1.7;
-  --text-base: 1rem; /* 16px, 본문 */
+  --text-base: 1rem; /* 16px, 본문, 약력 목록, 항목 이름 */
   --text-base--line-height: 1.7;
-  --text-small: 0.875rem; /* 14px, 메뉴, 날짜, 목록, 작은 버튼 */
+  --text-small: 0.875rem; /* 14px, 메뉴, 날짜, 작은 버튼, 보조 설명 */
   --text-small--line-height: 1.6;
   --text-label: 0.8125rem; /* 13px, 태그, M1 같은 코드 */
   --text-label--line-height: 1.4;
@@ -198,6 +205,32 @@ html:has(dialog[open]) {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ===== 진료 흐름 (CareFlow.tsx) =====
+   화면에 들어오면 1번 단계에서 잠시 머문 뒤, 선이 다음 원까지 채워진다.
+   선이 원에 닿는 순간 원에 색이 들어오고 그 단계 글이 조금 커진다. 마지막 단계에서 멈춘다.
+   시간은 여기에서만 정하고, 스크립트는 이 값을 읽어 다음 단계로 넘어가는 때만 정한다. */
+@property --flow-line-move {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+@property --flow-hold {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+:root {
+  /* 선이 한 칸을 채우는 시간. 천천히 출발해 천천히 닿는다. */
+  --flow-line-move: 550ms;
+  --ease-flow-line: cubic-bezier(0.65, 0, 0.35, 1);
+  /* 한 단계에 머무는 시간 */
+  --flow-hold: 500ms;
+  /* 원에 색이 들고 글이 커지는 시간 */
+  --flow-focus: 350ms;
+  /* 지금 단계 글이 커지는 정도 */
+  --flow-focus-scale: 1.04;
 }
 
 /* ===== 페이지 전환 =====

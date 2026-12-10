@@ -48,11 +48,14 @@ export const contactLink: LinkItem = toLink(routes.contact);
 // 각 섹션의 id. 페이지 안의 해당 위치로 바로 가는 주소(예: `/solutions#technology`)에 쓰인다.
 export const sectionIds = {
   hero: "hero",
-  about: "about",
+  origin: "origin",
   solutions: "solutions",
   technology: "technology",
   leadership: "leadership",
   contact: "contact",
+  ctReadout: "ct-readout",
+  careFlow: "care-flow",
+  report: "report",
   demoVideo: "demo-video",
 } as const;
 

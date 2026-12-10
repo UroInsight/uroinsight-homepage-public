@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { readTime } from "@/lib/readTime";
 
 /** globals.css의 "글자 나타나기"에 정한 애니메이션 이름 */
 const RISE = "rise-in";
@@ -12,13 +13,6 @@ function findAnimation(el: Element, name: string) {
   return el
     .getAnimations()
     .find((a): a is CSSAnimation => a instanceof CSSAnimation && a.animationName === name);
-}
-
-// globals.css에 시간으로 등록한 값(예: 0.09s, 90ms)을 밀리초 숫자로 읽는다.
-function readTime(name: string) {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const number = parseFloat(value) || 0;
-  return value.endsWith("ms") ? number : number * 1000;
 }
 
 /**

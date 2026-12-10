@@ -40,7 +40,7 @@ export default function LeaderCv({ leader, openLabel, closeLabel }: Props) {
           {leader.cv.map((section) => (
             <section key={section.title}>
               <h3 className="text-small font-bold text-accent">{section.title}</h3>
-              <ul className="mt-3 space-y-2 text-small">
+              <ul className="mt-3 space-y-2 text-base">
                 {section.items.map((item) => (
                   <li key={item} className="flex gap-2">
                     <ListMarker />
