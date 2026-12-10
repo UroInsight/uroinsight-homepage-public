@@ -6,7 +6,7 @@ export const contact: ContactContent = {
   // 맨 위 제목 영역
   header: {
     title: routes.contact.label,
-    description: "문의는 메일로 보내 주세요.",
+    description: "궁금하신 점은 메일을 통해 문의해주세요.",
   },
   labels: {
     email: "메일",
