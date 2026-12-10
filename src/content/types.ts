@@ -122,14 +122,6 @@ export type SectionContent<T> = {
   items: T[];
 };
 
-export type ContactGroup = {
-  title: string;
-  items: {
-    label?: string;
-    value: string;
-  }[];
-};
-
 export type PageHeaderContent = {
   title: string;
   description?: string;
@@ -155,5 +147,9 @@ export type NewsSort = "latest" | "oldest";
 
 export type ContactContent = {
   header: PageHeaderContent;
-  groups: ContactGroup[];
+  /** 메일과 주소 앞에 붙는 이름 */
+  labels: {
+    email: string;
+    address: string;
+  };
 };
