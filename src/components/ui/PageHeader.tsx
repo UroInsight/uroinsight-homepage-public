@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { SectionId } from "@/content/routes";
-import { hero } from "@/content/home";
 import type { PageHeaderContent } from "@/content/types";
+import { pageHeaderImage } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import Container from "./Container";
 
@@ -25,14 +25,16 @@ type Props = PageHeaderContent & {
   size?: keyof typeof sizes;
   /** 제목 위 작은 글자(홈의 회사 이름) */
   eyebrow?: string;
+  /** 뒤에 까는 이미지. 넣지 않으면 모든 페이지가 같이 쓰는 이미지(pageHeaderImage)를 깐다. */
+  backgroundImage?: string;
   /** 제목 아래에 두는 버튼 등. 페이지를 옮길 때 움직이지 않는다. */
   children?: React.ReactNode;
 };
 
 /**
- * 모든 페이지 맨 위의 제목 영역. 홈 히어로와 같은 이미지를 깐다.
+ * 모든 페이지 맨 위의 제목 영역. 홈은 자기 이미지를, 다른 페이지는 같은 이미지를 깐다.
  * 이미지는 영역 높이와 상관없이 항상 "화면 높이"에 맞춰 같은 자리에 그려지고, 영역은 그 위쪽만 보여 준다.
- * 그래서 페이지를 옮겨도 이미지는 그대로 있고, 제목 글자만 떠오르며 바뀐다(data-page-title, globals.css의 "페이지 전환").
+ * 그래서 다른 페이지끼리 옮겨도 이미지는 그대로 있고, 제목 글자만 떠오르며 바뀐다(data-page-title, globals.css의 "페이지 전환").
  */
 export default function PageHeader({
   id,
@@ -40,6 +42,7 @@ export default function PageHeader({
   eyebrow,
   title,
   description,
+  backgroundImage = pageHeaderImage,
   children,
 }: Props) {
   const style = sizes[size];
@@ -47,11 +50,11 @@ export default function PageHeader({
   return (
     <section id={id} className="relative isolate overflow-hidden bg-hero text-white">
       <div className="absolute inset-x-0 top-0 -z-10 h-svh">
-        {/* 첫 화면에 바로 보이는 이미지라 먼저 불러온다. 모든 페이지가 같은 크기 설정을 써서 한 번 받은 이미지를 다시 쓴다.
+        {/* 첫 화면에 바로 보이는 이미지라 먼저 불러온다. 다른 페이지들은 같은 이미지와 크기 설정을 써서 한 번 받은 이미지를 다시 쓴다.
             화면이 16:9보다 세로로 길면(모바일) 이미지가 높이에 맞춰 화면보다 넓게 커지므로,
             그 너비(화면 높이 × 16/9)를 sizes로 알려줘야 흐려지지 않는다. */}
         <Image
-          src={hero.backgroundImage}
+          src={backgroundImage}
           alt=""
           fill
           sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"

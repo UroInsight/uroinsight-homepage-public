@@ -12,6 +12,7 @@ export default function Hero() {
       eyebrow={hero.eyebrow}
       title={hero.title}
       description={hero.description}
+      backgroundImage={hero.backgroundImage}
     >
       <ButtonLink {...hero.cta} variant="inverse" className="mt-10 self-start" />
     </PageHeader>

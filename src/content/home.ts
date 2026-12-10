@@ -14,7 +14,7 @@ export const hero: HeroContent = {
   title: "From Image\nto Insight.",
   description: "의료 영상의 잠재력을 가치로 전환하여\n더 정확하고 효율적인 진료 환경을 만듭니다.",
   cta: contactLink,
-  backgroundImage: "/images/web-bg.jpg",
+  backgroundImage: "/images/hero-bg.jpg",
   introSlogan: "From Image to Insight",
 };
 
