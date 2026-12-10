@@ -35,7 +35,7 @@ export default function NewsCard({ item }: { item: NewsItem }) {
         )}
       </div>
 
-      <div className="min-w-0">
+      <div data-reveal className="min-w-0">
         <h2 className="line-clamp-2 text-title-3 transition-colors group-hover:text-link">
           {item.title}
           <span className="sr-only"> {newsPage.newTabLabel}</span>

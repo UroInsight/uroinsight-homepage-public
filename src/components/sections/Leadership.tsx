@@ -29,12 +29,12 @@ export default function Leadership() {
                 className="object-cover object-top"
               />
             </div>
-            <div className="flex flex-1 flex-col p-card">
+            <div data-reveal className="flex flex-1 flex-col p-card">
               <h3 className="text-title-2">
                 {leader.name} <span className="text-accent">{leader.role}</span>
               </h3>
               <p className="mt-2 font-medium">{leader.affiliation}</p>
-              <ul className="mt-4 space-y-1.5 text-small text-caption">
+              <ul className="mt-4 space-y-1.5 text-base text-caption">
                 {leader.career.map((item) => (
                   <li key={item} className="flex gap-2">
                     <ListMarker />

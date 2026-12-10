@@ -1,8 +1,9 @@
+/** 홈을 뺀 모든 페이지 제목 영역에 까는 이미지. 홈 첫 화면 이미지는 home.ts의 hero에 있다. */
+export const pageHeaderImage = "/images/web-bg.jpg";
+
 export const uiText = {
   openMenu: "메뉴 열기",
   closeMenu: "메뉴 닫기",
-  prevSlide: "이전",
-  nextSlide: "다음",
   openCv: "약력 보기",
   closeModal: "닫기",
 };

@@ -19,9 +19,11 @@ export const siteMetadata: Metadata = {
 };
 
 // 페이지의 제목, 설명, 대표 주소, 링크 미리보기를 routes 정의로 만든다.
+// 브라우저 탭과 검색 결과에 보이는 제목은 홈이면 회사 이름만, 다른 페이지면 "메뉴 이름 | 회사 이름"이다.
 // 홈은 레이아웃과 같은 단계라 title.template이 적용되지 않으므로, 회사 이름은 여기서 직접 붙인다.
 export function pageMetadata(route: PageRoute): Metadata {
-  const title = `${route.title ?? route.label} | ${company.nameEn}`;
+  const title =
+    route.path === routes.home.path ? company.nameEn : `${route.label} | ${company.nameEn}`;
 
   return {
     title,

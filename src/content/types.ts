@@ -29,6 +29,8 @@ export type HeroContent = {
   description: string;
   cta: LinkItem;
   backgroundImage: string;
+  /** 홈 첫 화면 인트로에서 로고 아래에 나오는 슬로건 */
+  introSlogan: string;
 };
 
 export type FeatureItem = {
@@ -41,15 +43,66 @@ export type SolutionItem = {
   code: string;
   name: string;
   description: string;
-  tags: string[];
 };
 
-export type SolutionsContent = SectionContent<SolutionItem> & {
-  video: {
-    src: string;
-    label: string;
+export type VideoContent = {
+  heading: SectionHeadingContent;
+  src: string;
+  /** 화면 읽기 프로그램이 읽는 영상 이름 */
+  label: string;
+};
+
+/** 회사소개의 문제: 지금 진료에서 겪는 불편과 유로인사이트의 방법 */
+export type ProblemItem = {
+  title: string;
+  problem: string;
+  approach: string;
+};
+
+/** 크기를 미리 아는 이미지(글자 옆에 띄우는 분석 영상 등) */
+export type ImageContent = {
+  src: string;
+  /** 원본 픽셀 크기. 불러오기 전에 자리를 잡는 데 쓴다. */
+  width: number;
+  height: number;
+  /** 화면 읽기 프로그램이 읽는 영상 설명 */
+  alt: string;
+};
+
+/** 홈의 의료영상 섹션 */
+export type ImagingReadoutContent = {
+  heading: SectionHeadingContent;
+  /** AI가 재는 것 목록 */
+  items: string[];
+  image: ImageContent;
+};
+
+/** 솔루션의 핵심 기술 */
+export type TechnologyContent = SectionContent<FeatureItem> & {
+  image: ImageContent;
+};
+
+/** 홈의 진료 흐름 섹션 */
+export type CareFlowContent = {
+  heading: SectionHeadingContent;
+  steps: {
+    stage: string;
+    title: string;
+    description: string;
+  }[];
+  link: LinkItem;
+};
+
+/** 홈의 종합 리포트 섹션 */
+export type ReportContent = {
+  heading: SectionHeadingContent;
+  sheet: {
+    title: string;
+    badge: string;
+    /** position은 눈금 위 표시 위치(0~100). 구성을 보여 주는 그림이라 실제 수치가 아니다. */
+    items: { label: string; position: number }[];
+    note: string;
   };
-  modulesLabel: string;
 };
 
 export type CvSection = {
@@ -70,14 +123,6 @@ export type LeaderItem = {
 export type SectionContent<T> = {
   heading: SectionHeadingContent;
   items: T[];
-};
-
-export type ContactGroup = {
-  title: string;
-  items: {
-    label?: string;
-    value: string;
-  }[];
 };
 
 export type PageHeaderContent = {
@@ -104,6 +149,10 @@ export type NewsTab = "all" | NewsCategory;
 export type NewsSort = "latest" | "oldest";
 
 export type ContactContent = {
-  heading: SectionHeadingContent;
-  groups: ContactGroup[];
+  header: PageHeaderContent;
+  /** 메일과 주소 앞에 붙는 이름 */
+  labels: {
+    email: string;
+    address: string;
+  };
 };

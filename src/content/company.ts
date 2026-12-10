@@ -10,7 +10,7 @@ export const company: Company = {
   businessNumber: "764-81-04002",
   address: "서울 서대문구 신촌역로 29, 405호",
   addressEn: "405, 29 Sinchonyeok-ro, Seodaemun-gu, Seoul, Republic of Korea",
-  email: "uroinsight@gmail.com",
+  email: "contact@uroinsight.ai",
   copyrightYear: 2026,
 };
 
@@ -18,12 +18,12 @@ export const company: Company = {
 export const siteUrl = "https://www.uroinsight.ai";
 
 export const footer = {
-  // 바깥 배열 하나가 한 줄이다. 한 줄에 여러 항목을 넣으면 나란히 보임
+  // 컴퓨터 화면에서는 한 줄로 이어지고, 휴대폰에서는 한 항목씩 줄을 바꾼다.
   companyInfo: [
-    [{ label: "대표:", value: company.ceo }],
-    [{ label: "사업자등록번호:", value: company.businessNumber }],
-    [{ label: "주소:", value: company.address }],
-    [{ label: "E-mail:", value: company.email }],
+    { label: "대표", value: company.ceo },
+    { label: "사업자등록번호", value: company.businessNumber },
+    { label: "주소", value: company.address },
+    { label: "E-mail", value: company.email },
   ],
   copyright: `© ${company.copyrightYear} ${company.nameEn}. All rights reserved.`,
 };
