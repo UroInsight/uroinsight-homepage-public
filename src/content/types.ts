@@ -59,24 +59,22 @@ export type ProblemItem = {
   approach: string;
 };
 
-/** 홈의 CT 단면 섹션 */
-export type CtReadoutContent = {
+/** 크기를 미리 아는 이미지(글자 옆에 띄우는 분석 영상 등) */
+export type ImageContent = {
+  src: string;
+  /** 원본 픽셀 크기. 불러오기 전에 자리를 잡는 데 쓴다. */
+  width: number;
+  height: number;
+  /** 화면 읽기 프로그램이 읽는 영상 설명 */
+  alt: string;
+};
+
+/** 홈의 의료영상 섹션 */
+export type ImagingReadoutContent = {
   heading: SectionHeadingContent;
   /** AI가 재는 것 목록 */
   items: string[];
-  /** 도식 위 이름표. 도식의 그림 위치는 CtReadout.tsx에 있다. */
-  labels: {
-    visceralFat: string;
-    aorticCalcification: string;
-    muscle: string;
-    boneDensity: string;
-    prostate: string;
-    pelvisSlice: string;
-  };
-  /** 도식 아래 작은 안내 */
-  caption: string;
-  /** 화면 읽기 프로그램이 읽는 도식 설명 */
-  figureLabel: string;
+  image: ImageContent;
 };
 
 /** 홈의 진료 흐름 섹션 */

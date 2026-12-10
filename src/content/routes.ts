@@ -53,7 +53,7 @@ export const sectionIds = {
   technology: "technology",
   leadership: "leadership",
   contact: "contact",
-  ctReadout: "ct-readout",
+  imagingReadout: "imaging-readout",
   careFlow: "care-flow",
   report: "report",
   demoVideo: "demo-video",

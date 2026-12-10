@@ -55,10 +55,8 @@
   --color-footer: #0b1033;
   --color-overlay: #0b1033;
 
-  /* 도식(홈의 CT 단면, 진료 흐름). 남색 선과 옅은 남색 면으로 그리고, AI가 재는 곳만 파랑으로 짚는다. */
+  /* 도식(홈의 진료 흐름, 종합 리포트 미리보기). 남색을 바탕으로 쓰고, 짚어 줄 곳만 파랑으로 칠한다. */
   --color-figure: var(--brand-navy);
-  --color-figure-fill: color-mix(in srgb, var(--brand-navy) 22%, white);
-  --color-figure-faint: color-mix(in srgb, var(--brand-navy) 35%, transparent);
   --color-figure-accent: var(--brand-blue);
 
   /* 어두운 배경(푸터, 진한 띠 섹션) 위의 글자와 선. 흰색의 진하기만 다르게 한다. */
@@ -125,6 +123,12 @@
   --radius-*: initial;
   --radius-control: 0.5rem; /* 8px, 버튼, 정렬 상자 */
   --radius-card: 0.75rem; /* 12px, 카드, 사진, 영상, 모달 */
+
+  /* 그림자. 글자 옆에 띄우는 분석 영상(FigureSplit)에만 쓴다.
+     바로 밑의 짧은 그림자와 아래로 멀리 퍼지는 남색 그림자를 겹쳐 바닥에서 떠 보이게 한다. */
+  --shadow-float:
+    0 4px 12px color-mix(in srgb, var(--brand-navy) 12%, transparent),
+    0 40px 80px -24px color-mix(in srgb, var(--brand-navy) 55%, transparent);
 }
 
 html {

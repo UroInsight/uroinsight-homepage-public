@@ -1,8 +1,8 @@
 import { contactLink, routes } from "./routes";
 import type {
   CareFlowContent,
-  CtReadoutContent,
   HeroContent,
+  ImagingReadoutContent,
   ProblemItem,
   ReportContent,
   SectionContent,
@@ -46,25 +46,20 @@ export const origin: SectionContent<ProblemItem> = {
   ],
 };
 
-// 홈: CT 단면 도식 섹션
-export const ctReadout: CtReadoutContent = {
+// 홈: 의료영상 섹션. 왼쪽에 분석 영상을 띄우고 오른쪽에 AI가 재는 것을 적는다.
+export const imagingReadout: ImagingReadoutContent = {
   heading: {
-    title: "검진 CT 한 장에 판독지에 적히지 않는 정보가 남아 있습니다",
+    title: "의료영상에는 판독지에 적히지 않는 정보가 남아 있습니다",
     description:
-      "복부 CT는 보통 찍은 목적에 맞는 부분만 판독합니다. 같은 영상에 담긴 전립선, 근육과 뼈, 혈관 정보를 AI로 자동으로 잽니다.",
+      "영상은 보통 찍은 목적에 맞는 부분만 판독합니다. 같은 영상에 담긴 전립선, 근육과 뼈, 혈관 정보를 AI로 자동으로 잽니다.",
   },
   items: ["전립선 크기와 PSA 밀도", "근육량, 골밀도, 대동맥 석회화, 내장지방"],
-  labels: {
-    visceralFat: "내장지방",
-    aorticCalcification: "대동맥 석회화",
-    muscle: "근육량",
-    boneDensity: "골밀도",
-    prostate: "전립선",
-    pelvisSlice: "골반 단면",
+  image: {
+    src: "/images/prostate-mri-lesion.jpg",
+    width: 1396,
+    height: 1316,
+    alt: "전립선 MRI 가로 단면. 전립선 윤곽과 병변이 색으로 표시되어 있습니다.",
   },
-  caption: "이해를 돕는 도식이며, 실제 영상이 아닙니다.",
-  figureLabel:
-    "복부 CT 단면 도식. 내장지방, 대동맥 석회화, 근육량, 골밀도에 이름표가 붙어 있고, 옆의 작은 골반 단면에 전립선이 표시되어 있습니다.",
 };
 
 // 홈: 진료 흐름 섹션. 단계는 위에서부터 차례로 강조된다.
