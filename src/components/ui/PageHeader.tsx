@@ -4,7 +4,6 @@ import { hero } from "@/content/home";
 import type { PageHeaderContent } from "@/content/types";
 import { cn } from "@/lib/cn";
 import Container from "./Container";
-import PageTitle from "./PageTitle";
 
 const sizes = {
   // 홈: 헤더 아래 화면 전체를 채우고, 글자는 세로 가운데에 둔다.
@@ -33,7 +32,7 @@ type Props = PageHeaderContent & {
 /**
  * 모든 페이지 맨 위의 제목 영역. 홈 히어로와 같은 이미지를 깐다.
  * 이미지는 영역 높이와 상관없이 항상 "화면 높이"에 맞춰 같은 자리에 그려지고, 영역은 그 위쪽만 보여 준다.
- * 그래서 페이지를 옮겨도 이미지는 그대로 있고, 제목 글자(PageTitle)만 바뀐다.
+ * 그래서 페이지를 옮겨도 이미지는 그대로 있고, 제목 글자만 떠오르며 바뀐다(data-page-title, globals.css의 "페이지 전환").
  */
 export default function PageHeader({
   id,
@@ -65,7 +64,7 @@ export default function PageHeader({
       </div>
 
       <Container className={cn("flex flex-col", style.box)}>
-        <PageTitle>
+        <div data-page-title>
           {eyebrow && <p className="mb-4 font-semibold text-hero-accent">{eyebrow}</p>}
           <h1 className={cn("whitespace-pre-line", style.title)}>{title}</h1>
           {description && (
@@ -78,7 +77,7 @@ export default function PageHeader({
               {description}
             </p>
           )}
-        </PageTitle>
+        </div>
         {children}
       </Container>
     </section>

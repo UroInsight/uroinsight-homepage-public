@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { readTime } from "@/lib/readTime";
 
 /** globals.css의 "글자 나타나기"에 정한 애니메이션 이름 */
@@ -17,23 +17,18 @@ function findAnimation(el: Element, name: string) {
 
 /**
  * data-reveal을 붙인 글자가 화면에 들어오면 나타나게 한다. 사이트 전체에 하나만 둔다.
- * 함께 들어온 글자는 위에서부터 차례로 나타나고, 다른 페이지에서 넘어온 직후에는 맨 위 제목이 나온 다음에 시작한다.
+ * 함께 들어온 글자는 위에서부터 차례로 나타나고, 페이지에 들어온 직후에는 맨 위 제목이 나온 다음에 시작한다.
+ * 한 번 본 페이지에 다시 들어오면 브라우저가 CSS 애니메이션을 처음 상태로 되돌리므로, 주소가 바뀔 때마다 다시 지켜본다.
  * 글자 태그의 속성은 바꾸지 않고 CSS에 멈춰 둔 애니메이션을 재생만 한다.
  * 그래서 React가 화면을 준비하는 도중에 실행돼도 서버 HTML과 어긋나지 않는다.
  * 시간과 간격은 globals.css의 "글자 나타나기"에서 정한다.
  */
 export default function RevealText() {
   const pathname = usePathname();
-  const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
-    // 처음 연 페이지에서는 제목이 움직이지 않으므로 기다리지 않는다.
-    // (개발 모드에서 같은 주소로 두 번 실행돼도 처음 연 페이지로 본다.)
-    let wait =
-      lastPath.current !== null && lastPath.current !== pathname
-        ? readTime("--reveal-after-title")
-        : 0;
-    lastPath.current = pathname;
+    // 처음 화면에 함께 들어온 글자는 맨 위 제목이 거의 다 나타난 뒤에 시작한다.
+    let wait = readTime("--reveal-after-title");
     const step = readTime("--reveal-step");
 
     const viewObserver = new IntersectionObserver(

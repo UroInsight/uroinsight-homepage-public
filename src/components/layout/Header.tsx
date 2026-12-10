@@ -1,5 +1,4 @@
 import Image from "next/image";
-import AppLink from "@/components/ui/AppLink";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
 import { company } from "@/content/company";
@@ -15,7 +14,7 @@ export default function Header() {
     // 페이지 전환 때 헤더는 제자리에 있도록 따로 이름을 붙인다(globals.css의 site-header).
     <header className="sticky top-0 isolate z-50 border-b border-line [view-transition-name:site-header] before:absolute before:inset-0 before:-z-10 before:bg-white">
       <Container className="flex h-header items-center justify-between">
-        <AppLink href={routes.home.path} className="flex items-center">
+        <NavLink href={routes.home.path} className="flex items-center">
           {/* 로고 이미지에 회사 이름 글씨가 들어 있으므로 alt에 회사 이름을 넣는다.
               크기는 예전 로고(기호 + 글자)의 전체 폭에 맞췄다. */}
           <Image
@@ -25,7 +24,7 @@ export default function Header() {
             height={22}
             loading="eager"
           />
-        </AppLink>
+        </NavLink>
 
         <nav className="hidden items-center gap-9 md:flex">
           {navItems.map((item) => (
