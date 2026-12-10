@@ -53,6 +53,7 @@ export const sectionIds = {
   technology: "technology",
   leadership: "leadership",
   contact: "contact",
+  demoVideo: "demo-video",
 } as const;
 
 export type SectionId = (typeof sectionIds)[keyof typeof sectionIds];

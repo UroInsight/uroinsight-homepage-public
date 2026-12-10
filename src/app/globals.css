@@ -41,10 +41,6 @@
   /* 입력 칸 테두리는 흰 배경과 3:1 이상으로 대비해야 칸이 보인다. 장식용 구분선(line)보다 진하다. */
   --color-control-border: #878e9b;
 
-  /* 태그 */
-  --color-tag: color-mix(in srgb, var(--brand-blue) 10%, white);
-  --color-tag-text: var(--brand-navy);
-
   /* 선 */
   --color-line: #e5e7eb;
   --color-line-strong: #111827;

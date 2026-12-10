@@ -43,15 +43,13 @@ export type SolutionItem = {
   code: string;
   name: string;
   description: string;
-  tags: string[];
 };
 
-export type SolutionsContent = SectionContent<SolutionItem> & {
-  video: {
-    src: string;
-    label: string;
-  };
-  modulesLabel: string;
+export type VideoContent = {
+  heading: SectionHeadingContent;
+  src: string;
+  /** 화면 읽기 프로그램이 읽는 영상 이름 */
+  label: string;
 };
 
 export type CvSection = {
