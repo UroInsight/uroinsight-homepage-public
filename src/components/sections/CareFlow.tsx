@@ -1,4 +1,5 @@
 import AppLink from "@/components/ui/AppLink";
+import { linkStyles } from "@/components/ui/linkStyles";
 import Section from "@/components/ui/Section";
 import { careFlow } from "@/content/home";
 import { sectionIds } from "@/content/routes";
@@ -11,7 +12,7 @@ export default function CareFlow() {
       <CareFlowSteps steps={careFlow.steps} />
       <AppLink
         href={careFlow.link.href}
-        className="mt-section-head inline-block text-small font-semibold text-link transition-colors hover:text-link-hover"
+        className={linkStyles({ className: "mt-section-head inline-block" })}
       >
         {careFlow.link.label}
       </AppLink>
