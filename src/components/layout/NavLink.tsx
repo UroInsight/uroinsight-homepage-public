@@ -39,7 +39,10 @@ export default function NavLink({ href, marker = false, onClick, children, ...pr
         // 페이지를 옮기면 이전 메뉴의 사각형과 새 메뉴의 사각형을 같은 이름으로 이어 미끄러지게 한다
         // (모양은 globals.css의 nav-marker).
         <ViewTransition name="nav-marker">
-          <span aria-hidden="true" className="absolute top-1.5 -right-[9px] size-[5px] bg-marker" />
+          <span
+            aria-hidden="true"
+            className="absolute top-1.5 -right-[9px] size-marker bg-marker"
+          />
         </ViewTransition>
       )}
     </AppLink>
