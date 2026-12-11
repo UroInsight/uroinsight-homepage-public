@@ -68,7 +68,8 @@ export default function Modal({ open, onClose, title, closeLabel, className, chi
           </svg>
         </button>
       </div>
-      <div className="overflow-y-auto px-6 py-6">{children}</div>
+      {/* 안을 끝까지 스크롤해도 뒤 페이지로 스크롤이 넘어가지 않게 한다. */}
+      <div className="overflow-y-auto overscroll-contain px-6 py-6">{children}</div>
     </dialog>
   );
 }
