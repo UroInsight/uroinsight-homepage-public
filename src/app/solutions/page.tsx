@@ -10,11 +10,11 @@ export const metadata = pageMetadata(routes.solutions);
 
 export default function SolutionsPage() {
   return (
-    <main className="flex-1">
+    <>
       <PageHeader {...solutionsPage.header} />
       <Solutions />
       <DemoVideo />
       <Technology />
-    </main>
+    </>
   );
 }

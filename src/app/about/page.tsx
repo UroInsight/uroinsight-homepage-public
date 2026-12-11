@@ -8,9 +8,9 @@ export const metadata = pageMetadata(routes.about);
 
 export default function AboutPage() {
   return (
-    <main className="flex-1">
+    <>
       <PageHeader {...aboutPage.header} />
       <Leadership />
-    </main>
+    </>
   );
 }

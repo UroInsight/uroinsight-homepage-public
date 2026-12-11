@@ -8,9 +8,9 @@ export const metadata = pageMetadata(routes.contact);
 
 export default function ContactPage() {
   return (
-    <main className="flex-1">
+    <>
       <PageHeader {...contact.header} />
       <Contact />
-    </main>
+    </>
   );
 }
