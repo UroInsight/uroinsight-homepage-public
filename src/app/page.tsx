@@ -11,13 +11,13 @@ export const metadata = pageMetadata(routes.home);
 
 export default function Home() {
   return (
-    <main className="flex-1">
+    <>
       <HeroIntro />
       <Hero />
       <Origin />
       <ImagingReadout />
       <CareFlow />
       <ReportPreview />
-    </main>
+    </>
   );
 }

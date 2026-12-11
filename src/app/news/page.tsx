@@ -9,11 +9,11 @@ export const metadata = pageMetadata(routes.news);
 
 export default function NewsPage() {
   return (
-    <main className="flex-1">
+    <>
       <PageHeader {...newsPage.header} />
       <Container className="pt-section-head pb-section">
         <NewsList items={newsItems} />
       </Container>
-    </main>
+    </>
   );
 }

@@ -72,7 +72,7 @@ export default function MobileMenu({ items, action, openLabel, closeLabel }: Pro
         // 닫혀 있을 때는 보이지 않고 키보드로도 들어가지 않는다.
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-full border-b border-line bg-white px-5 pt-2 pb-5 shadow-[0_12px_24px_-12px_rgb(23_54_93/0.18)] transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:transition-none",
+          "absolute inset-x-0 top-full border-b border-line bg-white px-5 pt-2 pb-5 shadow-menu transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:transition-none",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1.5 opacity-0",
         )}
       >
@@ -85,7 +85,7 @@ export default function MobileMenu({ items, action, openLabel, closeLabel }: Pro
                 onClick={close}
               >
                 {/* 현재 페이지 표시: 컴퓨터 화면과 같은 파란 사각형 */}
-                <span className="relative after:absolute after:top-1 after:-right-2.5 after:hidden after:size-[5px] after:bg-marker group-aria-[current=page]:after:block">
+                <span className="relative after:absolute after:top-1 after:-right-2.5 after:hidden after:size-marker after:bg-marker group-aria-[current=page]:after:block">
                   {item.label}
                 </span>
               </NavLink>

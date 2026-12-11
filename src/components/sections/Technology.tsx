@@ -4,8 +4,7 @@ import { sectionIds } from "@/content/routes";
 import { technology } from "@/content/solutions";
 
 /**
- * 솔루션: 핵심 기술. 홈의 의료영상 섹션과 같은 짜임으로,
- * 왼쪽에 떠 있는 CT 분할 결과 화면, 오른쪽에 기술 목록을 둔다.
+ * 솔루션: 핵심 기술.
  */
 export default function Technology() {
   return (

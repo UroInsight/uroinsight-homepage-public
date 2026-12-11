@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { linkStyles } from "@/components/ui/linkStyles";
 import ListMarker from "@/components/ui/ListMarker";
 import Modal from "@/components/ui/Modal";
 import type { LeaderItem } from "@/content/types";
@@ -21,7 +22,7 @@ export default function LeaderCv({ leader, openLabel, closeLabel }: Props) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="text-small font-semibold text-link transition-colors hover:text-link-hover"
+        className={linkStyles()}
       >
         {openLabel}
       </button>

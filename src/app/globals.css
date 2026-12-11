@@ -117,6 +117,8 @@
   --spacing-card: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
   /* 헤더 높이(h-header, top-header) */
   --spacing-header: var(--header-height);
+  /* 5px, 로고에서 가져온 파란 사각형(size-marker). 목록 앞과 현재 메뉴 표시에 쓴다. */
+  --spacing-marker: 5px;
 
   /* 모서리 둥글기. 모든 것을 같은 둥글기로 하지 않고 역할별로 나눈다. Tailwind 기본값은 끈다.
      완전히 둥근 모양(rounded-full)은 태그, 점, 동그란 버튼에만 쓴다. */
@@ -124,7 +126,15 @@
   --radius-control: 0.5rem; /* 8px, 버튼, 정렬 상자 */
   --radius-card: 0.75rem; /* 12px, 카드, 사진, 영상, 모달 */
 
-  /* 그림자. 글자 옆에 띄우는 분석 영상(FigureSplit)에만 쓴다.
+  /* 그림자. 쓰는 곳마다 이름을 붙이고, Tailwind 기본값은 끈다. 색은 모두 남색을 옅게 섞는다. */
+  --shadow-*: initial;
+  /* 휴대폰 메뉴: 헤더 아래로 펼쳐진 판이 본문과 갈라져 보일 만큼만 아래로 짧게 */
+  --shadow-menu: 0 12px 24px -12px color-mix(in srgb, var(--brand-navy) 18%, transparent);
+  /* 모달: 어두운 막 위에 뜬 판 */
+  --shadow-modal:
+    0 20px 25px -5px color-mix(in srgb, var(--brand-navy) 12%, transparent),
+    0 8px 10px -6px color-mix(in srgb, var(--brand-navy) 12%, transparent);
+  /* 글자 옆에 띄우는 분석 영상(FigureSplit).
      바로 밑의 짧은 그림자와 아래로 멀리 퍼지는 남색 그림자를 겹쳐 바닥에서 떠 보이게 한다. */
   --shadow-float:
     0 4px 12px color-mix(in srgb, var(--brand-navy) 12%, transparent),
