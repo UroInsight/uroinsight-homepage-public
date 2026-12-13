@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { OriginContent } from "@/content/types";
+import { afterIntro } from "@/lib/afterIntro";
 import { cn } from "@/lib/cn";
 import { onArrive, onFullyInView } from "@/lib/onArrive";
 import { readTime } from "@/lib/readTime";
@@ -73,6 +74,8 @@ export default function OriginSteps({ items, labels }: Props) {
     // 목록에 도착하면 위 줄부터 켠다. 한 번 시작하면 화면에서 벗어나도 멈추지 않고,
     // 아직 보지 않은 줄 앞에서 기다렸다가 그 줄이 보이면 이어 간다. 움직임 줄이기를 켰으면 바로 모두 켠다.
     const run = async () => {
+      // 새로 고침 직후 인트로가 화면을 덮고 있는 동안에는 시작하지 않는다.
+      await new Promise<void>((resolve) => stops.push(afterIntro(resolve)));
       await once(onArrive, list);
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
         if (alive) setLit(rows.length);

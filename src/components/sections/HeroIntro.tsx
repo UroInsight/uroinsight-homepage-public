@@ -5,22 +5,22 @@ import { useEffect, useRef, useState } from "react";
 import InlineScript from "@/components/ui/InlineScript";
 import { company } from "@/content/company";
 import { hero } from "@/content/home";
+import { HERO_INTRO_ID } from "@/lib/afterIntro";
 import { playHeroIntro, RINGS } from "./heroIntroMotion";
 
 // 누르면 인트로를 건너뛰는 키. 나머지 스크롤 키는 재생 중에 막힌다(html에 overflow: hidden).
 const SKIP_KEYS = new Set(["Escape", " ", "Enter", "Tab"]);
 
-const INTRO_ID = "hero-intro";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 // 인트로는 페이지를 새로 열 때(새로고침, 주소 입력, 바깥 링크)만 재생한다. 사이트 안에서 메뉴로 홈에 돌아올 때는 재생하지 않는다.
 // 이 스크립트는 페이지를 새로 열 때만 실행되므로, 실행되었다는 표시(data-play)로 둘을 구분한다.
 // 움직임 줄이기를 켠 방문자에게는 화면이 그려지기 전에 인트로를 숨긴다.
-const MARK_BEFORE_PAINT = `try{var e=document.getElementById(${JSON.stringify(INTRO_ID)});if(matchMedia(${JSON.stringify(REDUCED_MOTION)}).matches)e.hidden=true;else e.dataset.play=""}catch(e){}`;
+const MARK_BEFORE_PAINT = `try{var e=document.getElementById(${JSON.stringify(HERO_INTRO_ID)});if(matchMedia(${JSON.stringify(REDUCED_MOTION)}).matches)e.hidden=true;else e.dataset.play=""}catch(e){}`;
 
 /** 페이지를 새로 열어 위 스크립트가 재생 표시를 남겼으면 재생한다. 사이트 안 이동에서는 인트로가 아직 화면에 없어 재생하지 않는다. */
 function shouldPlayIntro() {
-  const el = document.getElementById(INTRO_ID);
+  const el = document.getElementById(HERO_INTRO_ID);
   return el !== null && "play" in el.dataset && !matchMedia(REDUCED_MOTION).matches;
 }
 
@@ -74,7 +74,7 @@ export default function HeroIntro() {
     <>
       <div
         ref={rootRef}
-        id={INTRO_ID}
+        id={HERO_INTRO_ID}
         className="hero-intro"
         hidden={!playing}
         aria-hidden="true"

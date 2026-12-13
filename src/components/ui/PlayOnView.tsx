@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { afterIntro } from "@/lib/afterIntro";
 import { onArrive } from "@/lib/onArrive";
 
 /** globals.css의 "리포트 채우기"에 정한 안전장치 애니메이션인지. 이름이 failsafe로 끝난다. */
@@ -31,7 +32,15 @@ export default function PlayOnView({ className, children }: Props) {
     if (parts.length === 0) return;
     animations.filter(isFailsafe).forEach((a) => a.cancel());
 
-    return onArrive(root, () => parts.forEach((a) => a.play()));
+    // 새로 고침 직후 인트로가 화면을 덮고 있는 동안에는 지켜보지 않는다.
+    let stopArrive: (() => void) | undefined;
+    const stopIntro = afterIntro(() => {
+      stopArrive = onArrive(root, () => parts.forEach((a) => a.play()));
+    });
+    return () => {
+      stopIntro();
+      stopArrive?.();
+    };
   }, []);
 
   return (
