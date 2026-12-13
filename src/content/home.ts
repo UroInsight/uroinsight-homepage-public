@@ -1,12 +1,5 @@
 import { contactLink, routes } from "./routes";
-import type {
-  CareFlowContent,
-  HeroContent,
-  ImagingReadoutContent,
-  ProblemItem,
-  ReportContent,
-  SectionContent,
-} from "./types";
+import type { HeroContent, ImagingReadoutContent, OriginContent, ReportContent } from "./types";
 
 // 홈: 맨 위 첫 화면
 export const hero: HeroContent = {
@@ -18,31 +11,35 @@ export const hero: HeroContent = {
 };
 
 // 홈: 유로인사이트를 시작하게 된 세 가지 문제. 첫 화면 바로 아래에 나온다.
-export const origin: SectionContent<ProblemItem> = {
+// 건강검진에서 정밀 진단, 추가 검사 선별로 이어지는 진료 단계 순서대로 적는다.
+// 왼쪽에 문제, 오른쪽에 유로인사이트가 푸는 방법을 한 줄씩 나란히 둔다.
+export const origin: OriginContent = {
   heading: {
-    title: "진료 현장의 세 가지 문제에서 유로인사이트가 시작되었습니다",
+    title: "유로인사이트는 진료 현장의 세 가지 문제에서 시작되었습니다",
     description:
-      "유로인사이트는 의료영상을 AI로 분석하여 전립선 질환 진료를 효율적으로 지원합니다.",
+      "CT와 MRI를 AI로 분석해, 건강검진부터 유전자 검사 대상 선별까지의 전립선 질환 진단을 돕습니다.",
   },
+  labels: { problem: "문제", approach: "유로인사이트 Solution" },
   items: [
     {
-      title: "전립선 크기 측정",
       problem:
-        "경직장 초음파는 환자가 불편하고 비용이 듭니다. 이미 찍은 복부 CT에 전립선이 담겨 있지만 쓰이지 않습니다.",
-      approach: "CT에서 자동으로 잽니다.",
+        "경직장 초음파는 환자가 불편할 뿐 아니라, 검사하는 사람의 숙련도에 따라 결과가 다릅니다.",
+      approach: "재검사 없이 이전에 찍은 CT로 전립선 크기와 PSA 밀도를 자동 측정합니다.",
     },
     {
-      title: "전립선 MRI 판독",
       problem:
-        "병원과 판독자에 따라 결과가 다르고, 전립선 MRI를 읽는 영상의학 전문의는 부족합니다.",
-      approach: "의심 부위를 표시해 판독을 돕습니다.",
+        "전립선 MRI를 읽는 영상 전문의는 부족합니다. 시간이 오래 걸리고 판독하는 의사에 따라 결과가 다릅니다.",
+      approach:
+        "AI가 전립선을 구역별로 나누고 암이 의심되는 부위를 표시해, 동일한 기준으로 판독할 수 있도록 만듭니다.",
     },
     {
-      title: "유전자 검사",
-      problem: "전이성 전립선암의 치료제를 고르려면 고비용의 유전자 검사가 필요합니다.",
-      approach: "MRI로 검사가 필요한 환자를 먼저 고릅니다.",
+      problem:
+        "전이성 전립선암의 치료제를 고르려면 유전자 검사가 필요합니다. 하지만, 비용이 크고 시간이 오래 걸려 선뜻 하기 어렵습니다.",
+      approach:
+        "전립선 MRI로 BRCA 유전자 변이 가능성을 예측해, 실제로 유전자 검사가 필요한 환자를 선별합니다.",
     },
   ],
+  link: { label: "모듈 자세히 보기", href: routes.solutions.path },
 };
 
 // 홈: 의료영상 섹션. 왼쪽에 분석 영상을 띄우고 오른쪽에 AI가 재는 것을 적는다.
@@ -59,33 +56,6 @@ export const imagingReadout: ImagingReadoutContent = {
     height: 1316,
     alt: "전립선 MRI 가로 단면. 전립선 윤곽과 병변이 색으로 표시되어 있습니다.",
   },
-};
-
-// 홈: 진료 흐름 섹션. 단계는 위에서부터 차례로 강조된다.
-export const careFlow: CareFlowContent = {
-  heading: {
-    title: "CT에서 시작해 MRI로 이어집니다",
-    description:
-      "검진에서 찾은 신호가 정밀 진단으로, 진단에서 얻은 정보가 치료 결정으로 이어집니다.",
-  },
-  steps: [
-    {
-      stage: "건강검진",
-      title: "몸 상태를 넓게 봅니다",
-      description: "추가 촬영 없이 이미 찍은 CT에서 측정합니다.",
-    },
-    {
-      stage: "정밀 진단",
-      title: "의심 부위를 자세히 봅니다",
-      description: "전립선 MRI에서 암이 의심되는 부위를 찾아 판독을 돕습니다.",
-    },
-    {
-      stage: "치료 결정",
-      title: "유전자 검사 대상을 고릅니다",
-      description: "같은 MRI에서 BRCA 유전자 변이 가능성을 예측합니다.",
-    },
-  ],
-  link: { label: "모듈 자세히 보기", href: routes.solutions.path },
 };
 
 // 홈: 종합 리포트 섹션

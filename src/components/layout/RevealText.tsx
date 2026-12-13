@@ -3,17 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { readTime } from "@/lib/readTime";
-
-/** globals.css의 "글자 나타나기"에 정한 애니메이션 이름 */
-const RISE = "rise-in";
-const FAILSAFE = "reveal-failsafe";
-
-// 글자에 걸린 CSS 애니메이션 중 이름이 같은 것을 찾는다.
-function findAnimation(el: Element, name: string) {
-  return el
-    .getAnimations()
-    .find((a): a is CSSAnimation => a instanceof CSSAnimation && a.animationName === name);
-}
+import { findAnimation, REVEAL_FAILSAFE, RISE } from "@/lib/reveal";
 
 /**
  * data-reveal을 붙인 글자가 화면에 들어오면 나타나게 한다. 사이트 전체에 하나만 둔다.
@@ -35,10 +25,12 @@ export default function RevealText() {
       (entries) => {
         const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target);
         entering.forEach((el, index) => {
-          const rise = findAnimation(el, RISE);
-          rise?.effect?.updateTiming({ delay: wait + index * step });
-          rise?.play();
           viewObserver.unobserve(el);
+          // 다른 움직임이 먼저 나타나게 한 글자(revealNow)는 다시 재생하지 않는다.
+          const rise = findAnimation(el, RISE);
+          if (rise?.playState !== "paused") return;
+          rise.effect?.updateTiming({ delay: wait + index * step });
+          rise.play();
         });
         if (entering.length > 0) wait = 0;
       },
@@ -49,7 +41,7 @@ export default function RevealText() {
     // 아직 멈춰 있는 글자만 지켜본다. 움직임 줄이기를 켠 브라우저에는 애니메이션이 없어 건너뛴다.
     const watch = (el: Element) => {
       if (findAnimation(el, RISE)?.playState !== "paused") return;
-      findAnimation(el, FAILSAFE)?.cancel();
+      findAnimation(el, REVEAL_FAILSAFE)?.cancel();
       viewObserver.observe(el);
     };
     const watchAll = (root: ParentNode) => root.querySelectorAll("[data-reveal]").forEach(watch);

@@ -1,4 +1,3 @@
-import CareFlow from "@/components/sections/CareFlow";
 import ImagingReadout from "@/components/sections/ImagingReadout";
 import Hero from "@/components/sections/Hero";
 import HeroIntro from "@/components/sections/HeroIntro";
@@ -16,7 +15,6 @@ export default function Home() {
       <Hero />
       <Origin />
       <ImagingReadout />
-      <CareFlow />
       <ReportPreview />
     </>
   );

@@ -51,11 +51,17 @@ export type VideoContent = {
   label: string;
 };
 
-/** 회사소개의 문제: 지금 진료에서 겪는 불편과 유로인사이트의 방법 */
+/** 홈의 세 가지 문제 하나: 진료 현장에서 겪는 불편과 유로인사이트가 푸는 방법 */
 export type ProblemItem = {
-  title: string;
   problem: string;
   approach: string;
+};
+
+/** 홈의 세 가지 문제 섹션. 건강검진, 정밀 진단, 추가 검사 선별 순서대로 왼쪽에 문제, 오른쪽에 해결 방법을 나란히 둔다. */
+export type OriginContent = SectionContent<ProblemItem> & {
+  /** 두 칸의 이름 */
+  labels: { problem: string; approach: string };
+  link: LinkItem;
 };
 
 /** 크기를 미리 아는 이미지(글자 옆에 띄우는 분석 영상 등) */
@@ -79,17 +85,6 @@ export type ImagingReadoutContent = {
 /** 솔루션의 핵심 기술 */
 export type TechnologyContent = SectionContent<FeatureItem> & {
   image: ImageContent;
-};
-
-/** 홈의 진료 흐름 섹션 */
-export type CareFlowContent = {
-  heading: SectionHeadingContent;
-  steps: {
-    stage: string;
-    title: string;
-    description: string;
-  }[];
-  link: LinkItem;
 };
 
 /** 홈의 종합 리포트 섹션 */

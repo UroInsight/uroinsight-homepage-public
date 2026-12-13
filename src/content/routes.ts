@@ -54,7 +54,6 @@ export const sectionIds = {
   leadership: "leadership",
   contact: "contact",
   imagingReadout: "imaging-readout",
-  careFlow: "care-flow",
   report: "report",
   demoVideo: "demo-video",
 } as const;
