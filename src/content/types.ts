@@ -24,7 +24,6 @@ export type Company = {
 };
 
 export type HeroContent = {
-  eyebrow: string;
   title: string;
   description: string;
   cta: LinkItem;

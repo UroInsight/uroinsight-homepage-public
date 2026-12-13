@@ -23,8 +23,6 @@ const sizes = {
 type Props = PageHeaderContent & {
   id?: SectionId;
   size?: keyof typeof sizes;
-  /** 제목 위 작은 글자(홈의 회사 이름) */
-  eyebrow?: string;
   /** 뒤에 까는 이미지. 넣지 않으면 모든 페이지가 같이 쓰는 이미지(pageHeaderImage)를 깐다. */
   backgroundImage?: string;
   /** 제목 아래에 두는 버튼 등. 페이지를 옮길 때 움직이지 않는다. */
@@ -39,7 +37,6 @@ type Props = PageHeaderContent & {
 export default function PageHeader({
   id,
   size = "page",
-  eyebrow,
   title,
   description,
   backgroundImage = pageHeaderImage,
@@ -68,7 +65,6 @@ export default function PageHeader({
 
       <Container className={cn("flex flex-col", style.box)}>
         <div data-page-title>
-          {eyebrow && <p className="mb-4 font-semibold text-hero-accent">{eyebrow}</p>}
           <h1 className={cn("whitespace-pre-line", style.title)}>{title}</h1>
           {description && (
             <p

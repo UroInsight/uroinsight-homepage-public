@@ -10,8 +10,7 @@ import type {
 
 // 홈: 맨 위 첫 화면
 export const hero: HeroContent = {
-  eyebrow: "UroInsight",
-  title: "From Image\nto Insight.",
+  title: "From Image\nTo Insight",
   description: "의료 영상의 잠재력을 가치로 전환하여\n더 정확하고 효율적인 진료 환경을 만듭니다.",
   cta: contactLink,
   backgroundImage: "/images/hero-bg.jpg",
