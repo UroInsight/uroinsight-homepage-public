@@ -1,11 +1,5 @@
 import { routes } from "./routes";
-import type {
-  PageHeaderContent,
-  SectionContent,
-  SolutionItem,
-  TechnologyContent,
-  VideoContent,
-} from "./types";
+import type { PageHeaderContent, SectionContent, SolutionItem, TechnologyContent } from "./types";
 
 // 솔루션: 맨 위 제목 영역
 export const solutionsPage: { header: PageHeaderContent } = {
@@ -51,16 +45,7 @@ export const solutions: SectionContent<SolutionItem> = {
   ],
 };
 
-// 솔루션: 구동 영상
-export const demoVideo: VideoContent = {
-  heading: {
-    title: "구동 영상",
-  },
-  src: "/videos/provision.mp4",
-  label: "UroInsight 구동 영상",
-};
-
-// 솔루션: 핵심 기술. 왼쪽에 CT 분할 결과 화면을 띄우고 오른쪽에 기술을 적는다.
+// 솔루션: 핵심 기술 세 가지와 구동 영상. 왼쪽에 영상을 두고 오른쪽에 기술을 적는다.
 export const technology: TechnologyContent = {
   heading: {
     title: "핵심 기술",
@@ -79,16 +64,9 @@ export const technology: TechnologyContent = {
       title: "근거를 보여 주는 AI",
       description: "AI가 어떤 영상 특징을 보고 판단했는지 함께 보여 줍니다.",
     },
-    {
-      title: "통합 리포트",
-      description:
-        "여러 모듈의 결과를 리포트 한 장에 모읍니다. 여러 명을 한 번에 만들 수 있습니다.",
-    },
   ],
-  image: {
-    src: "/images/prostate-ct.jpg",
-    width: 1029,
-    height: 787,
-    alt: "복부 CT의 가로, 앞뒤, 옆 방향 단면과 골반 3D 영상. 전립선이 빨간색으로 표시되어 있습니다.",
+  video: {
+    src: "/videos/provision.mp4",
+    label: "UroInsight 구동 영상",
   },
 };

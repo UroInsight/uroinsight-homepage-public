@@ -45,10 +45,14 @@ export type SolutionItem = {
 };
 
 export type VideoContent = {
-  heading: SectionHeadingContent;
   src: string;
   /** 화면 읽기 프로그램이 읽는 영상 이름 */
   label: string;
+};
+
+/** 솔루션의 핵심 기술: 기술 목록과 옆에 두는 구동 영상 */
+export type TechnologyContent = SectionContent<FeatureItem> & {
+  video: VideoContent;
 };
 
 /** 홈의 세 가지 문제 하나: 진료 현장에서 겪는 불편과 유로인사이트가 푸는 방법 */
@@ -72,11 +76,6 @@ export type ImageContent = {
   height: number;
   /** 화면 읽기 프로그램이 읽는 영상 설명 */
   alt: string;
-};
-
-/** 솔루션의 핵심 기술 */
-export type TechnologyContent = SectionContent<FeatureItem> & {
-  image: ImageContent;
 };
 
 /** 홈의 의료영상 섹션 */

@@ -137,7 +137,7 @@
   --shadow-modal:
     0 20px 25px -5px color-mix(in srgb, var(--brand-navy) 12%, transparent),
     0 8px 10px -6px color-mix(in srgb, var(--brand-navy) 12%, transparent);
-  /* 글자 옆에 띄우는 분석 영상(FigureSplit).
+  /* 띄워 보이는 분석 영상과 리포트 그림(홈 의료영상 섹션).
      바로 밑의 짧은 그림자와 아래로 멀리 퍼지는 남색 그림자를 겹쳐 바닥에서 떠 보이게 한다. */
   --shadow-float:
     0 4px 12px color-mix(in srgb, var(--brand-navy) 12%, transparent),
