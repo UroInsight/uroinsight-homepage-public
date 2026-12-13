@@ -2,7 +2,6 @@ import ImagingReadout from "@/components/sections/ImagingReadout";
 import Hero from "@/components/sections/Hero";
 import HeroIntro from "@/components/sections/HeroIntro";
 import Origin from "@/components/sections/Origin";
-import ReportPreview from "@/components/sections/ReportPreview";
 import { routes } from "@/content/routes";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -15,7 +14,6 @@ export default function Home() {
       <Hero />
       <Origin />
       <ImagingReadout />
-      <ReportPreview />
     </>
   );
 }

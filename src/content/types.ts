@@ -74,29 +74,19 @@ export type ImageContent = {
   alt: string;
 };
 
-/** 홈의 의료영상 섹션 */
-export type ImagingReadoutContent = {
-  heading: SectionHeadingContent;
-  /** AI가 재는 것 목록 */
-  items: string[];
-  image: ImageContent;
-};
-
 /** 솔루션의 핵심 기술 */
 export type TechnologyContent = SectionContent<FeatureItem> & {
   image: ImageContent;
 };
 
-/** 홈의 종합 리포트 섹션 */
-export type ReportContent = {
+/** 홈의 의료영상 섹션 */
+export type ImagingReadoutContent = {
   heading: SectionHeadingContent;
-  sheet: {
-    title: string;
-    badge: string;
-    /** position은 눈금 위 표시 위치(0~100). 구성을 보여 주는 그림이라 실제 수치가 아니다. */
-    items: { label: string; position: number }[];
-    note: string;
-  };
+  /** 분석 영상. MRI 한 장과 CT 단면 네 장을 종합 리포트 그림 뒤에 흩어 둔다. */
+  mri: ImageContent;
+  ct: Record<"axial" | "sagittal" | "coronal" | "render", ImageContent>;
+  /** 영상을 모아 만든 종합 리포트 그림. label은 화면 읽기 프로그램이 읽는 그림 설명이다. */
+  report: { label: string };
 };
 
 export type CvSection = {

@@ -1,5 +1,5 @@
 import { contactLink, routes } from "./routes";
-import type { HeroContent, ImagingReadoutContent, OriginContent, ReportContent } from "./types";
+import type { HeroContent, ImagingReadoutContent, OriginContent } from "./types";
 
 // 홈: 맨 위 첫 화면
 export const hero: HeroContent = {
@@ -42,40 +42,47 @@ export const origin: OriginContent = {
   link: { label: "모듈 자세히 보기", href: routes.solutions.path },
 };
 
-// 홈: 의료영상 섹션. 왼쪽에 분석 영상을 띄우고 오른쪽에 AI가 재는 것을 적는다.
+// 홈: 의료영상 섹션. 영상 한 장에서 AI가 여러 가지를 재고, 그 결과를 종합 리포트 한 장으로 모은다는 흐름을 보여 준다.
 export const imagingReadout: ImagingReadoutContent = {
   heading: {
-    title: "의료영상에는 판독지에 적히지 않는 정보가 남아 있습니다",
+    title: "의료영상에는 더 많은 정보가 들어있습니다.",
     description:
-      "영상은 보통 찍은 목적에 맞는 부분만 판독합니다. 같은 영상에 담긴 전립선, 근육과 뼈, 혈관 정보를 AI로 자동으로 잽니다.",
+      "영상은 보통 찍은 목적에 맞는 부분만 판독하기에 버려지는 정보가 대부분이었습니다.\n유로인사이트는 이들을 활용하여 더 깊은 insight를 끌어냅니다.",
   },
-  items: ["전립선 크기와 PSA 밀도", "근육량, 골밀도, 대동맥 석회화, 내장지방"],
-  image: {
+  mri: {
     src: "/images/prostate-mri-lesion.jpg",
     width: 1396,
     height: 1316,
     alt: "전립선 MRI 가로 단면. 전립선 윤곽과 병변이 색으로 표시되어 있습니다.",
   },
-};
-
-// 홈: 종합 리포트 섹션
-export const report: ReportContent = {
-  heading: {
-    title: "CT와 MRI 결과를 종합 리포트 한 장으로",
-    description:
-      "여러 분석 결과를 모아 건강 상태를 한눈에 보는 리포트로 만듭니다. 한 명씩 만들 수도 있고, 여러 명을 한 번에 만들 수도 있습니다.",
+  ct: {
+    axial: {
+      src: "/images/prostate-ct-axial.jpg",
+      width: 414,
+      height: 308,
+      alt: "골반 CT 가로 단면. 전립선이 빨간색으로 표시되어 있습니다.",
+    },
+    sagittal: {
+      src: "/images/prostate-ct-sagittal.jpg",
+      width: 266,
+      height: 368,
+      alt: "복부 CT 옆 방향 단면. 전립선이 빨간색으로 표시되어 있습니다.",
+    },
+    coronal: {
+      src: "/images/prostate-ct-coronal.jpg",
+      width: 296,
+      height: 418,
+      alt: "복부 CT 앞뒤 방향 단면. 전립선이 빨간색으로 표시되어 있습니다.",
+    },
+    render: {
+      src: "/images/prostate-ct-render.jpg",
+      width: 380,
+      height: 250,
+      alt: "골반 CT 3D 영상. 전립선이 빨간색으로 표시되어 있습니다.",
+    },
   },
-  sheet: {
-    title: "종합 리포트",
-    badge: "예시 구성",
-    items: [
-      { label: "전립선 크기와 PSA 밀도", position: 38 },
-      { label: "전립선 MRI 소견", position: 66 },
-      { label: "근육량", position: 62 },
-      { label: "골밀도", position: 44 },
-      { label: "대동맥 석회화", position: 20 },
-      { label: "내장지방", position: 55 },
-    ],
-    note: "구성을 보여 주는 그림이며, 실제 화면과 수치가 아닙니다.",
+  report: {
+    label:
+      "종합 리포트 예시 그림. 핵심 지표 세 가지가 게이지와 정상, 관심, 주의 색으로 정리되어 있습니다. 실제 화면과 수치가 아닙니다.",
   },
 };
