@@ -2,18 +2,19 @@
 
 import { useState } from "react";
 import { linkStyles } from "@/components/ui/linkStyles";
-import ListMarker from "@/components/ui/ListMarker";
 import Modal from "@/components/ui/Modal";
-import type { LeaderItem } from "@/content/types";
 
 type Props = {
-  leader: Pick<LeaderItem, "name" | "role" | "cv">;
+  /** 모달 제목(임원 이름과 직함) */
+  title: React.ReactNode;
   openLabel: string;
   closeLabel: string;
+  /** 모달 안에 보여 줄 약력. 서버에서 그려 넘기므로 약력 글은 이 컴포넌트의 브라우저 코드에 실리지 않는다. */
+  children: React.ReactNode;
 };
 
-/** 임원 카드의 '약력 보기' 버튼과 약력 모달 */
-export default function LeaderCv({ leader, openLabel, closeLabel }: Props) {
+/** 임원 카드의 '약력 보기' 버튼과 약력 모달. 여닫는 상태만 브라우저에서 다룬다. */
+export default function LeaderCv({ title, openLabel, closeLabel, children }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -27,31 +28,8 @@ export default function LeaderCv({ leader, openLabel, closeLabel }: Props) {
         {openLabel}
       </button>
 
-      <Modal
-        open={open}
-        onClose={() => setOpen(false)}
-        closeLabel={closeLabel}
-        title={
-          <>
-            {leader.name} <span className="text-accent">{leader.role}</span>
-          </>
-        }
-      >
-        <div className="space-y-8">
-          {leader.cv.map((section) => (
-            <section key={section.title}>
-              <h3 className="text-small font-bold text-accent">{section.title}</h3>
-              <ul className="mt-3 space-y-2 text-base">
-                {section.items.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <ListMarker />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      <Modal open={open} onClose={() => setOpen(false)} closeLabel={closeLabel} title={title}>
+        {children}
       </Modal>
     </>
   );
