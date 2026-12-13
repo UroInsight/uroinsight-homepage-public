@@ -67,6 +67,8 @@ export const technology: TechnologyContent = {
   ],
   video: {
     src: "/videos/provision.mp4",
+    // 6초 장면: 전립선 구역 분할 결과가 영상과 3차원 그림에 칠해진 때
+    poster: "/images/provision-poster.jpg",
     label: "UroInsight 구동 영상",
   },
 };

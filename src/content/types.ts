@@ -57,6 +57,8 @@ export type SolutionItem = {
 
 export type VideoContent = {
   src: string;
+  /** 재생 전과 움직임 줄이기를 켠 방문자에게 보여 주는 대표 그림 */
+  poster: string;
   /** 화면 읽기 프로그램이 읽는 영상 이름 */
   label: string;
 };

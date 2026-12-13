@@ -13,8 +13,7 @@ export default function Technology() {
     <Section id={sectionIds.technology} tone="surface" heading={technology.heading}>
       <div className="grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-16">
         <AutoplayVideo
-          src={technology.video.src}
-          label={technology.video.label}
+          {...technology.video}
           className="aspect-video w-full rounded-card border border-line bg-black"
         />
         <ol>
