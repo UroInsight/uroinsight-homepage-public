@@ -34,7 +34,7 @@ export const solutions: SectionContent<SolutionItem> = {
       code: "M3",
       name: "BRCA 유전자 변이 예측",
       description:
-        "전립선 MRI 영상만으로 BRCA 유전자 변이 가능성을 예측하여, 유전자 검사를 받을 환자를 선별합니다.",
+        "전립선 MRI 영상만으로 BRCA 유전자 변이 가능성을 예측하여,\n유전자 검사를 받을 환자를 선별합니다.",
     },
     {
       id: "m4",
