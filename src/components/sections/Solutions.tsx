@@ -15,7 +15,8 @@ export default function Solutions() {
             <h3 data-reveal className="mt-1 text-title-3">
               {item.name}
             </h3>
-            <p data-reveal className="mt-2 text-caption">
+            {/* 설명 안의 줄바꿈(\n)은 문장과 문장 사이라서 화면 폭과 상관없이 늘 끊는다. */}
+            <p data-reveal className="mt-2 whitespace-pre-line text-caption">
               {item.description}
             </p>
           </li>

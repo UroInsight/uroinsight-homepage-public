@@ -16,6 +16,14 @@ type Props = Pick<OriginContent, "items" | "labels">;
 const ROW_GRID = "md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,6fr)]";
 
 /**
+ * 문제와 해결 방법 글 안의 줄바꿈(\n)은 줄 모양을 맞추는 것이라, 상자 폭이 더 늘지 않는 넓은 화면(xl)에서만 끊는다.
+ * 글은 이 폭에서 두 줄, 길어서 어쩔 수 없을 때만 세 줄이 되게 끊어 둔다.
+ * 그보다 좁은 화면에서는 상자가 좁아 정한 자리에서 끊으면 줄이 넘치므로, 상자 폭에 맞춰 자연스럽게 흐르게 둔다.
+ * 이때 마지막 줄에 한 어절만 남지 않게 한다(text-pretty).
+ */
+const WIDE_LINE_BREAKS = "text-pretty xl:whitespace-pre-line";
+
+/**
  * 불이 꺼질 때(off)의 전환. 다른 페이지로 갈 때 불을 끄는데, 금방 돌아와도 꺼지는 모습이 남지 않도록
  * 모든 요소가 늦춤 없이 함께, 켜질 때보다 짧게 꺼진다. 켜질 때는 요소마다 정한 시간과 늦춤을 따른다.
  */
@@ -111,7 +119,12 @@ export default function OriginSteps({ items, labels }: Props) {
               data-state={state}
               className={cn("group grid", ROW_GRID)}
             >
-              <p className="flex flex-col justify-center rounded-card border border-line p-card">
+              <p
+                className={cn(
+                  "flex flex-col justify-center rounded-card border border-line p-card",
+                  WIDE_LINE_BREAKS,
+                )}
+              >
                 <BoxLabel>{labels.problem}</BoxLabel>
                 {item.problem}
               </p>
@@ -126,7 +139,7 @@ export default function OriginSteps({ items, labels }: Props) {
                     TURN_OFF,
                   )}
                 />
-                <p className="text-lead font-semibold text-accent">
+                <p className={cn("text-lead font-semibold text-accent", WIDE_LINE_BREAKS)}>
                   <BoxLabel>{labels.approach}</BoxLabel>
                   {item.approach}
                 </p>

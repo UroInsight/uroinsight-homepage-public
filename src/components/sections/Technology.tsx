@@ -26,7 +26,8 @@ export default function Technology() {
               <h3 data-reveal className="text-title-3">
                 {item.title}
               </h3>
-              <p data-reveal className="mt-2 whitespace-pre-line text-caption">
+              {/* 설명 안의 줄바꿈(\n)은 문장 중간에서 줄 모양을 맞추는 것이라, 영상과 나란히 놓이는 넓은 화면(lg)에서만 끊는다. */}
+              <p data-reveal className="mt-2 text-caption lg:whitespace-pre-line">
                 {item.description}
               </p>
             </li>
