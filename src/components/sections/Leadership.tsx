@@ -8,11 +8,7 @@ import LeaderCv from "./LeaderCv";
 
 export default function Leadership() {
   return (
-    <Section
-      id={sectionIds.leadership}
-      heading={leadership.heading}
-      sectionClassName="-scroll-mt-12"
-    >
+    <Section id={sectionIds.leadership} sectionClassName="-scroll-mt-12">
       <ul className="grid gap-6 md:grid-cols-3">
         {leadership.items.map((leader) => (
           <li
@@ -30,9 +26,10 @@ export default function Leadership() {
               />
             </div>
             <div data-reveal className="flex flex-1 flex-col p-card">
-              <h3 className="text-title-2">
+              {/* 페이지 제목(h1) 바로 아래 제목이므로 h2로 둔다. */}
+              <h2 className="text-title-2">
                 {leader.name} <span className="text-accent">{leader.role}</span>
-              </h3>
+              </h2>
               <p className="mt-2 font-medium">{leader.affiliation}</p>
               <ul className="mt-4 space-y-1.5 text-base text-caption">
                 {leader.career.map((item) => (

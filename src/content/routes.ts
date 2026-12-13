@@ -17,7 +17,7 @@ export const routes = {
   },
   about: {
     path: "/about",
-    label: "회사소개",
+    label: "임원진",
     description:
       "세브란스병원 교수진이 이끄는 의료영상 AI 회사 유로인사이트의 임원진을 소개합니다.",
   },
