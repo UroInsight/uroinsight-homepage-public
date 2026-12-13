@@ -5,6 +5,7 @@ export type LinkItem = {
 
 export type SectionHeadingContent = {
   title: string;
+  /** 제목 아래 설명. \n은 그 자리에서 줄을 바꾸고, **로 감싼 부분은 강조한다. */
   description?: string;
 };
 

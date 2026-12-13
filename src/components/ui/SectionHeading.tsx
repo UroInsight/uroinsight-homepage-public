@@ -1,4 +1,5 @@
 import type { SectionHeadingContent } from "@/content/types";
+import EmphasisText from "./EmphasisText";
 
 export default function SectionHeading({ title, description }: SectionHeadingContent) {
   return (
@@ -10,7 +11,7 @@ export default function SectionHeading({ title, description }: SectionHeadingCon
       </h2>
       {description && (
         <p data-reveal className="mt-4 max-w-4xl text-lead whitespace-pre-line text-caption">
-          {description}
+          <EmphasisText text={description} />
         </p>
       )}
     </div>

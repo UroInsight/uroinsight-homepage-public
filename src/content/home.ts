@@ -46,7 +46,7 @@ export const imagingReadout: ImagingReadoutContent = {
   heading: {
     title: "의료영상에는 더 많은 정보가 들어있습니다.",
     description:
-      "유로인사이트는 영상 속 단서를 놓치지 않습니다. 이를 꼼꼼히 분석하여 환자의 종합 건강 리포트를 제공합니다.",
+      "유로인사이트는 영상 속 단서를 놓치지 않습니다. 이를 꼼꼼히 분석하여 환자의 **종합 건강 리포트**를 제공합니다.",
   },
   mri: {
     src: "/images/prostate-mri-lesion.jpg",
