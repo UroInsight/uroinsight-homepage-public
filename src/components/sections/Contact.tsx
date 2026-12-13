@@ -14,7 +14,7 @@ export default function Contact() {
     <Section id={sectionIds.contact}>
       <dl className="grid border-t border-line-strong md:grid-cols-2">
         <div className="py-8 md:pr-12">
-          <dt data-reveal className="text-base font-semibold text-caption">
+          <dt data-reveal className="text-small font-semibold text-caption">
             {labels.email}
           </dt>
           <dd data-reveal className="mt-3 text-title-2 [overflow-wrap:anywhere] text-accent">
@@ -23,7 +23,7 @@ export default function Contact() {
         </div>
 
         <div className="border-t border-line py-8 md:border-t-0 md:border-l md:pl-12">
-          <dt data-reveal className="text-base font-semibold text-caption">
+          <dt data-reveal className="text-small font-semibold text-caption">
             {labels.address}
           </dt>
           <dd data-reveal className="mt-3">

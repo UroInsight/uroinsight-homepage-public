@@ -6,12 +6,12 @@ import InlineScript from "@/components/ui/InlineScript";
 import { company } from "@/content/company";
 import { hero } from "@/content/home";
 import { HERO_INTRO_ID } from "@/lib/afterIntro";
+import { prefersReducedMotion, REDUCED_MOTION } from "@/lib/motion";
 import { playHeroIntro, RINGS } from "./heroIntroMotion";
 
 // 누르면 인트로를 건너뛰는 키. 나머지 스크롤 키는 재생 중에 막힌다(html에 overflow: hidden).
+// Tab은 건너뛰면서 원래 하던 일(본문 바로가기로 이동)도 그대로 하게 둔다.
 const SKIP_KEYS = new Set(["Escape", " ", "Enter", "Tab"]);
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 // 인트로는 페이지를 새로 열 때(새로고침, 주소 입력, 바깥 링크)만 재생한다. 사이트 안에서 메뉴로 홈에 돌아올 때는 재생하지 않는다.
 // 이 스크립트는 페이지를 새로 열 때만 실행되므로, 실행되었다는 표시(data-play)로 둘을 구분한다.
@@ -21,7 +21,7 @@ const MARK_BEFORE_PAINT = `try{var e=document.getElementById(${JSON.stringify(HE
 /** 페이지를 새로 열어 위 스크립트가 재생 표시를 남겼으면 재생한다. 사이트 안 이동에서는 인트로가 아직 화면에 없어 재생하지 않는다. */
 function shouldPlayIntro() {
   const el = document.getElementById(HERO_INTRO_ID);
-  return el !== null && "play" in el.dataset && !matchMedia(REDUCED_MOTION).matches;
+  return el !== null && "play" in el.dataset && !prefersReducedMotion();
 }
 
 /** 홈 첫 화면 인트로. 히어로 위를 덮고 있다가, 고리가 만든 원 창이 넓어지며 히어로를 드러낸다. */
@@ -36,37 +36,29 @@ export default function HeroIntro() {
     if (!playing || !root) return;
     // 스크립트가 너무 늦게 준비되어 안전장치(CSS)가 이미 인트로를 걷어 냈다면 재생하지 않는다.
     if (getComputedStyle(root).visibility === "hidden") return;
+    // 재생을 시작했다는 표시. CSS의 안전장치(6초 뒤 걷어 내기)를 끈다. React가 값을 넣지 않는 속성이라 직접 붙인다.
     root.dataset.running = "";
-
-    const html = document.documentElement;
-    // 재생 단계 표시. 나중에 히어로 글자 등이 이 표시에 맞춰 움직일 수 있다. (스크롤 막기는 CSS가 맡는다)
-    html.dataset.heroIntro = "playing";
     window.scrollTo(0, 0);
 
-    const intro = playHeroIntro(root, {
-      onReveal: () => {
-        html.dataset.heroIntro = "reveal";
-      },
-      onDone: () => setPlaying(false),
-    });
+    const intro = playHeroIntro(root, { onDone: () => setPlaying(false) });
 
     const handleKey = (e: KeyboardEvent) => {
       if (!SKIP_KEYS.has(e.key)) return;
-      e.preventDefault();
+      if (e.key !== "Tab") e.preventDefault();
       intro.skip();
     };
+    // 스크롤하려고 휠을 굴리거나 화면을 쓸어도 건너뛴다. 재생 중에는 스크롤이 막혀 있어 기다리게 하지 않는다.
     // 재생 중에 창 크기가 바뀌면 고리 크기가 어긋나므로 바로 걷어 낸다.
-    const handleResize = () => intro.skip();
+    const skipEvents = ["wheel", "touchmove", "resize"] as const;
     root.addEventListener("click", intro.skip);
     document.addEventListener("keydown", handleKey);
-    window.addEventListener("resize", handleResize);
+    skipEvents.forEach((type) => window.addEventListener(type, intro.skip, { passive: true }));
 
     return () => {
       root.removeEventListener("click", intro.skip);
       document.removeEventListener("keydown", handleKey);
-      window.removeEventListener("resize", handleResize);
+      skipEvents.forEach((type) => window.removeEventListener(type, intro.skip));
       intro.cancel();
-      delete html.dataset.heroIntro;
     };
   }, [playing]);
 
@@ -132,10 +124,10 @@ export default function HeroIntro() {
                 <feFlood style={{ floodColor: "var(--intro-glow-core)" }} floodOpacity=".9" />
                 <feComposite in2="b1" operator="in" result="g1" />
                 <feGaussianBlur in="SourceAlpha" data-part="glow" result="b2" />
-                <feFlood style={{ floodColor: "var(--brand-blue)" }} floodOpacity=".85" />
+                <feFlood style={{ floodColor: "var(--intro-blue)" }} floodOpacity=".85" />
                 <feComposite in2="b2" operator="in" result="g2" />
                 <feGaussianBlur in="SourceAlpha" data-part="glow" result="b3" />
-                <feFlood style={{ floodColor: "var(--brand-blue)" }} floodOpacity=".45" />
+                <feFlood style={{ floodColor: "var(--intro-blue)" }} floodOpacity=".45" />
                 <feComposite in2="b3" operator="in" result="g3" />
                 <feMerge>
                   <feMergeNode in="g3" />
@@ -148,15 +140,15 @@ export default function HeroIntro() {
                 </feMerge>
               </filter>
               <linearGradient id="hero-intro-ring-a" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" style={{ stopColor: "var(--brand-blue)" }} />
+                <stop offset="0" style={{ stopColor: "var(--intro-blue)" }} />
                 <stop offset=".45" style={{ stopColor: "var(--intro-ring-mid)" }} />
                 <stop offset=".6" style={{ stopColor: "var(--intro-ring-light)" }} />
-                <stop offset="1" style={{ stopColor: "var(--brand-blue)" }} stopOpacity=".35" />
+                <stop offset="1" style={{ stopColor: "var(--intro-blue)" }} stopOpacity=".35" />
               </linearGradient>
               <linearGradient id="hero-intro-ring-b" x1="1" y1="0" x2="0" y2="1">
                 <stop offset="0" style={{ stopColor: "var(--intro-ring-light)" }} />
                 <stop offset=".35" style={{ stopColor: "var(--intro-ring-soft)" }} />
-                <stop offset="1" style={{ stopColor: "var(--brand-navy)" }} stopOpacity=".4" />
+                <stop offset="1" style={{ stopColor: "var(--intro-navy)" }} stopOpacity=".4" />
               </linearGradient>
             </defs>
           </svg>

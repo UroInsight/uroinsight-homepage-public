@@ -11,14 +11,24 @@ import { cn } from "@/lib/cn";
  * 시간과 움직임은 globals.css의 "리포트 채우기"에서, 재생은 감싼 PlayOnView가 맡는다.
  */
 
-export default function ReportSketch({ label, className }: { label: string; className?: string }) {
+/** 결과 상태 색(정상, 관심, 주의). 요약 칸과 해석 안내 칸은 이 순서대로 세 색을 늘어놓는다. */
+const STATUS_FILL = {
+  good: "fill-figure-good",
+  watch: "fill-figure-watch",
+  alert: "fill-figure-alert",
+} as const;
+
+const STATUS_STROKE = {
+  good: "stroke-figure-good",
+  watch: "stroke-figure-watch",
+  alert: "stroke-figure-alert",
+} as const;
+
+type Status = keyof typeof STATUS_FILL;
+
+export default function ReportSketch({ label }: { label: string }) {
   return (
-    <svg
-      viewBox="0 0 300 420"
-      role="img"
-      aria-label={label}
-      className={cn("block h-auto w-full", className)}
-    >
+    <svg viewBox="0 0 300 420" role="img" aria-label={label} className="block h-auto w-full">
       <defs>
         <linearGradient id="report-sketch-head" x1="0" x2="1">
           <stop offset="0" className="[stop-color:var(--color-figure)]" />
@@ -56,16 +66,15 @@ export default function ReportSketch({ label, className }: { label: string; clas
       <g data-build="rise" style={buildOrder(3)}>
         <Panel y={88} h={46} />
         <Bar x={24} y={97} w={44} h={5} className="fill-figure" />
-        {[
-          ["fill-figure-good", 28],
-          ["fill-figure-watch", 48],
-          ["fill-figure-alert", 68],
-        ].map(([fill, cx]) => (
-          <g key={cx}>
-            <circle cx={cx as number} cy={111} r={3} className={fill as string} />
-            <Bar x={(cx as number) - 3} y={118} w={6} h={7} className="fill-figure" />
-          </g>
-        ))}
+        {Object.values(STATUS_FILL).map((fill, i) => {
+          const cx = 28 + i * 20;
+          return (
+            <g key={fill}>
+              <circle cx={cx} cy={111} r={3} className={fill} />
+              <Bar x={cx - 3} y={118} w={6} h={7} className="fill-figure" />
+            </g>
+          );
+        })}
         <line x1="100" y1="96" x2="100" y2="126" className="stroke-line" />
         <Bar x={112} y={97} w={70} h={5} className="fill-figure" />
         <Bar x={112} y={109} w={160} h={4} className="fill-line-strong/15" />
@@ -96,16 +105,15 @@ export default function ReportSketch({ label, className }: { label: string; clas
         <Panel y={264} h={66} fill="fill-white" />
         <Bar x={24} y={272} w={56} h={5} className="fill-figure" />
         <Bar x={24} y={286} w={18} h={4} className="fill-figure/70" />
-        {[
-          ["fill-figure-good", 56],
-          ["fill-figure-watch", 100],
-          ["fill-figure-alert", 144],
-        ].map(([fill, x]) => (
-          <g key={x}>
-            <circle cx={x as number} cy={288} r={2.5} className={fill as string} />
-            <Bar x={(x as number) + 6} y={286} w={28} h={4} className="fill-line-strong/15" />
-          </g>
-        ))}
+        {Object.values(STATUS_FILL).map((fill, i) => {
+          const x = 56 + i * 44;
+          return (
+            <g key={fill}>
+              <circle cx={x} cy={288} r={2.5} className={fill} />
+              <Bar x={x + 6} y={286} w={28} h={4} className="fill-line-strong/15" />
+            </g>
+          );
+        })}
         {[
           [298, 180],
           [310, 210],
@@ -182,20 +190,6 @@ function Panel({ y, h, fill = "fill-surface" }: { y: number; h: number; fill?: s
     />
   );
 }
-
-const STATUS_FILL = {
-  good: "fill-figure-good",
-  watch: "fill-figure-watch",
-  alert: "fill-figure-alert",
-} as const;
-
-const STATUS_STROKE = {
-  good: "stroke-figure-good",
-  watch: "stroke-figure-watch",
-  alert: "stroke-figure-alert",
-} as const;
-
-type Status = keyof typeof STATUS_FILL;
 
 /** 각도(왼쪽 180도 ~ 오른쪽 0도)에 있는 반원 위의 점 */
 function point(cx: number, cy: number, r: number, deg: number) {

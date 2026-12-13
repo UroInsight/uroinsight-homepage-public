@@ -6,12 +6,15 @@ export default function Footer() {
   return (
     <footer className="bg-footer text-small text-on-dark-muted">
       <Container className="pt-10 pb-8 md:pt-14 md:pb-10">
-        {/* 어두운 배경 위에서는 로고 전체(사각형 포함)를 흰색으로 쓴다. */}
+        {/* 어두운 배경 위에서는 로고 전체(사각형 포함)를 흰색으로 쓴다.
+            헤더 로고와 같은 파일이라 이미 받아 둔 것을 다시 쓴다. Next.js는 같은 주소의 이미지를 하나로 보므로
+            여기를 lazy로 두면 첫 화면의 헤더 로고까지 lazy로 여겨 LCP 경고를 낸다. 그래서 헤더와 같이 eager로 둔다. */}
         <Image
           src={company.logoFull}
           alt={company.nameEn}
           width={128}
           height={25}
+          loading="eager"
           className="brightness-0 invert"
         />
 

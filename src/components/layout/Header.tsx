@@ -33,7 +33,7 @@ export default function Header() {
               href={item.href}
               // 현재 페이지 메뉴는 남색으로 굵게 하고, 글자 오른쪽 위에 로고와 같은 파란 사각형을 붙인다.
               marker
-              className="relative py-2 text-small font-medium text-caption transition-colors duration-200 hover:text-body aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+              className="relative py-2 text-small font-medium text-caption transition-colors hover:text-body aria-[current=page]:font-semibold aria-[current=page]:text-accent"
             >
               {item.label}
             </NavLink>

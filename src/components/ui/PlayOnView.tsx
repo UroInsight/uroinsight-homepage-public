@@ -9,6 +9,8 @@ const isFailsafe = (a: CSSAnimation) => a.animationName.endsWith("failsafe");
 
 type Props = {
   className?: string;
+  /** 안쪽 움직임이 함께 쓰는 CSS 값(예: --build-scans) */
+  style?: React.CSSProperties;
   children: React.ReactNode;
 };
 
@@ -18,7 +20,7 @@ type Props = {
  * 움직임 줄이기를 켠 브라우저에는 멈춰 둔 애니메이션이 없어 아무것도 하지 않는다.
  * 다른 페이지에 갔다 돌아오면 브라우저가 애니메이션을 처음 상태로 되돌리고, 이 효과도 다시 실행돼 다시 지켜본다.
  */
-export default function PlayOnView({ className, children }: Props) {
+export default function PlayOnView({ className, style, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export default function PlayOnView({ className, children }: Props) {
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );

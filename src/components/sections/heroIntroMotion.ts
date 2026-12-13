@@ -1,6 +1,10 @@
 // 홈 첫 화면 인트로의 움직임.
 // 움직임은 모두 브라우저에 미리 맡긴다(Web Animations). 위치(transform)와 투명도(opacity)만 바꾸므로
 // 자바스크립트가 매 장면을 계산하지 않고, 페이지가 다른 일로 바빠도 브라우저가 혼자 부드럽게 돌린다.
+//
+// 사이트의 다른 움직임은 CSS에 멈춰 둔 애니메이션을 재생만 하고 태그는 바꾸지 않는다. 인트로만은 예외로,
+// 화면 크기에 맞춰 고리와 원 창의 크기, 슬로건 자간을 재서 인라인 style과 필터 속성에 넣는다.
+// 하이드레이션이 끝난 뒤(useEffect)에만 실행되고, React가 값을 넣지 않는 속성만 바꾸므로 서버 HTML과 어긋나지 않는다.
 
 /** 단계별 시간(ms). 전체 약 4.6초 */
 const T = {
@@ -22,12 +26,21 @@ const RINGS_AT = SLOGAN_AT + T.sloganIn + T.hold;
 const EXIT_AT = RINGS_AT - T.exitLead;
 const EXPAND_AT = RINGS_AT + T.ringsIn;
 
-const EASE = {
-  enter: "cubic-bezier(.16,1,.3,1)", // 나타날 때: 빠르게 시작해 아주 천천히 자리 잡음
-  slogan: "cubic-bezier(.22,1,.36,1)",
-  exit: "cubic-bezier(.4,0,1,1)", // 물러날 때: 천천히 시작해 빠르게 사라짐
-  move: "cubic-bezier(.65,0,.35,1)", // 화면 안에서 넓어질 때: 부드럽게 출발, 부드럽게 멈춤
-};
+/**
+ * 곡선은 globals.css에 정한 값을 읽어 쓴다. 사이트의 다른 움직임과 같은 값을 한 곳에서 고치기 위해서다.
+ * enter: 로고와 고리가 나타날 때(--ease-intro), slogan: 슬로건이 드러날 때(--ease-enter),
+ * exit: 물러날 때(--ease-exit), move: 원이 화면 밖까지 넓어질 때(--ease-move)
+ */
+function readEasings() {
+  const style = getComputedStyle(document.documentElement);
+  const read = (name: string) => style.getPropertyValue(name).trim();
+  return {
+    enter: read("--ease-intro"),
+    slogan: read("--ease-enter"),
+    exit: read("--ease-exit"),
+    move: read("--ease-move"),
+  };
+}
 
 /** 고리 4개. 반지름 비율, 처음 눕힌 각도, 처음 돌아간 각도를 조금씩 다르게 준다. */
 export const RINGS = [
@@ -43,13 +56,11 @@ const LOGO_INK = 105.96 / 107;
 const GLOW_PX = [1.5, 5, 12];
 
 type Callbacks = {
-  /** 원이 넓어지며 히어로가 드러나기 시작할 때 */
-  onReveal: () => void;
   /** 인트로가 끝났을 때(끝까지 봤거나 건너뛰었을 때) */
   onDone: () => void;
 };
 
-export type IntroController = {
+type IntroController = {
   /** 지금 장면에서 멈추고 짧게 걷어 낸 뒤 끝낸다. */
   skip: () => void;
   /** 정리. 화면에서 내려갈 때 부른다. */
@@ -61,9 +72,10 @@ const part = <E extends Element>(root: Element, name: string) =>
 const parts = <E extends Element>(root: Element, name: string) =>
   Array.from(root.querySelectorAll<E>(`[data-part="${name}"]`));
 
-export function playHeroIntro(root: HTMLElement, { onReveal, onDone }: Callbacks): IntroController {
+export function playHeroIntro(root: HTMLElement, { onDone }: Callbacks): IntroController {
   const W = window.innerWidth;
   const H = window.innerHeight;
+  const EASE = readEasings();
   const anims: Animation[] = [];
   const add = (
     el: Element,
@@ -127,6 +139,7 @@ export function playHeroIntro(root: HTMLElement, { onReveal, onDone }: Callbacks
   sloganText.style.left = `${2 * sw}px`;
   const spread = 0.12 * fontPx; // 처음에 더 벌어져 있는 글자 간격
   const lead = ((n - 1) / 2) * spread + 4; // 벌어진 첫 글자가 미리 보이지 않도록 경계를 그만큼 왼쪽에서 출발
+  // 가림막과 글자 묶음이 움직이는 거리. 가림막의 흐린 경계(글자 폭의 0.35배)까지 글자 끝을 다 지나가도록 글자 폭의 1.35배를 간다.
   const travel = 1.35 * sw;
   add(
     sloganMask,
@@ -211,6 +224,7 @@ export function playHeroIntro(root: HTMLElement, { onReveal, onDone }: Callbacks
   // 판은 절반 크기로 그려 두고 2배로 키워 쓴다. 구멍의 안쪽 경계까지 화면 모서리 밖으로 나가야 남색 잔상이 남지 않는다.
   const port = part<HTMLElement>(root, "port");
   const cover = part<HTMLElement>(root, "cover");
+  // 구멍 가장자리를 흐리게 푸는 폭(px). 구멍은 가장 작은 고리(반지름 r0 × 0.96)보다 6px 안쪽까지만 뚫어, 구멍 가장자리가 고리 선에 가려 보이지 않게 한다.
   const soft = 18;
   const holeR = r0 * 0.96 - 6;
   const pct = (v: number) => `${((v / maxR) * 100).toFixed(3)}%`;
@@ -232,14 +246,13 @@ export function playHeroIntro(root: HTMLElement, { onReveal, onDone }: Callbacks
     EASE.move,
   );
 
-  // 시점 알림. 빈 애니메이션으로 시간을 재면 브라우저가 매 장면 따로 처리하므로, 보통 타이머와 마지막 애니메이션을 쓴다.
+  // 끝 알림. 마지막 애니메이션(원 창이 넓어지기)이 끝나면 알린다.
   let finished = false;
   const done = () => {
     if (finished) return;
     finished = true;
     onDone();
   };
-  const revealTimer = window.setTimeout(onReveal, EXPAND_AT);
   expand.finished.then(done, () => {});
 
   let skipping = false;
@@ -247,7 +260,6 @@ export function playHeroIntro(root: HTMLElement, { onReveal, onDone }: Callbacks
     skip() {
       if (skipping || finished) return;
       skipping = true;
-      window.clearTimeout(revealTimer);
       anims.forEach((a) => a.pause());
       const fades = [cover, port, part<HTMLElement>(root, "rings")].map((el) =>
         add(
@@ -259,12 +271,10 @@ export function playHeroIntro(root: HTMLElement, { onReveal, onDone }: Callbacks
           "forwards",
         ),
       );
-      onReveal();
       fades[0].finished.then(done, () => {});
     },
     cancel() {
       finished = true;
-      window.clearTimeout(revealTimer);
       anims.forEach((a) => a.cancel());
     },
   };

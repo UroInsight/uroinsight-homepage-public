@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { OriginContent } from "@/content/types";
 import { afterIntro } from "@/lib/afterIntro";
 import { cn } from "@/lib/cn";
+import { prefersReducedMotion } from "@/lib/motion";
 import { onArrive, onFullyInView } from "@/lib/onArrive";
 import { readTime } from "@/lib/readTime";
 import { revealNow } from "@/lib/reveal";
@@ -34,7 +35,8 @@ const TURN_OFF =
 /**
  * 홈 "세 가지 문제"의 줄들. 줄마다 왼쪽에 문제, 오른쪽에 유로인사이트의 해결 방법을 두고 점과 점선으로 잇는다.
  * 사용자가 스크롤해 이 목록까지 내려오면(onArrive) 위 줄부터 하나씩 불이 들어온다.
- * 줄마다 그 줄이 화면에 다 들어오고(onFullyInView) 글자가 다 떠오르면(revealNow) 바로 켠다.
+ * 줄마다 그 줄이 화면에 다 들어오고(onFullyInView) 그 줄의 글자가 다 떠오르면(revealNow) 바로 켠다.
+ * 상자와 점은 처음부터 보이고, 글자만 화면에 들어올 때 떠오른다(data-reveal).
  * 다만 바로 앞 줄이 켜지고 --flow-gap만큼은 지난 뒤에 켜서, 한 화면에 세 줄이 함께 보여도 하나씩 이어진다.
  * 아직 보지 않은 줄은 기다리므로 글자보다 선이 먼저 지나가는 일이 없다.
  * 불이 들어오면 점에 색이 들고, 작은 점이 해결 방법 쪽으로 가며 뒤로 점선을 긋는다.
@@ -77,14 +79,14 @@ export default function OriginSteps({ items, labels }: Props) {
       // 새로 고침 직후 인트로가 화면을 덮고 있는 동안에는 시작하지 않는다.
       await new Promise<void>((resolve) => stops.push(afterIntro(resolve)));
       await once(onArrive, list);
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (prefersReducedMotion()) {
         if (alive) setLit(rows.length);
         return;
       }
       let lastLit = -Infinity;
       for (const [index, row] of rows.entries()) {
         await once(onFullyInView, row);
-        await revealNow(row);
+        await Promise.all(Array.from(row.querySelectorAll("[data-reveal]"), revealNow));
         // 앞 줄이 켜지고 --flow-gap이 지나지 않았으면 그만큼 더 기다린다.
         await wait(Math.max(0, lastLit + readTime("--flow-gap") - performance.now()));
         if (!alive) return;
@@ -116,21 +118,13 @@ export default function OriginSteps({ items, labels }: Props) {
         {items.map((item, index) => {
           const state = index < lit ? "on" : "off";
           return (
-            <li
-              key={item.approach}
-              data-reveal
-              data-state={state}
-              className={cn("group grid", ROW_GRID)}
-            >
-              <p
-                className={cn(
-                  "flex flex-col justify-center rounded-card border border-line p-card",
-                  WIDE_LINE_BREAKS,
-                )}
-              >
-                <BoxLabel>{labels.problem}</BoxLabel>
-                {item.problem}
-              </p>
+            <li key={item.approach} data-state={state} className={cn("group grid", ROW_GRID)}>
+              <div className="flex flex-col justify-center rounded-card border border-line p-card">
+                <p data-reveal className={WIDE_LINE_BREAKS}>
+                  <BoxLabel>{labels.problem}</BoxLabel>
+                  {item.problem}
+                </p>
+              </div>
 
               <Signal />
 
@@ -142,7 +136,10 @@ export default function OriginSteps({ items, labels }: Props) {
                     TURN_OFF,
                   )}
                 />
-                <p className={cn("text-lead font-semibold text-accent", WIDE_LINE_BREAKS)}>
+                <p
+                  data-reveal
+                  className={cn("text-lead font-semibold text-accent", WIDE_LINE_BREAKS)}
+                >
                   <BoxLabel>{labels.approach}</BoxLabel>
                   {item.approach}
                 </p>
@@ -198,7 +195,7 @@ function Signal() {
       <span className="relative h-10 w-0.5 md:h-0.5 md:w-auto md:flex-1">
         <span
           className={cn(
-            "absolute inset-0 dash-y text-figure-accent transition-[clip-path] duration-(--flow-line-move) ease-(--ease-flow-line) [clip-path:inset(0)] group-data-[state=off]:[clip-path:inset(0_0_100%_0)] md:dash-x md:group-data-[state=off]:[clip-path:inset(0_100%_0_0)]",
+            "absolute inset-0 dash-y text-figure-accent transition-[clip-path] duration-(--flow-line-move) ease-(--ease-move) [clip-path:inset(0)] group-data-[state=off]:[clip-path:inset(0_0_100%_0)] md:dash-x md:group-data-[state=off]:[clip-path:inset(0_100%_0_0)]",
             TURN_OFF,
           )}
         />

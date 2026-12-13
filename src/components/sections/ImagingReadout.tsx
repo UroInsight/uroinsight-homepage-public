@@ -14,6 +14,7 @@ const { mri, ct, report } = imagingReadout;
  * 리포트 뒤에 흩어 둘 영상. 이 순서대로 파란 띠가 훑는다.
  * className은 그림 판 안의 자리와 너비다. 휴대폰에서는 리포트 둘레로 조금씩만 보이고, 태블릿부터 넓게 펼친다.
  * 높이는 영상 비율을 따르므로 자리를 바꿀 때는 위아래로 겹치지 않는지 함께 본다.
+ * 영상 수는 리포트 종이가 나타나는 때(마지막 영상 훑기가 끝나는 때)를 정한다(--build-scans, globals.css의 build-board).
  */
 const SCANS: {
   image: ImageContent;
@@ -58,7 +59,10 @@ const SCANS: {
 export default function ImagingReadout() {
   return (
     <Section id={sectionIds.imagingReadout} heading={imagingReadout.heading}>
-      <PlayOnView className="relative mx-auto aspect-square max-w-md md:aspect-[25/14] md:max-w-4xl">
+      <PlayOnView
+        className="relative mx-auto aspect-square max-w-md build-board md:aspect-[25/14] md:max-w-4xl"
+        style={{ "--build-scans": SCANS.length } as React.CSSProperties}
+      >
         {SCANS.map((scan, i) => (
           <Scan key={scan.image.src} {...scan} order={i} />
         ))}

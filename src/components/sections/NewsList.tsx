@@ -28,7 +28,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
               type="button"
               aria-pressed={tab === t.value}
               onClick={() => setTab(t.value)}
-              className="relative py-3 font-medium text-caption transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-current after:transition-transform hover:text-body aria-pressed:text-body aria-pressed:after:scale-x-100"
+              className="relative py-3 font-medium text-caption transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-current after:transition-transform hover:text-body aria-pressed:text-body aria-pressed:after:scale-x-100 motion-reduce:after:transition-none"
             >
               {t.label}
             </button>
@@ -42,7 +42,8 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
           id="news-sort"
           value={sort}
           onChange={(e) => setSort(e.target.value as NewsSort)}
-          className="rounded-control border border-control-border px-3 py-1.5 text-small"
+          // 윈도우 어두운 모드에서도 흰 바탕에 어두운 글자로 보이도록 색을 정해 둔다.
+          className="rounded-control border border-control-border bg-white px-3 py-1.5 text-small text-body"
         >
           {newsPage.sortOptions.map((option) => (
             <option key={option.value} value={option.value}>
