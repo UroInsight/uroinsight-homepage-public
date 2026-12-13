@@ -1,9 +1,12 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import type { SectionId } from "@/content/routes";
-import type { PageHeaderContent } from "@/content/types";
+import type { BackgroundImage, PageHeaderContent } from "@/content/types";
 import { pageHeaderImage } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import Container from "./Container";
+
+/** 세로로 긴 화면. 이 화면에는 3:4로 잘라 둔 이미지(BackgroundImage.portrait)를 보낸다. */
+const PORTRAIT_SCREEN = "(max-aspect-ratio: 3/4)";
 
 const sizes = {
   // 홈: 헤더 아래 화면 전체를 채우고, 글자는 세로 가운데에 둔다.
@@ -23,10 +26,8 @@ const sizes = {
 type Props = PageHeaderContent & {
   id?: SectionId;
   size?: keyof typeof sizes;
-  /** 제목 위 작은 글자(홈의 회사 이름) */
-  eyebrow?: string;
   /** 뒤에 까는 이미지. 넣지 않으면 모든 페이지가 같이 쓰는 이미지(pageHeaderImage)를 깐다. */
-  backgroundImage?: string;
+  backgroundImage?: BackgroundImage;
   /** 제목 아래에 두는 버튼 등. 페이지를 옮길 때 움직이지 않는다. */
   children?: React.ReactNode;
 };
@@ -39,7 +40,6 @@ type Props = PageHeaderContent & {
 export default function PageHeader({
   id,
   size = "page",
-  eyebrow,
   title,
   description,
   backgroundImage = pageHeaderImage,
@@ -47,28 +47,37 @@ export default function PageHeader({
 }: Props) {
   const style = sizes[size];
 
+  // 첫 화면에 바로 보이는 이미지라 먼저 불러온다. 다른 페이지들은 같은 이미지와 크기 설정을 써서 한 번 받은 이미지를 다시 쓴다.
+  // 이미지는 화면 높이에 맞춰 그리므로, 화면이 16:9보다 세로로 길면 화면보다 넓게 커진다. 그 너비를 sizes로 알려줘야 흐려지지 않는다.
+  // 원본(16:9)은 화면 높이 × 16/9, 세로 화면용 조각(3:4)은 화면 높이 × 3/4 너비로 그려진다.
+  const common = { alt: "", fill: true, loading: "eager", fetchPriority: "high" } as const;
+  const { srcSet: portraitSrcSet } = getImageProps({
+    ...common,
+    src: backgroundImage.portrait,
+    sizes: "75vh",
+  }).props;
+  const { props: wide } = getImageProps({
+    ...common,
+    src: backgroundImage.src,
+    sizes: "(max-aspect-ratio: 16/9) 178vh, 100vw",
+    // 가로는 70% 지점(사람과 장비가 있는 오른쪽), 세로는 25% 지점을 기준으로 잘라 보인다.
+    className: "object-cover object-[70%_25%]",
+  });
+
   return (
-    <section id={id} className="relative isolate overflow-hidden bg-hero text-white">
+    <section id={id} className="relative isolate overflow-hidden bg-hero text-on-dark">
       <div className="absolute inset-x-0 top-0 -z-10 h-svh">
-        {/* 첫 화면에 바로 보이는 이미지라 먼저 불러온다. 다른 페이지들은 같은 이미지와 크기 설정을 써서 한 번 받은 이미지를 다시 쓴다.
-            화면이 16:9보다 세로로 길면(모바일) 이미지가 높이에 맞춰 화면보다 넓게 커지므로,
-            그 너비(화면 높이 × 16/9)를 sizes로 알려줘야 흐려지지 않는다. */}
-        <Image
-          src={backgroundImage}
-          alt=""
-          fill
-          sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
-          loading="eager"
-          fetchPriority="high"
-          className="object-cover object-[70%_25%]"
-        />
+        <picture>
+          <source media={PORTRAIT_SCREEN} srcSet={portraitSrcSet} sizes="75vh" />
+          {/* 화면 모양에 따라 다른 이미지를 고르려면 <picture> 안의 <img>여야 해서 next/image 대신 getImageProps 값을 쓴다. */}
+          <img {...wide} alt="" />
+        </picture>
         {/* 글자가 잘 읽히도록 덮는 막. 휴대폰은 전체를 고르게, 컴퓨터는 글자가 있는 왼쪽만 짙게 덮는다. */}
         <div className="absolute inset-0 bg-hero/55 md:bg-transparent md:bg-linear-to-r md:from-hero md:via-hero/60 md:to-transparent" />
       </div>
 
       <Container className={cn("flex flex-col", style.box)}>
         <div data-page-title>
-          {eyebrow && <p className="mb-4 font-semibold text-hero-accent">{eyebrow}</p>}
           <h1 className={cn("whitespace-pre-line", style.title)}>{title}</h1>
           {description && (
             <p

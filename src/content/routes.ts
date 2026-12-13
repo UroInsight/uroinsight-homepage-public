@@ -13,11 +13,11 @@ export const routes = {
     path: "/",
     label: "홈",
     description:
-      "세브란스병원 의료진이 만든 의료영상 AI 기업 유로인사이트입니다. 이미 찍은 CT와 MRI에서 전립선, 근육, 뼈, 혈관 정보를 AI로 재고 종합 리포트로 정리합니다.",
+      "세브란스병원 교수진이 이끄는 의료영상 AI 회사 유로인사이트입니다. 이미 찍은 CT와 MRI를 AI로 분석해 전립선 질환 진단을 돕고, 전립선, 근육, 뼈, 혈관 정보를 종합 리포트로 정리합니다.",
   },
   about: {
     path: "/about",
-    label: "회사소개",
+    label: "임원진",
     description:
       "세브란스병원 교수진이 이끄는 의료영상 AI 회사 유로인사이트의 임원진을 소개합니다.",
   },
@@ -30,7 +30,7 @@ export const routes = {
   news: {
     path: "/news",
     label: "소식",
-    description: "유로인사이트의 최신 소식을 확인하세요.",
+    description: "유로인사이트의 최신 소식을 만나보세요.",
   },
   contact: {
     path: "/contact",
@@ -54,9 +54,6 @@ export const sectionIds = {
   leadership: "leadership",
   contact: "contact",
   imagingReadout: "imaging-readout",
-  careFlow: "care-flow",
-  report: "report",
-  demoVideo: "demo-video",
 } as const;
 
 export type SectionId = (typeof sectionIds)[keyof typeof sectionIds];

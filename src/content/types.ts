@@ -5,6 +5,7 @@ export type LinkItem = {
 
 export type SectionHeadingContent = {
   title: string;
+  /** 제목 아래 설명. \n은 그 자리에서 줄을 바꾸고, **로 감싼 부분은 강조한다. */
   description?: string;
 };
 
@@ -23,12 +24,21 @@ export type Company = {
   copyrightYear: number;
 };
 
+/**
+ * 맨 위 제목 영역에 까는 이미지. 원본은 16:9이고, 세로로 긴 화면(휴대폰, 세워 든 태블릿)에는
+ * 원본에서 보이는 부분만 3:4로 잘라 둔 portrait를 보내 쓸데없이 큰 이미지를 받지 않게 한다.
+ * portrait는 원본 높이 그대로, 가로 70% 기준점(PageHeader의 object-position)이 같은 자리에 오도록 자른다.
+ */
+export type BackgroundImage = {
+  src: string;
+  portrait: string;
+};
+
 export type HeroContent = {
-  eyebrow: string;
   title: string;
   description: string;
   cta: LinkItem;
-  backgroundImage: string;
+  backgroundImage: BackgroundImage;
   /** 홈 첫 화면 인트로에서 로고 아래에 나오는 슬로건 */
   introSlogan: string;
 };
@@ -46,17 +56,29 @@ export type SolutionItem = {
 };
 
 export type VideoContent = {
-  heading: SectionHeadingContent;
   src: string;
+  /** 재생 전과 움직임 줄이기를 켠 방문자에게 보여 주는 대표 그림 */
+  poster: string;
   /** 화면 읽기 프로그램이 읽는 영상 이름 */
   label: string;
 };
 
-/** 회사소개의 문제: 지금 진료에서 겪는 불편과 유로인사이트의 방법 */
+/** 솔루션의 핵심 기술: 기술 목록과 옆에 두는 구동 영상 */
+export type TechnologyContent = SectionContent<FeatureItem> & {
+  video: VideoContent;
+};
+
+/** 홈의 세 가지 문제 하나: 진료 현장에서 겪는 불편과 유로인사이트가 푸는 방법 */
 export type ProblemItem = {
-  title: string;
   problem: string;
   approach: string;
+};
+
+/** 홈의 세 가지 문제 섹션. 건강검진, 정밀 진단, 추가 검사 선별 순서대로 왼쪽에 문제, 오른쪽에 해결 방법을 나란히 둔다. */
+export type OriginContent = SectionContent<ProblemItem> & {
+  /** 두 칸의 이름 */
+  labels: { problem: string; approach: string };
+  link: LinkItem;
 };
 
 /** 크기를 미리 아는 이미지(글자 옆에 띄우는 분석 영상 등) */
@@ -72,37 +94,11 @@ export type ImageContent = {
 /** 홈의 의료영상 섹션 */
 export type ImagingReadoutContent = {
   heading: SectionHeadingContent;
-  /** AI가 재는 것 목록 */
-  items: string[];
-  image: ImageContent;
-};
-
-/** 솔루션의 핵심 기술 */
-export type TechnologyContent = SectionContent<FeatureItem> & {
-  image: ImageContent;
-};
-
-/** 홈의 진료 흐름 섹션 */
-export type CareFlowContent = {
-  heading: SectionHeadingContent;
-  steps: {
-    stage: string;
-    title: string;
-    description: string;
-  }[];
-  link: LinkItem;
-};
-
-/** 홈의 종합 리포트 섹션 */
-export type ReportContent = {
-  heading: SectionHeadingContent;
-  sheet: {
-    title: string;
-    badge: string;
-    /** position은 눈금 위 표시 위치(0~100). 구성을 보여 주는 그림이라 실제 수치가 아니다. */
-    items: { label: string; position: number }[];
-    note: string;
-  };
+  /** 분석 영상. MRI 한 장과 CT 단면 네 장을 종합 리포트 그림 뒤에 흩어 둔다. */
+  mri: ImageContent;
+  ct: Record<"axial" | "sagittal" | "coronal" | "render", ImageContent>;
+  /** 영상을 모아 만든 종합 리포트 그림. label은 화면 읽기 프로그램이 읽는 그림 설명이다. */
+  report: { label: string };
 };
 
 export type CvSection = {
@@ -130,6 +126,16 @@ export type PageHeaderContent = {
   description?: string;
 };
 
+/** 페이지 하나의 글. 모든 페이지는 맨 위 제목 영역(header)을 가진다. */
+export type PageContent = {
+  header: PageHeaderContent;
+};
+
+/** 임원진 페이지의 임원 소개 카드 */
+export type LeadershipContent = {
+  items: LeaderItem[];
+};
+
 export type NewsCategory = "paper" | "article";
 
 export type NewsItem = {
@@ -148,11 +154,35 @@ export type NewsTab = "all" | NewsCategory;
 
 export type NewsSort = "latest" | "oldest";
 
-export type ContactContent = {
-  header: PageHeaderContent;
+export type NewsPageContent = PageContent & {
+  tabs: { value: NewsTab; label: string }[];
+  /** 정렬 선택 칸의 이름. 화면 읽기 프로그램만 읽는다. */
+  sortLabel: string;
+  sortOptions: { value: NewsSort; label: string }[];
+  emptyMessage: string;
+  /** 소식 제목 뒤에 붙여 화면 읽기 프로그램만 읽는 안내 */
+  newTabLabel: string;
+  /** 한 페이지에 보여 줄 소식 수. 이보다 많아지면 페이지 번호를 붙인다. */
+  pageSize: number;
+};
+
+export type ContactPageContent = PageContent & {
   /** 메일과 주소 앞에 붙는 이름 */
   labels: {
     email: string;
     address: string;
   };
+};
+
+/** 없는 주소로 들어왔을 때 보여 주는 화면 */
+export type NotFoundPageContent = {
+  title: string;
+  description: string;
+  homeLink: LinkItem;
+};
+
+export type FooterContent = {
+  /** 회사 정보 줄. 컴퓨터 화면에서는 한 줄로 이어지고, 휴대폰에서는 한 항목씩 줄을 바꾼다. */
+  companyInfo: { label: string; value: string }[];
+  copyright: string;
 };

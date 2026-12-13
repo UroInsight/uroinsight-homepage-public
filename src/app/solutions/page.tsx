@@ -1,4 +1,3 @@
-import DemoVideo from "@/components/sections/DemoVideo";
 import Solutions from "@/components/sections/Solutions";
 import Technology from "@/components/sections/Technology";
 import PageHeader from "@/components/ui/PageHeader";
@@ -13,7 +12,6 @@ export default function SolutionsPage() {
     <>
       <PageHeader {...solutionsPage.header} />
       <Solutions />
-      <DemoVideo />
       <Technology />
     </>
   );

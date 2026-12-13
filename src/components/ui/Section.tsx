@@ -7,7 +7,6 @@ import SectionHeading from "./SectionHeading";
 const tones = {
   default: "bg-white",
   surface: "bg-surface",
-  dark: "bg-section-dark text-white",
 };
 
 type Props = {

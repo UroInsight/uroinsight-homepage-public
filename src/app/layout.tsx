@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 // Pretendard를 글자 범위별로 쪼갠 92개 파일. 브라우저는 화면에 나온 글자가 든 파일만 받는다.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import Footer from "@/components/layout/Footer";
@@ -10,6 +10,12 @@ import { siteMetadata } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = siteMetadata;
+
+// 휴대폰 브라우저 주소창 색. 화면 맨 위에 늘 붙어 있는 흰 헤더와 맞춘다.
+// meta 태그에는 CSS 변수를 쓸 수 없어 globals.css의 --color-white와 같은 값을 적는다.
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
 
 /** "본문 바로가기"가 가리키는 본문 영역 */
 const MAIN_ID = "main-content";

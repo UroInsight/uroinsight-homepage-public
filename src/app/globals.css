@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
-/* 브랜드 색. 로고에 쓰인 두 색이며, 색값은 여기에만 적는다.
-   컴포넌트에서 바로 쓰지 않고 아래 용도별 색을 거쳐서 쓴다. */
+/* 브랜드 색. 로고에 쓰인 두 색과, 첫 화면과 푸터에 까는 짙은 남색이며, 색값은 여기에만 적는다.
+   컴포넌트에서 바로 쓰지 않고 아래 용도별 색(--color-*, --intro-*)을 거쳐서 쓴다. */
 :root {
   --brand-navy: #17365d;
   --brand-blue: #3279bf;
+  --brand-night: #0b1033;
 
   /* 헤더 높이. 히어로 높이 계산과 페이지 안 이동 위치가 이 값을 따른다. */
   --header-height: 4rem;
@@ -21,12 +22,18 @@
 
   /* 글자 */
   --color-body: #111827;
-  --color-caption: #6b7280;
+  /* 설명과 보조 글자. 너무 옅으면 읽기 힘들어, 흰 바탕에서 10:1 정도로 진한 회남색을 쓴다. */
+  --color-caption: #3a4150;
+  /* 아직 고르지 않았거나 꺼진 것. 고르지 않은 메뉴와 탭 글자, 세 가지 문제 단계에서 불이 들어오기 전의 점에 쓴다.
+     고르거나 켜지면 진한 색으로 바뀌도록 설명 글자보다 옅게 둔다(흰 바탕에서 4.8:1). */
+  --color-muted: #6b7280;
   --color-accent: var(--brand-navy);
-  --color-link: var(--brand-blue);
+  /* 링크 글자. 로고 파랑을 그대로 쓰면 옅은 회색 바탕(surface)에서 대비가 4.34:1로 읽기 기준(4.5:1)에 못 미쳐,
+     남색을 조금 섞어 회색 바탕에서 5:1, 흰 바탕에서 5.2:1이 되게 한다. */
+  --color-link: color-mix(in srgb, var(--brand-blue) 85%, var(--brand-navy));
   --color-link-hover: var(--brand-navy);
 
-  /* 버튼. 진한 띠 섹션 위에는 흰 버튼(inverse)만 쓴다. 파란 버튼은 배경과 잘 구분되지 않는다. */
+  /* 버튼. 어두운 첫 화면(히어로, 페이지 제목 영역) 위에는 흰 버튼(inverse)만 쓴다. 파란 버튼은 배경과 잘 구분되지 않는다. */
   --color-button: var(--brand-blue);
   --color-button-hover: var(--brand-navy);
   --color-button-text: #ffffff;
@@ -35,7 +42,6 @@
   --color-button-inverse-text: var(--brand-navy);
 
   /* 상호작용 */
-  --color-indicator: var(--brand-blue);
   /* 목록 앞 작은 사각형. 로고의 파란 사각형과 같은 색이다. */
   --color-marker: var(--brand-blue);
   --color-focus: var(--brand-blue);
@@ -48,18 +54,21 @@
 
   /* 배경 */
   --color-surface: #f8fafc;
-  --color-section-dark: var(--brand-navy);
-  --color-hero: #0b1033;
-  --color-hero-accent: color-mix(in srgb, var(--brand-blue) 50%, white);
-  /* 히어로와 같은 짙은 남색 */
-  --color-footer: #0b1033;
-  --color-overlay: #0b1033;
+  /* 첫 화면과 페이지 제목 영역의 이미지 아래와 위에 까는 남색 */
+  --color-hero: var(--brand-night);
+  --color-footer: var(--brand-night);
+  /* 모달과 휴대폰 메뉴 뒤를 어둡게 덮는 막. 투명도는 쓰는 곳에서 정한다. */
+  --color-overlay: var(--brand-night);
 
-  /* 도식(홈의 진료 흐름, 종합 리포트 미리보기). 남색을 바탕으로 쓰고, 짚어 줄 곳만 파랑으로 칠한다. */
+  /* 도식(홈의 세 가지 문제 단계, 종합 리포트 그림). 남색을 바탕으로 쓰고, 짚어 줄 곳만 파랑으로 칠한다. */
   --color-figure: var(--brand-navy);
   --color-figure-accent: var(--brand-blue);
+  /* 종합 리포트 그림의 결과 상태 색: 정상, 관심, 주의 */
+  --color-figure-good: #1f9d6b;
+  --color-figure-watch: #eea21b;
+  --color-figure-alert: #dc5450;
 
-  /* 어두운 배경(푸터, 진한 띠 섹션) 위의 글자와 선. 흰색의 진하기만 다르게 한다. */
+  /* 어두운 배경(페이지 제목 영역, 푸터) 위의 글자와 선. 흰색의 진하기만 다르게 한다. */
   --color-on-dark: #ffffff;
   --color-on-dark-muted: color-mix(in srgb, #ffffff 72%, transparent);
   --color-on-dark-line: color-mix(in srgb, #ffffff 14%, transparent);
@@ -107,8 +116,12 @@
   --text-fine: 0.75rem; /* 12px, 저작권 문구 */
   --text-fine--line-height: 1.5;
 
+  /* 색, 테두리, 투명도가 바뀌는 작은 전환(메뉴 글자색, 버튼, 휴대폰 메뉴 여닫기)의 기본 시간.
+     transition-* 클래스는 duration을 따로 적지 않으면 이 값을 쓴다. */
+  --default-transition-duration: 200ms;
+
   /* 큰 여백. 작은 여백은 Tailwind 기본 4px 눈금을 쓴다.
-     (제목→본문 12px, 본문→날짜 같은 부가 정보 16px, 묶음 사이 32px) */
+     (카드와 목록의 작은 제목→설명 8px, 섹션 제목→소개 문장과 설명→날짜 같은 부가 정보 16px, 묶음 사이 32px) */
   /* 64 → 112px, 섹션 위아래 */
   --spacing-section: clamp(4rem, 2.4rem + 5vw, 7rem);
   /* 40 → 56px, 섹션 제목과 내용 사이 */
@@ -126,7 +139,7 @@
   --radius-control: 0.5rem; /* 8px, 버튼, 정렬 상자 */
   --radius-card: 0.75rem; /* 12px, 카드, 사진, 영상, 모달 */
 
-  /* 그림자. 쓰는 곳마다 이름을 붙이고, Tailwind 기본값은 끈다. 색은 모두 남색을 옅게 섞는다. */
+  /* 그림자. 쓰는 곳마다 이름을 붙이고, Tailwind 기본값은 끈다. 색은 남색을 옅게 섞고, 강조할 때만 파랑을 섞는다. */
   --shadow-*: initial;
   /* 휴대폰 메뉴: 헤더 아래로 펼쳐진 판이 본문과 갈라져 보일 만큼만 아래로 짧게 */
   --shadow-menu: 0 12px 24px -12px color-mix(in srgb, var(--brand-navy) 18%, transparent);
@@ -134,11 +147,21 @@
   --shadow-modal:
     0 20px 25px -5px color-mix(in srgb, var(--brand-navy) 12%, transparent),
     0 8px 10px -6px color-mix(in srgb, var(--brand-navy) 12%, transparent);
-  /* 글자 옆에 띄우는 분석 영상(FigureSplit).
+  /* 띄워 보이는 분석 영상(홈 의료영상 섹션에서 리포트 뒤에 흩어 둔 MRI와 CT).
      바로 밑의 짧은 그림자와 아래로 멀리 퍼지는 남색 그림자를 겹쳐 바닥에서 떠 보이게 한다. */
   --shadow-float:
     0 4px 12px color-mix(in srgb, var(--brand-navy) 12%, transparent),
     0 40px 80px -24px color-mix(in srgb, var(--brand-navy) 55%, transparent);
+  /* 눈에 띄게 할 상자(홈 세 가지 문제의 해결 방법, 의료영상 섹션의 리포트 종이): 테두리 둘레로 파란빛이 옅게 번진다. */
+  --shadow-highlight:
+    0 2px 6px color-mix(in srgb, var(--brand-blue) 14%, transparent),
+    0 12px 32px -8px color-mix(in srgb, var(--brand-blue) 38%, transparent);
+  /* 작은 점이 점선을 그으며 해결 방법까지 가는 움직임. 선이 채워지는 것과 같은 시간, 같은 곡선으로 한 번 간다.
+     시간은 아래 "단계 불 켜기"에서 정한다. */
+  --animate-signal-draw-x: signal-draw-x var(--flow-line-move) var(--ease-move) both;
+  --animate-signal-draw-y: signal-draw-y var(--flow-line-move) var(--ease-move) both;
+  /* 선이 닿은 해결 방법 상자가 살짝 커졌다가 제 크기로 돌아오는 움직임. 선이 닿는 때(--flow-line-move)에 시작한다. */
+  --animate-flow-pulse: flow-pulse var(--flow-pulse) var(--ease-move) var(--flow-line-move);
 }
 
 html {
@@ -166,12 +189,22 @@ html {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+/* 휴대폰 메뉴(MobileMenu)가 열려 있는 동안에도 같다. 메뉴는 닫혀 있을 때 inert가 붙는다.
+   메뉴가 없는 넓은 화면으로 창을 키우면 열린 채 숨으므로, 좁은 화면에서만 막는다. */
+@media (width < 48rem) {
+  html:has(#mobile-menu:not([inert])) {
+    overflow: hidden;
+  }
+}
 
 /* ===== 움직임 공통 값 =====
-   나타날 때는 빠르게 시작해 천천히 멈추고(enter), 사라질 때는 천천히 시작해 빠르게 끝난다(exit). */
+   나타날 때는 빠르게 시작해 천천히 멈추고(enter), 사라질 때는 천천히 시작해 빠르게 끝난다(exit).
+   곡선 값은 여기에만 적고, 스크립트 움직임(heroIntroMotion.ts)도 이 값을 읽어 쓴다. */
 :root {
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  /* 화면 안에서 옮기거나 선을 그을 때: 천천히 출발해 천천히 멈춘다. */
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
   /* 아래에서 조금 떠오르며 나타나는 거리 */
   --rise-distance: 10px;
 }
@@ -184,7 +217,7 @@ html:has(dialog[open]) {
 
 /* ===== 글자 나타나기 =====
    data-reveal을 붙인 글자는 화면에 들어올 때 위에서부터 차례로 떠오르며 나타난다(RevealText.tsx).
-   페이지에 들어온 직후에는 맨 위 제목이 나온 다음에 시작한다. 이미지와 배경에는 붙이지 않는다.
+   페이지에 들어온 직후에는 맨 위 제목이 나온 다음에 시작한다. 글자에만 붙이고, 이미지, 배경, 테두리가 있는 상자, 버튼에는 붙이지 않는다.
    글자에는 처음부터 멈춰 둔 애니메이션만 걸어 두고, 스크립트는 태그를 바꾸지 않고 재생만 한다.
    움직임 줄이기를 켰거나 스크립트가 꺼진 브라우저에서는 처음부터 다 보인다. */
 /* 스크립트가 계산된 시간을 읽을 수 있도록 시간 값으로 등록한다. */
@@ -221,30 +254,227 @@ html:has(dialog[open]) {
   }
 }
 
-/* ===== 진료 흐름 (CareFlow.tsx) =====
-   화면에 들어오면 1번 단계에서 잠시 머문 뒤, 선이 다음 원까지 채워진다.
-   선이 원에 닿는 순간 원에 색이 들어오고 그 단계 글이 조금 커진다. 마지막 단계에서 멈춘다.
-   시간은 여기에서만 정하고, 스크립트는 이 값을 읽어 다음 단계로 넘어가는 때만 정한다. */
-@property --flow-line-move {
-  syntax: "<time>";
-  inherits: true;
-  initial-value: 0s;
-}
-@property --flow-hold {
+/* ===== 단계 불 켜기 (홈 세 가지 문제, OriginSteps.tsx) =====
+   줄마다 그 줄이 화면에 다 들어오고 글자가 다 떠오르면 바로 불이 들어온다. 다만 바로 앞 줄이 켜지고
+   --flow-gap만큼은 지난 뒤에 켠다. 그래서 한 화면에 여러 줄이 함께 보여도 위에서부터 하나씩 이어진다.
+   불이 들어오면 점에 색이 들고, 작은 점이 해결 방법 쪽으로 가며 뒤로 파란 점선을 긋는다.
+   해결 방법 상자는 처음부터 다 보인다. 선이 닿는 순간 테두리에 파란 그라데이션이 생기고, 상자가 살짝 커졌다가 제 크기로 돌아온다.
+   세 줄 모두 켜지면 그대로 멈춘다. 페이지에 들어올 때마다 한 번만 돈다.
+   켜질 때는 천천히 닿고(--ease-enter, --ease-move), 다른 페이지로 갈 때는 늦춤 없이 빠르게 꺼진다(--ease-exit).
+   시간은 여기에서만 정하고, 스크립트는 --flow-gap만 읽어 다음 줄을 켜는 때를 정한다. */
+@property --flow-gap {
   syntax: "<time>";
   inherits: true;
   initial-value: 0s;
 }
 :root {
-  /* 선이 한 칸을 채우는 시간. 천천히 출발해 천천히 닿는다. */
-  --flow-line-move: 550ms;
-  --ease-flow-line: cubic-bezier(0.65, 0, 0.35, 1);
-  /* 한 단계에 머무는 시간 */
-  --flow-hold: 500ms;
-  /* 원에 색이 들고 글이 커지는 시간 */
+  /* 작은 점이 선을 그으며 해결 방법까지 가는 시간. 천천히 출발해 천천히 닿는다(--ease-move). */
+  --flow-line-move: 800ms;
+  /* 앞 줄 불이 들어오고 나서 다음 줄 불이 들어오기까지 최소한 기다리는 시간 */
+  --flow-gap: 350ms;
+  /* 점에 색이 들고, 해결 방법 테두리에 그라데이션이 생기는 시간 */
   --flow-focus: 350ms;
-  /* 지금 단계 글이 커지는 정도 */
+  /* 해결 방법 상자가 커졌다가 돌아오는 시간과, 가장 클 때의 크기 */
+  --flow-pulse: 700ms;
   --flow-focus-scale: 1.04;
+  /* 모두 함께 꺼지는 시간. 켜질 때보다 짧다. */
+  --flow-reset: 300ms;
+}
+@keyframes flow-pulse {
+  40% {
+    scale: var(--flow-focus-scale);
+  }
+}
+
+/* 점선. 글자색(currentColor)으로 6px 긋고 4px 비운다. 두께는 요소의 높이(가로선)나 너비(세로선)로 정한다. */
+@utility dash-x {
+  background-image: repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 10px);
+}
+@utility dash-y {
+  background-image: repeating-linear-gradient(to bottom, currentColor 0 6px, transparent 6px 10px);
+}
+/* 작은 점이 점선의 시작에서 끝까지 간다. 점을 감싼 틀(선과 같은 길이)을 자기 길이만큼 옮겨,
+   점이 늘 파란 선의 맨 앞에 있게 한다. 끝에 닿으면서 사라진다. 가로선은 오른쪽으로, 세로선은 아래로. */
+@keyframes signal-draw-x {
+  from {
+    translate: -100% 0;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+@keyframes signal-draw-y {
+  from {
+    translate: 0 -100%;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
+/* 그라디언트 테두리. 상자 위에 겹쳐 두면 테두리 자리에만 파랑에서 옅은 파랑으로 흐르는 색이 보인다.
+   상자의 테두리 두께(2px)와 둥글기를 맞춰 -inset-0.5와 함께 쓴다. */
+@utility border-gradient {
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    var(--color-figure-accent),
+    color-mix(in srgb, var(--color-figure-accent) 30%, white) 50%,
+    var(--color-figure-accent)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* ===== 리포트 채우기 (홈 의료영상 섹션, ImagingReadout.tsx, ReportSketch.tsx) =====
+   영상과 리포트가 화면에 들어오면 PlayOnView.tsx가 한 번만 재생한다.
+   먼저 파란 띠가 리포트 뒤 영상들을 차례로 위에서 아래로 훑고 지나가며 AI가 영상을 읽는 모습을 보여 준다.
+   그동안 가운데 리포트 자리는 비어 있다. 훑기가 다 끝나면 빈 종이가 가운데에서 작게 나타나 살짝 넘치게 커졌다가 제 크기로 멈춘다.
+   이어서 종이가 위에서부터 채워진다. 위 띠가 왼쪽부터 펼쳐지고, 칸들이 차례로 떠오르고,
+   게이지는 선이 그어진 뒤 바늘이 왼쪽 끝에서 돌아와 제자리에서 살짝 넘쳤다 멈춘다. 상태 색(정상, 관심, 주의)은 바늘이 멈춘 뒤 들어온다.
+   그림 안 요소에 data-build(움직임 종류)와 --build-order(몇 번째인지)를 붙인다.
+   처음 장면에 멈춰 두고 스크립트는 재생만 한다. 움직임 줄이기를 켰거나 스크립트가 꺼진 브라우저에서는 처음부터 다 보인다. */
+:root {
+  /* 화면에 들어온 뒤 첫 움직임(첫 영상 훑기)이 시작하기 전까지 */
+  --build-start: 200ms;
+  /* 다음 칸이 시작하기까지의 간격 */
+  --build-step: 100ms;
+  /* 파란 띠가 영상 한 장을 훑는 시간 */
+  --build-scan: 900ms;
+  /* 종이가 작게 나타나 살짝 넘쳤다가 제 크기로 멈추는 시간 */
+  --build-pop: 500ms;
+  /* 칸 하나가 떠오르는 시간과, 떠오르기 전에 아래로 내려가 있는 거리(글자보다 작은 그림 칸이라 짧게 둔다) */
+  --build-part: 420ms;
+  --build-rise-distance: 6px;
+  /* 게이지 선이 그어지는 시간 */
+  --build-draw: 600ms;
+  /* 바늘이 돌아와 멈추는 시간. 끝에서 살짝 넘쳤다 돌아온다. */
+  --build-needle: 800ms;
+  --ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* 리포트 종이가 나타나는 때는 마지막 영상 훑기가 끝나는 때이고, 종이 안은 종이가 거의 제 크기가 된 뒤 채워진다.
+   영상 수(--build-scans)는 그림 판(ImagingReadout)이 정하므로, 이 두 시간도 그림 판에서 계산해 안쪽에 물려준다. */
+@utility build-board {
+  --build-pop-start: calc(
+    var(--build-start) + (var(--build-scans) - 1) * var(--build-step) + var(--build-scan)
+  );
+  --build-report-start: calc(var(--build-pop-start) + var(--build-pop) * 0.7);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-build] {
+    --build-delay: calc(var(--build-start) + var(--build-order, 0) * var(--build-step));
+    /* 스크립트가 불러와지지 않아도 3초 뒤에는 다 채운 모습을 보이게 한다.
+       이름이 failsafe로 끝나는 이 안전장치는 PlayOnView가 시작하면 끈다. */
+    animation:
+      build-rise var(--build-part) var(--ease-enter) var(--build-delay) both paused,
+      build-failsafe 0s linear 3s forwards;
+  }
+  [data-build="wipe"] {
+    animation-name: build-wipe, build-failsafe;
+  }
+  [data-build="fade"] {
+    animation-name: build-fade, build-failsafe;
+  }
+  [data-build="draw"] {
+    stroke-dasharray: 1 2;
+    animation-name: build-draw, build-failsafe;
+    animation-duration: var(--build-draw), 0s;
+    animation-timing-function: var(--ease-move), linear;
+  }
+  [data-build="scan"] {
+    animation-name: build-scan, build-scan-failsafe;
+    animation-duration: var(--build-scan), 0s;
+    animation-timing-function: var(--ease-move), linear;
+  }
+  [data-build="pop"] {
+    animation-name: build-pop, build-failsafe;
+    animation-duration: var(--build-pop), 0s;
+    animation-delay: var(--build-pop-start), 3s;
+    animation-timing-function: var(--ease-settle), linear;
+  }
+  [data-build="needle"] {
+    transform-box: view-box;
+    animation-name: build-needle, build-failsafe;
+    animation-duration: var(--build-needle), 0s;
+    animation-timing-function: var(--ease-settle), linear;
+  }
+}
+@keyframes build-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--build-rise-distance));
+  }
+}
+@keyframes build-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes build-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+/* 게이지 선(pathLength=1)을 시작점에서 끝까지 긋는다. 처음에는 둥근 끝도 보이지 않게 선 앞으로 조금 더 밀어 둔다. */
+@keyframes build-draw {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* 리포트 종이. 가운데에서 작게 나타나 커진다(넘쳤다 멈추는 것은 --ease-settle이 맡는다). */
+@keyframes build-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+/* 바늘을 왼쪽 끝(--needle-from만큼 거꾸로 돌린 자리)에서 제자리로 돌린다. */
+@keyframes build-needle {
+  from {
+    transform: rotate(var(--needle-from));
+  }
+}
+/* 영상을 훑는 띠. 영상 위쪽 밖에서 출발해 아래쪽 밖으로 빠져나가며 끝에서 사라진다. 평소에는 보이지 않는다(opacity-0). */
+@keyframes build-scan {
+  from {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(300%);
+  }
+}
+@keyframes build-scan-failsafe {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes build-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    stroke-dashoffset: 0;
+  }
 }
 
 /* ===== 페이지 전환 =====
@@ -287,7 +517,7 @@ html:has(dialog[open]) {
 ::view-transition-group(nav-marker) {
   z-index: 101;
   animation-duration: var(--marker-move);
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-timing-function: var(--ease-move);
 }
 
 /* 움직임 줄이기를 켠 사람에게는 효과 없이 바로 바뀐다. */
@@ -301,7 +531,7 @@ html:has(dialog[open]) {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-white);
   color: var(--color-body);
   font-family: var(--font-sans);
   /* 크기를 따로 정하지 않은 글자는 본문(base) 크기와 줄 간격을 따른다. */
@@ -323,6 +553,11 @@ body {
   --intro-ring-light: #eaf4ff;
   --intro-ring-mid: #8fc6ff;
   --intro-ring-soft: #6fb0f0;
+  /* 고리와 빛에 쓰는 브랜드 색 */
+  --intro-blue: var(--brand-blue);
+  --intro-navy: var(--brand-navy);
+  /* 로고와 고리가 나타날 때: 빠르게 시작해 아주 천천히 자리 잡는다(공통 --ease-enter보다 끝이 더 길다). */
+  --ease-intro: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* 인트로가 떠 있는 동안에는 처음 그려질 때부터 스크롤을 막는다. 스크롤바 자리는 비워 두므로(scrollbar-gutter)
@@ -400,9 +635,9 @@ body {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--brand-navy) 55%, transparent),
-    color-mix(in srgb, var(--brand-navy) 22%, transparent) 62%,
-    color-mix(in srgb, var(--brand-navy) 6%, transparent) 92%,
+    color-mix(in srgb, var(--intro-navy) 55%, transparent),
+    color-mix(in srgb, var(--intro-navy) 22%, transparent) 62%,
+    color-mix(in srgb, var(--intro-navy) 6%, transparent) 92%,
     transparent 100%
   );
   box-shadow: inset 0 0 0 1px rgb(160 205 245 / 0.07);
@@ -415,7 +650,7 @@ body {
   z-index: -1;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--brand-blue) 6%, transparent),
+    color-mix(in srgb, var(--intro-blue) 6%, transparent),
     transparent 35%
   );
 }

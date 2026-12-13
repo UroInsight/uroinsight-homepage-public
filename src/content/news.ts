@@ -1,17 +1,9 @@
 import { routes } from "./routes";
-import type { NewsItem, NewsSort, NewsTab, PageHeaderContent } from "./types";
+import type { NewsItem, NewsPageContent } from "./types";
 
-export const newsPage: {
-  header: PageHeaderContent;
-  tabs: { value: NewsTab; label: string }[];
-  sortLabel: string;
-  sortOptions: { value: NewsSort; label: string }[];
-  emptyMessage: string;
-  newTabLabel: string;
-  /** 한 페이지에 보여 줄 소식 수. 이보다 많아지면 페이지 번호를 붙인다. */
-  pageSize: number;
-} = {
-  header: { title: routes.news.label, description: "유로인사이트의 최신 소식을 만나보세요" },
+// 소식 페이지: 맨 위 제목 영역, 탭과 정렬, 빈 목록 안내
+export const newsPage: NewsPageContent = {
+  header: { title: routes.news.label, description: "유로인사이트의 최신 소식을 만나보세요." },
   tabs: [
     { value: "all", label: "전체" },
     { value: "paper", label: "논문" },

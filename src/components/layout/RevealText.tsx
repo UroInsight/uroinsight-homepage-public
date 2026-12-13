@@ -2,18 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { afterIntro } from "@/lib/afterIntro";
 import { readTime } from "@/lib/readTime";
-
-/** globals.css의 "글자 나타나기"에 정한 애니메이션 이름 */
-const RISE = "rise-in";
-const FAILSAFE = "reveal-failsafe";
-
-// 글자에 걸린 CSS 애니메이션 중 이름이 같은 것을 찾는다.
-function findAnimation(el: Element, name: string) {
-  return el
-    .getAnimations()
-    .find((a): a is CSSAnimation => a instanceof CSSAnimation && a.animationName === name);
-}
+import { findAnimation, REVEAL_FAILSAFE, RISE } from "@/lib/reveal";
 
 /**
  * data-reveal을 붙인 글자가 화면에 들어오면 나타나게 한다. 사이트 전체에 하나만 둔다.
@@ -35,10 +26,12 @@ export default function RevealText() {
       (entries) => {
         const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target);
         entering.forEach((el, index) => {
-          const rise = findAnimation(el, RISE);
-          rise?.effect?.updateTiming({ delay: wait + index * step });
-          rise?.play();
           viewObserver.unobserve(el);
+          // 다른 움직임이 먼저 나타나게 한 글자(revealNow)는 다시 재생하지 않는다.
+          const rise = findAnimation(el, RISE);
+          if (rise?.playState !== "paused") return;
+          rise.effect?.updateTiming({ delay: wait + index * step });
+          rise.play();
         });
         if (entering.length > 0) wait = 0;
       },
@@ -46,13 +39,25 @@ export default function RevealText() {
       { rootMargin: "0px 0px -8% 0px" },
     );
 
+    // 새로 고침 직후 홈 인트로가 화면을 덮고 있으면, 걷힐 때까지 글자를 모아만 두고 지켜보지 않는다.
+    // 인트로 뒤에서 글자가 먼저 나타나 버리지 않게 하기 위해서다. 안전장치는 바로 꺼서 글자가 멈춘 채 기다리게 한다.
+    let introDone = false;
+    const waiting = new Set<Element>();
+
     // 아직 멈춰 있는 글자만 지켜본다. 움직임 줄이기를 켠 브라우저에는 애니메이션이 없어 건너뛴다.
     const watch = (el: Element) => {
       if (findAnimation(el, RISE)?.playState !== "paused") return;
-      findAnimation(el, FAILSAFE)?.cancel();
-      viewObserver.observe(el);
+      findAnimation(el, REVEAL_FAILSAFE)?.cancel();
+      if (introDone) viewObserver.observe(el);
+      else waiting.add(el);
     };
     const watchAll = (root: ParentNode) => root.querySelectorAll("[data-reveal]").forEach(watch);
+
+    const stopWaiting = afterIntro(() => {
+      introDone = true;
+      waiting.forEach((el) => viewObserver.observe(el));
+      waiting.clear();
+    });
     watchAll(document);
 
     // 탭 전환이나 슬라이드처럼 나중에 새로 그려지는 글자도 지켜본다.
@@ -68,6 +73,7 @@ export default function RevealText() {
     domObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      stopWaiting();
       viewObserver.disconnect();
       domObserver.disconnect();
     };

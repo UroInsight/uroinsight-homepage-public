@@ -1,9 +1,9 @@
 import Section from "@/components/ui/Section";
 import { company } from "@/content/company";
-import { contact } from "@/content/contact";
+import { contactPage } from "@/content/contact";
 import { sectionIds } from "@/content/routes";
 
-const { labels } = contact;
+const { labels } = contactPage;
 
 /**
  * 문의하기 본문. 메일 주소와 회사 주소만 보여 준다.
@@ -14,7 +14,7 @@ export default function Contact() {
     <Section id={sectionIds.contact}>
       <dl className="grid border-t border-line-strong md:grid-cols-2">
         <div className="py-8 md:pr-12">
-          <dt data-reveal className="text-base font-semibold text-caption">
+          <dt data-reveal className="text-small font-semibold text-caption">
             {labels.email}
           </dt>
           <dd data-reveal className="mt-3 text-title-2 [overflow-wrap:anywhere] text-accent">
@@ -23,7 +23,7 @@ export default function Contact() {
         </div>
 
         <div className="border-t border-line py-8 md:border-t-0 md:border-l md:pl-12">
-          <dt data-reveal className="text-base font-semibold text-caption">
+          <dt data-reveal className="text-small font-semibold text-caption">
             {labels.address}
           </dt>
           <dd data-reveal className="mt-3">

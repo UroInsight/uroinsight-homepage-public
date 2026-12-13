@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
-import { cn } from "@/lib/cn";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
 
 type Props = {
   open: boolean;
@@ -10,8 +9,6 @@ type Props = {
   title: React.ReactNode;
   /** 닫기 버튼의 스크린리더용 이름 */
   closeLabel: string;
-  /** 안쪽 패널 너비 등을 바꿀 때 사용 (기본 max-w-2xl) */
-  className?: string;
   children: React.ReactNode;
 };
 
@@ -20,7 +17,7 @@ type Props = {
  * 포커스 가두기, ESC 닫기, 배경 비활성화는 브라우저가 처리한다.
  * 열림 상태는 부모가 open/onClose로 관리한다.
  */
-export default function Modal({ open, onClose, title, closeLabel, className, children }: Props) {
+export default function Modal({ open, onClose, title, closeLabel, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -30,6 +27,13 @@ export default function Modal({ open, onClose, title, closeLabel, className, chi
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  // 모달을 연 채로 뒤로 가기 등으로 페이지를 떠나면, 페이지는 지워지지 않고 숨겨진다(Next.js cacheComponents).
+  // 열린 모달은 뒤 화면 전체를 누를 수 없게 하므로, 숨겨지기 전에 닫는다. 닫히면 close 이벤트로 부모 상태도 닫힘이 된다.
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    return () => dialog?.close();
+  }, []);
 
   // 모든 닫기 경로를 dialog.close()로 모아, onClose는 dialog의 close 이벤트에서만 부른다.
   const close = () => ref.current?.close();
@@ -41,12 +45,9 @@ export default function Modal({ open, onClose, title, closeLabel, className, chi
       onClose={onClose}
       // 패널 바깥(::backdrop 영역)을 클릭하면 이벤트 대상이 dialog 자신이 된다.
       onClick={(e) => e.target === e.currentTarget && close()}
-      className={cn(
-        "m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-card bg-white text-body shadow-modal backdrop:bg-overlay/60 open:flex",
-        className,
-      )}
+      className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-card bg-white text-body shadow-modal backdrop:bg-overlay/60 open:flex"
     >
-      <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
+      <div className="flex items-start justify-between gap-4 border-b border-line px-card py-5">
         <h2 id={titleId} className="text-title-3">
           {title}
         </h2>
@@ -69,7 +70,7 @@ export default function Modal({ open, onClose, title, closeLabel, className, chi
         </button>
       </div>
       {/* 안을 끝까지 스크롤해도 뒤 페이지로 스크롤이 넘어가지 않게 한다. */}
-      <div className="overflow-y-auto overscroll-contain px-6 py-6">{children}</div>
+      <div className="overflow-y-auto overscroll-contain px-card py-6">{children}</div>
     </dialog>
   );
 }

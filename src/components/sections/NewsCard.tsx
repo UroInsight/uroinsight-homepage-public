@@ -17,6 +17,7 @@ export default function NewsCard({ item }: { item: NewsItem }) {
     >
       <div className="relative aspect-16/10 w-full shrink-0 overflow-hidden rounded-card bg-surface md:w-72">
         {item.thumbnail ? (
+          // 사진은 글자색보다 크게 움직이므로 기본 전환 시간보다 조금 더 천천히 커진다.
           <Image
             src={item.thumbnail}
             alt=""
@@ -40,7 +41,7 @@ export default function NewsCard({ item }: { item: NewsItem }) {
           {item.title}
           <span className="sr-only"> {newsPage.newTabLabel}</span>
         </h2>
-        <p className="mt-3 line-clamp-3 text-caption">{item.summary}</p>
+        <p className="mt-2 line-clamp-3 text-caption">{item.summary}</p>
         <time dateTime={item.date} className="mt-4 block text-small text-caption">
           {formatDate(item.date)}
         </time>

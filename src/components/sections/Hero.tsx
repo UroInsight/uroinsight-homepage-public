@@ -9,7 +9,6 @@ export default function Hero() {
     <PageHeader
       id={sectionIds.hero}
       size="full"
-      eyebrow={hero.eyebrow}
       title={hero.title}
       description={hero.description}
       backgroundImage={hero.backgroundImage}

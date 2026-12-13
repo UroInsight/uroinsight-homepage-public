@@ -1,5 +1,5 @@
 import { leaders } from "./leaders";
-import type { Company } from "./types";
+import type { Company, FooterContent } from "./types";
 
 export const company: Company = {
   name: "(주)유로인사이트",
@@ -17,8 +17,7 @@ export const company: Company = {
 // 검색엔진이 대표 주소로 선택한 www 주소를 기준으로 사용
 export const siteUrl = "https://www.uroinsight.ai";
 
-export const footer = {
-  // 컴퓨터 화면에서는 한 줄로 이어지고, 휴대폰에서는 한 항목씩 줄을 바꾼다.
+export const footer: FooterContent = {
   companyInfo: [
     { label: "대표", value: company.ceo },
     { label: "사업자등록번호", value: company.businessNumber },
