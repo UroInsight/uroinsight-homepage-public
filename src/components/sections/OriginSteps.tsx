@@ -186,7 +186,7 @@ function Signal() {
         />
         <span
           className={cn(
-            "relative size-3 rounded-full bg-figure-accent transition-colors duration-(--flow-focus) ease-(--ease-enter) group-data-[state=off]:bg-caption",
+            "relative size-3 rounded-full bg-figure-accent transition-colors duration-(--flow-focus) ease-(--ease-enter) group-data-[state=off]:bg-muted",
             TURN_OFF,
           )}
         />

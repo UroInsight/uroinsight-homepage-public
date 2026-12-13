@@ -28,7 +28,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
               type="button"
               aria-pressed={tab === t.value}
               onClick={() => setTab(t.value)}
-              className="relative py-3 font-medium text-caption transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-current after:transition-transform hover:text-body aria-pressed:text-body aria-pressed:after:scale-x-100 motion-reduce:after:transition-none"
+              className="relative py-3 font-medium text-muted transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-current after:transition-transform hover:text-body aria-pressed:text-body aria-pressed:after:scale-x-100 motion-reduce:after:transition-none"
             >
               {t.label}
             </button>

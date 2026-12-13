@@ -83,7 +83,7 @@ export default function MobileMenu({ items, action, openLabel, closeLabel }: Pro
             <li key={item.href}>
               <NavLink
                 href={item.href}
-                className="group flex min-h-13 items-center font-medium text-caption aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+                className="group flex min-h-13 items-center font-medium text-muted aria-[current=page]:font-semibold aria-[current=page]:text-accent"
                 onClick={close}
               >
                 {/* 현재 페이지 표시: 컴퓨터 화면과 같은 파란 사각형. 컴퓨터 메뉴(NavLink)보다 글자가 커서(16px, 14px) 위치 값이 조금 다르다.
