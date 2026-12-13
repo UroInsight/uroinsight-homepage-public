@@ -126,6 +126,16 @@ export type PageHeaderContent = {
   description?: string;
 };
 
+/** 페이지 하나의 글. 모든 페이지는 맨 위 제목 영역(header)을 가진다. */
+export type PageContent = {
+  header: PageHeaderContent;
+};
+
+/** 임원진 페이지의 임원 소개 카드 */
+export type LeadershipContent = {
+  items: LeaderItem[];
+};
+
 export type NewsCategory = "paper" | "article";
 
 export type NewsItem = {
@@ -144,11 +154,35 @@ export type NewsTab = "all" | NewsCategory;
 
 export type NewsSort = "latest" | "oldest";
 
-export type ContactContent = {
-  header: PageHeaderContent;
+export type NewsPageContent = PageContent & {
+  tabs: { value: NewsTab; label: string }[];
+  /** 정렬 선택 칸의 이름. 화면 읽기 프로그램만 읽는다. */
+  sortLabel: string;
+  sortOptions: { value: NewsSort; label: string }[];
+  emptyMessage: string;
+  /** 소식 제목 뒤에 붙여 화면 읽기 프로그램만 읽는 안내 */
+  newTabLabel: string;
+  /** 한 페이지에 보여 줄 소식 수. 이보다 많아지면 페이지 번호를 붙인다. */
+  pageSize: number;
+};
+
+export type ContactPageContent = PageContent & {
   /** 메일과 주소 앞에 붙는 이름 */
   labels: {
     email: string;
     address: string;
   };
+};
+
+/** 없는 주소로 들어왔을 때 보여 주는 화면 */
+export type NotFoundPageContent = {
+  title: string;
+  description: string;
+  homeLink: LinkItem;
+};
+
+export type FooterContent = {
+  /** 회사 정보 줄. 컴퓨터 화면에서는 한 줄로 이어지고, 휴대폰에서는 한 항목씩 줄을 바꾼다. */
+  companyInfo: { label: string; value: string }[];
+  copyright: string;
 };

@@ -1,8 +1,8 @@
 import { routes } from "./routes";
-import type { PageHeaderContent, SectionContent, SolutionItem, TechnologyContent } from "./types";
+import type { PageContent, SectionContent, SolutionItem, TechnologyContent } from "./types";
 
 // 솔루션: 맨 위 제목 영역
-export const solutionsPage: { header: PageHeaderContent } = {
+export const solutionsPage: PageContent = {
   header: {
     title: routes.solutions.label,
     description: "진단을 더 빠르고 정확하게 돕는 의료영상 AI 모듈을 개발합니다.",

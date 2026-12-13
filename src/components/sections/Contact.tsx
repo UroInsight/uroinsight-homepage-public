@@ -1,9 +1,9 @@
 import Section from "@/components/ui/Section";
 import { company } from "@/content/company";
-import { contact } from "@/content/contact";
+import { contactPage } from "@/content/contact";
 import { sectionIds } from "@/content/routes";
 
-const { labels } = contact;
+const { labels } = contactPage;
 
 /**
  * 문의하기 본문. 메일 주소와 회사 주소만 보여 준다.
