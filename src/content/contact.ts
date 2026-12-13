@@ -1,19 +1,15 @@
-import { company } from "./company";
-import type { ContactContent } from "./types";
+import { routes } from "./routes";
+import type { ContactPageContent } from "./types";
 
-export const contact: ContactContent = {
-  heading: {
-    label: "Contact",
-    title: "문의하기",
+// 문의하기. 메일 주소와 회사 주소는 company.ts에서 가져온다.
+export const contactPage: ContactPageContent = {
+  // 맨 위 제목 영역
+  header: {
+    title: routes.contact.label,
+    description: "궁금하신 점은 메일을 통해 문의해주세요.",
   },
-  groups: [
-    {
-      title: "주소 / Address",
-      items: [{ value: company.address }, { value: company.addressEn }],
-    },
-    {
-      title: "연락처 / Contact",
-      items: [{ label: "E-mail", value: company.email }],
-    },
-  ],
+  labels: {
+    email: "메일",
+    address: "주소",
+  },
 };

@@ -1,12 +1,16 @@
 import Contact from "@/components/sections/Contact";
+import PageHeader from "@/components/ui/PageHeader";
+import { contactPage } from "@/content/contact";
 import { routes } from "@/content/routes";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(routes.contact);
 
 export default function ContactPage() {
   return (
-    <main className="flex-1">
-      {/* 보이는 페이지 제목은 디자인 개편 때 추가한다. 그 전까지 문서 구조용 h1만 둔다. */}
-      <h1 className="sr-only">{routes.contact.label}</h1>
+    <>
+      <PageHeader {...contactPage.header} />
       <Contact />
-    </main>
+    </>
   );
 }
