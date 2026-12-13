@@ -30,7 +30,7 @@ export const routes = {
   news: {
     path: "/news",
     label: "소식",
-    description: "유로인사이트의 최신 소식을 확인하세요.",
+    description: "유로인사이트의 최신 소식을 만나보세요.",
   },
   contact: {
     path: "/contact",
