@@ -3,7 +3,7 @@ import type { NewsItem, NewsPageContent } from "./types";
 
 // 소식 페이지: 맨 위 제목 영역, 탭과 정렬, 빈 목록 안내
 export const newsPage: NewsPageContent = {
-  header: { title: routes.news.label, description: "유로인사이트의 최신 소식을 만나보세요" },
+  header: { title: routes.news.label, description: "유로인사이트의 최신 소식을 만나보세요." },
   tabs: [
     { value: "all", label: "전체" },
     { value: "paper", label: "논문" },

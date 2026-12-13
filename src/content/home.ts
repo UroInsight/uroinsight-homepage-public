@@ -15,7 +15,7 @@ export const hero: HeroContent = {
 // 왼쪽에 문제, 오른쪽에 유로인사이트가 푸는 방법을 한 줄씩 나란히 둔다.
 export const origin: OriginContent = {
   heading: {
-    title: "유로인사이트는 진료 현장의 세 가지 문제에서 시작되었습니다",
+    title: "유로인사이트는 진료 현장의 문제에서 시작되었습니다.",
     description:
       "CT와 MRI를 AI로 분석해, 건강검진부터 유전자 검사 대상 선별까지의 전립선 질환 진단을 돕습니다.",
   },
