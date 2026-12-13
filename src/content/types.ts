@@ -24,11 +24,21 @@ export type Company = {
   copyrightYear: number;
 };
 
+/**
+ * 맨 위 제목 영역에 까는 이미지. 원본은 16:9이고, 세로로 긴 화면(휴대폰, 세워 든 태블릿)에는
+ * 원본에서 보이는 부분만 3:4로 잘라 둔 portrait를 보내 쓸데없이 큰 이미지를 받지 않게 한다.
+ * portrait는 원본 높이 그대로, 가로 70% 기준점(PageHeader의 object-position)이 같은 자리에 오도록 자른다.
+ */
+export type BackgroundImage = {
+  src: string;
+  portrait: string;
+};
+
 export type HeroContent = {
   title: string;
   description: string;
   cta: LinkItem;
-  backgroundImage: string;
+  backgroundImage: BackgroundImage;
   /** 홈 첫 화면 인트로에서 로고 아래에 나오는 슬로건 */
   introSlogan: string;
 };
