@@ -20,27 +20,27 @@ export const solutions: SectionContent<SolutionItem> = {
       code: "M1",
       name: "전립선 크기 측정",
       description:
-        "추가 촬영 없이 이미 찍은 복부 CT에서 전립선 부피를 재고 PSA 밀도를 계산합니다. 석회화와 전립선이 방광 쪽으로 튀어나온 정도도 함께 봅니다.",
+        "기존 복부 CT에서 전립선 부피를 측정하고 PSA 밀도를 계산합니다.\n석회화 및 IPP 수치도 제공합니다.",
     },
     {
       id: "m2",
       code: "M2",
       name: "전립선 MRI 판독 보조",
       description:
-        "전립선을 구역별로 나누고, 치료가 필요한 전립선암이 의심되는 부위를 표시합니다. 의심 부위의 부피를 재고 3차원으로 보여 줍니다.",
+        "전립선을 구역별로 나누고, 치료가 필요한 전립선암 의심 부위를 표시합니다.\n이 부피를 측정해 3차원으로 보여 줍니다.",
     },
     {
       id: "m3",
       code: "M3",
       name: "BRCA 유전자 변이 예측",
       description:
-        "전립선 MRI 영상만으로 BRCA 유전자 변이 가능성을 예측해, 유전자 검사를 먼저 받을 환자를 고르도록 돕습니다.",
+        "전립선 MRI 영상만으로 BRCA 유전자 변이 가능성을 예측하여, 유전자 검사를 받을 환자를 선별합니다.",
     },
     {
       id: "m4",
       code: "M4",
       name: "몸 상태 종합 측정",
-      description: "한 번의 CT에서 근육량, 골밀도, 대동맥 석회화, 내장지방을 함께 잽니다.",
+      description: "한 번의 CT로 근육량, 골밀도, 대동맥 석회화, 내장지방 등을 분석합니다.",
     },
   ],
 };
@@ -54,11 +54,11 @@ export const technology: TechnologyContent = {
   items: [
     {
       title: "자동 분할과 측정",
-      description: "CT와 MRI에서 전립선과 주변 구조를 자동으로 나누고 3D 부피를 잽니다.",
+      description: "CT와 MRI에서 전립선과 주변 구조를\n자동으로 나누고 3D 부피를 잽니다.",
     },
     {
       title: "라디오믹스 분석",
-      description: "영상에서 1,400여 개의 정량 특징을 뽑아 병변과 유전자 변이 예측에 씁니다.",
+      description: "영상에서 1,400여 개의 정량 특징을 뽑아\n병변과 유전자 변이 예측에 씁니다.",
     },
     {
       title: "근거를 보여 주는 AI",
