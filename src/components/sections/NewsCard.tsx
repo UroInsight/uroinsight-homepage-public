@@ -88,10 +88,12 @@ export default function NewsCard({ item }: { item: NewsItem }) {
 /** 소식 사진. 칸의 오른쪽에 두고, 펼쳐도 크기와 자리가 바뀌지 않는다. */
 function Photo({ src }: { src?: string }) {
   return (
-    <div className="pointer-events-none relative aspect-16/10 self-start overflow-hidden rounded-card bg-surface">
+    <div className="pointer-events-none relative aspect-16/10 self-start overflow-clip rounded-card bg-surface">
       {src ? (
+        // 스크롤에 맞춘 크기(data-photo)는 transform, 마우스를 올렸을 때 크기는 scale이라 서로 부딪히지 않는다.
         // 사진은 글자색보다 크게 움직이므로 기본 전환 시간보다 조금 더 천천히 커진다.
         <Image
+          data-photo
           src={src}
           alt=""
           fill

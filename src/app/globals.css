@@ -254,6 +254,28 @@ html:has(dialog[open]) {
   }
 }
 
+/* ===== 소식 사진 자리 잡기 =====
+   소식 사진(data-photo)은 조금 크게 있다가, 스크롤해 화면에 올라오는 만큼 제 크기로 돌아온다.
+   크기만 바꾸고 스크립트 없이 스크롤에 맞춰 움직여 가볍다. 지원하지 않는 브라우저에서는 처음부터 제 크기로 보인다.
+   스크롤 기준이 화면이 되도록, 사진을 감싼 틀에는 overflow-hidden 대신 overflow-clip을 쓴다. */
+:root {
+  --photo-start-scale: 1.14;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-photo] {
+      animation: photo-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(var(--photo-start-scale));
+  }
+}
+
 /* ===== 소식 펼치기 (NewsCard.tsx) =====
    소식을 누르면 본문이 날짜 아래로 펼쳐진다. 제목과 사진은 움직이지 않는다. 다시 누르면 접힌다. 접힐 때는 조금 더 빠르다. */
 :root {
