@@ -21,6 +21,7 @@ export const newsPage: NewsPageContent = {
     { value: "oldest", label: "오래된순" },
   ],
   emptyMessage: "소식을 준비하고 있습니다.",
+  linkLabel: "기사 원문",
   newTabLabel: "(새 탭에서 열림)",
   pageSize: 10,
 };

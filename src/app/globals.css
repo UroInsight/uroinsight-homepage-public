@@ -254,6 +254,31 @@ html:has(dialog[open]) {
   }
 }
 
+/* ===== 소식 펼치기 (NewsCard.tsx) =====
+   소식을 누르면 본문이 날짜 아래로 펼쳐진다. 제목과 사진은 움직이지 않는다. 다시 누르면 접힌다. 접힐 때는 조금 더 빠르다. */
+:root {
+  --unfold-open: 320ms;
+  --unfold-close: 220ms;
+}
+/* 본문 높이를 스크립트로 재지 않고, 격자 줄 높이를 0에서 내용 높이까지 늘려 펼친다. */
+@utility unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold-close) var(--ease-move),
+    opacity var(--unfold-close) var(--ease-move);
+  &:not([inert]) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-duration: var(--unfold-open);
+    transition-timing-function: var(--ease-enter);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 /* ===== 단계 불 켜기 (홈 세 가지 문제, OriginSteps.tsx) =====
    줄마다 그 줄이 화면에 다 들어오고 글자가 다 떠오르면 바로 불이 들어온다. 다만 바로 앞 줄이 켜지고
    --flow-gap만큼은 지난 뒤에 켠다. 그래서 한 화면에 여러 줄이 함께 보여도 위에서부터 하나씩 이어진다.

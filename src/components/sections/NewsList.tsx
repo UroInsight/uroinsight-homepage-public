@@ -56,7 +56,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
       {visibleItems.length > 0 ? (
         <ul className="divide-y divide-line">
           {visibleItems.map((item) => (
-            <li key={item.url}>
+            <li key={item.title}>
               <NewsCard item={item} />
             </li>
           ))}
