@@ -135,16 +135,18 @@ export type LeadershipContent = {
   items: LeaderItem[];
 };
 
-export type NewsCategory = "paper" | "article";
+/** research: 특허, 논문 / company: 사업 선정, 투자, 수상, 언론 보도, 인증 */
+export type NewsCategory = "research" | "company";
 
 export type NewsItem = {
   category: NewsCategory;
   title: string;
-  /** 목록에 보이는 요약. 원문을 길게 옮기지 말고 2~3문장으로 쓴다. */
-  summary: string;
-  /** YYYY-MM-DD. 정렬 기준이다. */
+  /** 제목을 누르면 아래로 펼쳐지는 본문. 한 칸이 한 문단이다. */
+  body: string[];
+  /** YYYY-MM-DD. 일자가 정해지지 않았으면 YYYY-MM까지만 적는다. 정렬 기준이다. */
   date: string;
-  url: string;
+  /** 원문 주소. 있으면 본문 끝에 원문 링크를 붙인다. */
+  url?: string;
   /** public 아래 이미지 경로. 없으면 기본 이미지를 보여 준다. */
   thumbnail?: string;
 };
@@ -154,15 +156,19 @@ export type NewsTab = "all" | NewsCategory;
 export type NewsSort = "latest" | "oldest";
 
 export type NewsPageContent = PageContent & {
+  /** 분류 이름. 탭과 소식에 같은 이름을 쓴다. */
+  categoryLabels: Record<NewsCategory, string>;
   tabs: { value: NewsTab; label: string }[];
   /** 정렬 선택 칸의 이름. 화면 읽기 프로그램만 읽는다. */
   sortLabel: string;
   sortOptions: { value: NewsSort; label: string }[];
+  /** 목록 아래 페이지 번호와 화살표의 이름. 화면 읽기 프로그램만 읽는다. */
+  paginationLabels: { nav: string; previous: string; next: string };
   emptyMessage: string;
-  /** 소식 제목 뒤에 붙여 화면 읽기 프로그램만 읽는 안내 */
+  /** 원문이 있는 소식에 붙는 링크 글자 */
+  linkLabel: string;
+  /** 링크 글자 뒤에 붙여 화면 읽기 프로그램만 읽는 안내 */
   newTabLabel: string;
-  /** 한 페이지에 보여 줄 소식 수. 이보다 많아지면 페이지 번호를 붙인다. */
-  pageSize: number;
 };
 
 export type ContactPageContent = PageContent & {
