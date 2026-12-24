@@ -80,6 +80,28 @@ export const newsItems: NewsItem[] = [
   },
   {
     category: "company",
+    title: "[머니투데이] 전립선 건강, 항문 기구 삽입 없이 AI가 조기 진단",
+    body: [
+      "머니투데이가 제15회 청년기업가대회 결선에서 발표한 유로인사이트의 전립선 영상 AI 기술을 소개했습니다.",
+      "기사는 복부 CT로 전립선의 부피와 구조적 이상, 암 위험도를 분석하는 기술과 함께, 현재 개발 중인 MRI 기반 진단보조 솔루션과 유전자 예측 기술을 다뤘습니다.",
+      "자세한 내용은 아래 링크를 통해 확인하실 수 있습니다.",
+    ],
+    date: "2026-06-25",
+    url: "https://www.mt.co.kr/future/2026/06/25/2026062510110344622",
+    thumbnail: "/images/news/press.webp",
+  },
+  {
+    category: "company",
+    title: "제15회 청년기업가대회 장려상 수상",
+    body: [
+      "유로인사이트가 제15회 청년기업가대회 결선에서 장려상을 받았습니다. 유망 초기 기업을 발굴해 투자로 연결하는 창업 경진대회로, 올해 결선에는 10개 팀이 올랐습니다.",
+      "이종수 대표는 이미 촬영한 복부 CT를 활용해 기구 삽입 없이 전립선을 분석하는 AI 솔루션을 발표했습니다.",
+    ],
+    date: "2026-06-25",
+    thumbnail: "/images/news/young-entrepreneur-contest.webp",
+  },
+  {
+    category: "company",
     title: "서울바이오허브 '바이오-AI-의료데이터 융복합 지원사업' 선정",
     body: [
       "유로인사이트가 서울바이오허브의 '2026년 서울 바이오-AI-의료데이터 융복합 지원사업'에 선정됐습니다. 바이오·의료 기업의 AI 기술 도입과 의료데이터 활용을 지원해 연구개발 성과의 사업화를 돕는 사업입니다.",
@@ -126,5 +148,15 @@ export const newsItems: NewsItem[] = [
     ],
     date: "2026-02-23",
     thumbnail: "/images/news/iso-13485-certificate.webp",
+  },
+  {
+    category: "company",
+    title: "제11회 실험실창업 페스티벌 우수상 수상",
+    body: [
+      "유로인사이트 임원진이 제11회 실험실창업 페스티벌 'LAB Start-up 2025' IR 부문에서 우수상(한국청년기업가정신재단 이사장상)을 받았습니다.",
+      "과학기술정보통신부가 주최하는 행사로, 전국 대학과 연구기관의 창업팀이 연구 성과를 바탕으로 한 사업 아이템을 겨룹니다.",
+    ],
+    date: "2025-12-10",
+    thumbnail: "/images/news/lab-startup-festival.webp",
   },
 ];
