@@ -45,7 +45,7 @@
   /* 목록 앞 작은 사각형. 로고의 파란 사각형과 같은 색이다. */
   --color-marker: var(--brand-blue);
   --color-focus: var(--brand-blue);
-  /* 입력 칸 테두리는 흰 배경과 3:1 이상으로 대비해야 칸이 보인다. 장식용 구분선(line)보다 진하다. */
+  /* 선택 상자에 마우스를 올리거나 펼쳤을 때의 테두리. 평소 테두리(line)보다 진하다. */
   --color-control-border: #878e9b;
 
   /* 선 */
@@ -54,6 +54,12 @@
 
   /* 배경 */
   --color-surface: #f8fafc;
+  /* 소식 분류 태그. 기업 소식은 로고의 파랑, 연구 성과는 파랑과 바로 구분되는 청록이다.
+     바탕은 옅게, 글자는 같은 계열의 진한 색으로 두어 작은 글자도 또렷하게 읽힌다. */
+  --color-tag-company: color-mix(in srgb, var(--brand-blue) 16%, white);
+  --color-tag-company-text: var(--brand-navy);
+  --color-tag-research: #d5f0e8;
+  --color-tag-research-text: #0b5d50;
   /* 첫 화면과 페이지 제목 영역의 이미지 아래와 위에 까는 남색 */
   --color-hero: var(--brand-night);
   --color-footer: var(--brand-night);
@@ -251,6 +257,53 @@ html:has(dialog[open]) {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ===== 소식 사진 자리 잡기 =====
+   소식 사진(data-photo)은 조금 크게 있다가, 스크롤해 화면에 올라오는 만큼 제 크기로 돌아온다.
+   크기만 바꾸고 스크립트 없이 스크롤에 맞춰 움직여 가볍다. 지원하지 않는 브라우저에서는 처음부터 제 크기로 보인다.
+   스크롤 기준이 화면이 되도록, 사진을 감싼 틀에는 overflow-hidden 대신 overflow-clip을 쓴다. */
+:root {
+  --photo-start-scale: 1.14;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-photo] {
+      animation: photo-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(var(--photo-start-scale));
+  }
+}
+
+/* ===== 소식 펼치기 (NewsCard.tsx) =====
+   소식을 누르면 본문이 날짜 아래로 펼쳐진다. 제목과 사진은 움직이지 않는다. 다시 누르면 접힌다. 접힐 때는 조금 더 빠르다. */
+:root {
+  --unfold-open: 320ms;
+  --unfold-close: 220ms;
+}
+/* 본문 높이를 스크립트로 재지 않고, 격자 줄 높이를 0에서 내용 높이까지 늘려 펼친다. */
+@utility unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--unfold-close) var(--ease-move),
+    opacity var(--unfold-close) var(--ease-move);
+  &:not([inert]) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-duration: var(--unfold-open);
+    transition-timing-function: var(--ease-enter);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
