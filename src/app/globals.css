@@ -54,6 +54,12 @@
 
   /* 배경 */
   --color-surface: #f8fafc;
+  /* 소식 분류 태그. 기업 소식은 로고의 파랑, 연구 성과는 파랑과 바로 구분되는 청록이다.
+     바탕은 옅게, 글자는 같은 계열의 진한 색으로 두어 작은 글자도 또렷하게 읽힌다. */
+  --color-tag-company: color-mix(in srgb, var(--brand-blue) 16%, white);
+  --color-tag-company-text: var(--brand-navy);
+  --color-tag-research: #d5f0e8;
+  --color-tag-research-text: #0b5d50;
   /* 첫 화면과 페이지 제목 영역의 이미지 아래와 위에 까는 남색 */
   --color-hero: var(--brand-night);
   --color-footer: var(--brand-night);

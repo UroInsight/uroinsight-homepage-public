@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useId, useState } from "react";
 import { linkStyles } from "@/components/ui/linkStyles";
+import Tag from "@/components/ui/Tag";
 import { company } from "@/content/company";
 import { newsPage } from "@/content/news";
 import type { NewsItem } from "@/content/types";
@@ -39,9 +40,10 @@ export default function NewsCard({ item }: { item: NewsItem }) {
       />
 
       <div data-reveal className="pointer-events-none self-center">
+        <Tag category={item.category}>{newsPage.categoryLabels[item.category]}</Tag>
         <h2
           id={titleId}
-          className="text-title-3 text-pretty transition-colors group-hover:text-link"
+          className="mt-3 text-title-3 text-pretty transition-colors group-hover:text-link"
         >
           {item.title}
         </h2>
