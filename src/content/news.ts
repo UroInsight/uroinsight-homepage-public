@@ -23,8 +23,7 @@ export const newsPage: NewsPageContent = {
   emptyMessage: "소식을 준비하고 있습니다.",
   linkLabel: "기사 원문",
   newTabLabel: "(새 탭에서 열림)",
-  pageSize: 10,
 };
 
-// 소식은 여기에 한 건씩 추가한다. 순서는 상관없고, 화면에서 날짜로 정렬한다.
+// 소식은 여기에 한 건씩 추가한다. 화면에서 날짜로 정렬하고, 날짜가 같으면 여기 적은 순서를 따른다.
 export const newsItems: NewsItem[] = [];

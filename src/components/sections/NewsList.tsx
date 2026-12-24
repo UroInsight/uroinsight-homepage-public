@@ -5,6 +5,9 @@ import { newsPage } from "@/content/news";
 import type { NewsItem, NewsSort, NewsTab } from "@/content/types";
 import NewsCard from "./NewsCard";
 
+/** 처음 화면에 보일 수 있어 바로 불러올 사진 수 */
+const EAGER_PHOTOS = 2;
+
 // 탭과 정렬은 페이지 이동 없이 브라우저에서 바로 바꾼다.
 export default function NewsList({ items }: { items: NewsItem[] }) {
   const [tab, setTab] = useState<NewsTab>("all");
@@ -12,11 +15,9 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
 
   const visibleItems = items
     .filter((item) => tab === "all" || item.category === tab)
-    .sort((a, b) =>
-      sort === "latest" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date),
-    )
-    // 페이지 번호를 붙이기 전까지는 첫 페이지만 보여 준다.
-    .slice(0, newsPage.pageSize);
+    .sort((a, b) => b.date.localeCompare(a.date));
+  // 날짜가 같은 소식끼리도 순서가 정확히 뒤집히도록, 최신순으로 세운 뒤 통째로 뒤집는다.
+  if (sort === "oldest") visibleItems.reverse();
 
   return (
     <div>
@@ -54,10 +55,11 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
       </div>
 
       {visibleItems.length > 0 ? (
-        <ul className="divide-y divide-line">
-          {visibleItems.map((item) => (
+        // 탭이나 정렬을 바꾸면 목록을 새로 그려, 글자가 위에서부터 다시 떠오르게 한다(RevealText). 펼친 소식도 모두 접힌다.
+        <ul key={`${tab}-${sort}`} className="divide-y divide-line">
+          {visibleItems.map((item, index) => (
             <li key={item.title}>
-              <NewsCard item={item} />
+              <NewsCard item={item} eagerPhoto={index < EAGER_PHOTOS} />
             </li>
           ))}
         </ul>

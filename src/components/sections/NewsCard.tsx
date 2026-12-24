@@ -12,11 +12,17 @@ import { cn } from "@/lib/cn";
 // 2026-08-03 → 2026.08.03, 2026-08 → 2026.08. 날짜 객체로 바꾸지 않아 시간대 때문에 하루가 밀리지 않는다.
 const formatDate = (date: string) => date.split("-").join(".");
 
+type Props = {
+  item: NewsItem;
+  /** 처음 화면에 보이는 사진은 기다리지 않고 바로 불러온다. */
+  eagerPhoto?: boolean;
+};
+
 /**
  * 소식 한 건. 누르면 본문이 날짜 바로 아래로 펼쳐지고, 다시 누르면 접힌다.
  * 제목 묶음은 사진 높이의 가운데에 두고, 펼쳐도 제목과 사진은 그 자리에 그대로 있다. 본문만 아래로 내려온다.
  */
-export default function NewsCard({ item }: { item: NewsItem }) {
+export default function NewsCard({ item, eagerPhoto = false }: Props) {
   const [open, setOpen] = useState(false);
   const titleId = useId();
   const bodyId = useId();
@@ -52,7 +58,7 @@ export default function NewsCard({ item }: { item: NewsItem }) {
         </time>
       </div>
 
-      <Photo src={item.thumbnail} />
+      <Photo src={item.thumbnail} eager={eagerPhoto} />
 
       {/* 접혀 있는 동안에는 inert로 막아, 보이지 않는 링크에 키보드가 닿거나 본문이 읽히지 않게 한다. */}
       <div id={bodyId} inert={!open} className="relative col-span-2 unfold md:col-span-1">
@@ -88,7 +94,7 @@ export default function NewsCard({ item }: { item: NewsItem }) {
 }
 
 /** 소식 사진. 칸의 오른쪽에 두고, 펼쳐도 크기와 자리가 바뀌지 않는다. */
-function Photo({ src }: { src?: string }) {
+function Photo({ src, eager }: { src?: string; eager: boolean }) {
   return (
     <div className="pointer-events-none relative aspect-16/10 self-start overflow-clip rounded-card bg-surface">
       {src ? (
@@ -96,6 +102,7 @@ function Photo({ src }: { src?: string }) {
         // 사진은 글자색보다 크게 움직이므로 기본 전환 시간보다 조금 더 천천히 커진다.
         <Image
           data-photo
+          loading={eager ? "eager" : "lazy"}
           src={src}
           alt=""
           fill

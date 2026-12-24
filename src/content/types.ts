@@ -167,8 +167,6 @@ export type NewsPageContent = PageContent & {
   linkLabel: string;
   /** 링크 글자 뒤에 붙여 화면 읽기 프로그램만 읽는 안내 */
   newTabLabel: string;
-  /** 한 페이지에 보여 줄 소식 수. 이보다 많아지면 페이지 번호를 붙인다. */
-  pageSize: number;
 };
 
 export type ContactPageContent = PageContent & {
