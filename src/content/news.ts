@@ -30,6 +30,16 @@ export const newsPage: NewsPageContent = {
 export const newsItems: NewsItem[] = [
   {
     category: "company",
+    title: "유로인사이트 기업부설연구소 인정",
+    body: [
+      "유로인사이트 기업부설연구소가 한국산업기술진흥협회의 공식 인정을 받았습니다. 연구 인력과 시설 등 법정 요건을 갖춘 기업 연구조직에 부여되는 인정입니다.",
+      "연구소는 CT·MRI 분석 알고리즘을 비롯한 의료기기 소프트웨어를 연구합니다. 전담 연구 조직을 갖추면서 기술 개발부터 제품 적용까지 이어지는 자체 연구 기반을 마련했습니다.",
+    ],
+    date: "2026-11-13",
+    thumbnail: "/images/news/lab-recognition.webp",
+  },
+  {
+    category: "company",
     title: "유로인사이트, 중소벤처기업부 TIPS 선정",
     body: [
       "유로인사이트가 '비침습·저비용 전립선 검사를 위한 CT·MRI 기반 AI 소프트웨어 의료기기(SaMD) 개발' 과제로 중소벤처기업부 TIPS(팁스)에 선정됐습니다.",
@@ -57,6 +67,16 @@ export const newsItems: NewsItem[] = [
     ],
     date: "2026-09-30",
     thumbnail: "/images/news/patent-certificates.webp",
+  },
+  {
+    category: "company",
+    title: "첫 제품 'UroInsight CheckUp', 식약처 1등급 제조신고 완료",
+    body: [
+      "유로인사이트의 첫 제품 'UroInsight CheckUp 1.0'이 식품의약품안전처 디지털의료기기 1등급 제조신고를 완료했습니다.",
+      "UroInsight CheckUp은 건강검진 수검자의 CT 영상에서 의료진이 지정한 영역의 부피, 밝기, 석회화 정도 등 정량 정보를 제공하는 소프트웨어입니다. 질환을 진단하거나 예측하는 제품은 아니며, 의료진이 수검자의 관리 방향을 검토할 때 참고 자료로 활용합니다.",
+    ],
+    date: "2026-09-22",
+    thumbnail: "/images/news/checkup-report.webp",
   },
   {
     category: "company",
@@ -96,5 +116,15 @@ export const newsItems: NewsItem[] = [
     ],
     date: "2026-03-25",
     thumbnail: "/images/news/us-application.webp",
+  },
+  {
+    category: "company",
+    title: "의료기기 품질경영시스템 ISO 13485 인증 획득",
+    body: [
+      "유로인사이트가 의료기기 품질경영시스템 국제표준 ISO 13485:2016 인증을 획득했습니다. 인증 범위는 인공지능 기반 의료 정보 분석 소프트웨어 의료기기의 설계, 개발, 제조 및 서비스 제공입니다.",
+      "이로써 제품 설계부터 위험 관리, 사후 조치까지 국제표준에 맞는 품질관리 체계를 갖췄습니다.",
+    ],
+    date: "2026-02-23",
+    thumbnail: "/images/news/iso-13485-certificate.webp",
   },
 ];
