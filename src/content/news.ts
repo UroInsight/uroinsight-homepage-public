@@ -2,8 +2,8 @@ import { routes } from "./routes";
 import type { NewsItem, NewsPageContent } from "./types";
 
 const categoryLabels: NewsPageContent["categoryLabels"] = {
-  research: "연구 성과",
   company: "기업 소식",
+  research: "연구 성과",
 };
 
 // 소식 페이지: 맨 위 제목 영역, 탭과 정렬, 빈 목록 안내
@@ -12,8 +12,8 @@ export const newsPage: NewsPageContent = {
   categoryLabels,
   tabs: [
     { value: "all", label: "전체" },
-    { value: "research", label: categoryLabels.research },
     { value: "company", label: categoryLabels.company },
+    { value: "research", label: categoryLabels.research },
   ],
   sortLabel: "정렬",
   sortOptions: [
