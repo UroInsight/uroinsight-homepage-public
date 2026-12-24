@@ -29,6 +29,16 @@ export const newsPage: NewsPageContent = {
 // 사진은 public/images/news에 가로 960, 세로 600 크기로 넣는다.
 export const newsItems: NewsItem[] = [
   {
+    category: "company",
+    title: "유로인사이트, 중소벤처기업부 TIPS 선정",
+    body: [
+      "유로인사이트가 '비침습·저비용 전립선 검사를 위한 CT·MRI 기반 AI 소프트웨어 의료기기(SaMD) 개발' 과제로 중소벤처기업부 TIPS(팁스)에 선정됐습니다.",
+      "TIPS는 민간 투자사가 먼저 투자한 기술 스타트업을 정부가 다시 평가해 연구개발을 지원하는 사업입니다. 민간 투자에 이어 정부 평가를 통과하며 기술력과 사업성, 성장 가능성을 인정받았습니다.",
+    ],
+    date: "2026-09-28",
+    thumbnail: "/images/news/tips.webp",
+  },
+  {
     category: "research",
     title: "MRI 기반 BRCA 변이 예측 기술 특허 출원",
     body: [
@@ -47,6 +57,35 @@ export const newsItems: NewsItem[] = [
     ],
     date: "2026-09-30",
     thumbnail: "/images/news/patent-certificates.webp",
+  },
+  {
+    category: "company",
+    title: "서울바이오허브 '바이오-AI-의료데이터 융복합 지원사업' 선정",
+    body: [
+      "유로인사이트가 서울바이오허브의 '2026년 서울 바이오-AI-의료데이터 융복합 지원사업'에 선정됐습니다. 바이오·의료 기업의 AI 기술 도입과 의료데이터 활용을 지원해 연구개발 성과의 사업화를 돕는 사업입니다.",
+      "유로인사이트는 이 사업으로 전립선 영상 분석 솔루션을 한층 더 고도화했습니다.",
+    ],
+    date: "2026-06-01",
+    thumbnail: "/images/news/seoul-biohub.webp",
+  },
+  {
+    category: "company",
+    title: "전립선 AI 플랫폼 연구, 보건의료 R&D 'Early Boost' 사업 선정",
+    body: [
+      "유로인사이트 임원진의 전립선 AI 연구가 한국보건산업진흥원 '보건의료 R&D 핵심기술 Early Boost 사업'에 선정됐습니다. 우수한 보건의료 연구 성과가 제품과 서비스로 이어지도록 초기 사업화를 지원하는 사업입니다.",
+      "CT 기반 전립선 크기 측정, MRI 기반 암 의심 부위 탐지, 유전자 특성 예측을 하나의 플랫폼으로 통합하는 기술로 사업화 가능성을 인정받았습니다.",
+    ],
+    date: "2026-04-01",
+    thumbnail: "/images/news/early-boost.webp",
+  },
+  {
+    category: "company",
+    title: "윤민창의투자재단 '굿스타터' 19기 선정, 투자 유치",
+    body: [
+      "유로인사이트가 윤민창의투자재단의 초기 스타트업 투자 프로그램 '굿스타터' 19기에 선정돼 투자를 유치했습니다. 이번 투자는 연구 단계의 기술을 사업으로 키우는 발판이 됐습니다.",
+    ],
+    date: "2026-04-30",
+    thumbnail: "/images/news/good-starter.webp",
   },
   {
     category: "research",
