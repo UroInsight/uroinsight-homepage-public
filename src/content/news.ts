@@ -20,6 +20,7 @@ export const newsPage: NewsPageContent = {
     { value: "latest", label: "최신순" },
     { value: "oldest", label: "오래된순" },
   ],
+  paginationLabels: { nav: "소식 페이지", previous: "이전 페이지", next: "다음 페이지" },
   emptyMessage: "소식을 준비하고 있습니다.",
   linkLabel: "기사 원문",
   newTabLabel: "(새 탭에서 열림)",

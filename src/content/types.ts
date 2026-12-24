@@ -162,6 +162,8 @@ export type NewsPageContent = PageContent & {
   /** 정렬 선택 칸의 이름. 화면 읽기 프로그램만 읽는다. */
   sortLabel: string;
   sortOptions: { value: NewsSort; label: string }[];
+  /** 목록 아래 페이지 번호와 화살표의 이름. 화면 읽기 프로그램만 읽는다. */
+  paginationLabels: { nav: string; previous: string; next: string };
   emptyMessage: string;
   /** 원문이 있는 소식에 붙는 링크 글자 */
   linkLabel: string;
