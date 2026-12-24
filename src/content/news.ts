@@ -1,13 +1,19 @@
 import { routes } from "./routes";
 import type { NewsItem, NewsPageContent } from "./types";
 
+const categoryLabels: NewsPageContent["categoryLabels"] = {
+  research: "연구 성과",
+  company: "기업 소식",
+};
+
 // 소식 페이지: 맨 위 제목 영역, 탭과 정렬, 빈 목록 안내
 export const newsPage: NewsPageContent = {
   header: { title: routes.news.label, description: "유로인사이트의 최신 소식을 만나보세요." },
+  categoryLabels,
   tabs: [
     { value: "all", label: "전체" },
-    { value: "paper", label: "논문" },
-    { value: "article", label: "기사" },
+    { value: "research", label: categoryLabels.research },
+    { value: "company", label: categoryLabels.company },
   ],
   sortLabel: "정렬",
   sortOptions: [

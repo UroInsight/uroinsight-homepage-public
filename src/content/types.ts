@@ -135,7 +135,8 @@ export type LeadershipContent = {
   items: LeaderItem[];
 };
 
-export type NewsCategory = "paper" | "article";
+/** research: 특허, 논문 / company: 사업 선정, 투자, 수상, 언론 보도, 인증 */
+export type NewsCategory = "research" | "company";
 
 export type NewsItem = {
   category: NewsCategory;
@@ -154,6 +155,8 @@ export type NewsTab = "all" | NewsCategory;
 export type NewsSort = "latest" | "oldest";
 
 export type NewsPageContent = PageContent & {
+  /** 분류 이름. 탭과 소식에 같은 이름을 쓴다. */
+  categoryLabels: Record<NewsCategory, string>;
   tabs: { value: NewsTab; label: string }[];
   /** 정렬 선택 칸의 이름. 화면 읽기 프로그램만 읽는다. */
   sortLabel: string;
