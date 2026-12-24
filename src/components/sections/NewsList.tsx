@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Select from "@/components/ui/Select";
 import { newsPage } from "@/content/news";
 import type { NewsItem, NewsSort, NewsTab } from "@/content/types";
 import NewsCard from "./NewsCard";
@@ -21,7 +22,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-4 border-b border-line">
+      <div className="flex items-end justify-between gap-4 border-b border-line">
         <div className="flex gap-6">
           {newsPage.tabs.map((t) => (
             <button
@@ -36,22 +37,13 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
           ))}
         </div>
 
-        <label className="sr-only" htmlFor="news-sort">
-          {newsPage.sortLabel}
-        </label>
-        <select
-          id="news-sort"
+        <Select
+          label={newsPage.sortLabel}
           value={sort}
-          onChange={(e) => setSort(e.target.value as NewsSort)}
-          // 윈도우 어두운 모드에서도 흰 바탕에 어두운 글자로 보이도록 색을 정해 둔다.
-          className="rounded-control border border-control-border bg-white px-3 py-1.5 text-small text-body"
-        >
-          {newsPage.sortOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+          options={newsPage.sortOptions}
+          onChange={setSort}
+          className="mb-2 w-32 shrink-0 md:w-40"
+        />
       </div>
 
       {visibleItems.length > 0 ? (
